@@ -1,0 +1,34 @@
+{
+  "name": "mainframe-grammars",
+  "displayName": "Mainframe Grammars",
+  "description": "TextMate grammars for CICS CSD, CLIST and Easytrieve",
+  "version": "0.1.0",
+  "publisher": "portll",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Portll/mainframe-grammars"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": ["Programming Languages"],
+  "scripts": {
+    "test": "vscode-tmgrammar-test -g grammars/cics-csd.tmLanguage.json 'test/cics-csd/*' && vscode-tmgrammar-test -g grammars/clist.tmLanguage.json 'test/clist/*' && vscode-tmgrammar-test -g grammars/easytrieve.tmLanguage.json 'test/easytrieve/*'"
+  },
+  "devDependencies": {
+    "vscode-tmgrammar-test": "^0.1.3"
+  },
+  "contributes": {
+    "languages": [
+      { "id": "cics-csd", "aliases": ["CICS CSD", "dfhcsdup"], "extensions": [".csd"] },
+      { "id": "clist", "aliases": ["CLIST"], "extensions": [".clist"] },
+      { "id": "easytrieve", "aliases": ["Easytrieve"], "extensions": [".ezt"] }
+    ],
+    "grammars": [
+      { "language": "cics-csd", "scopeName": "source.cics-csd", "path": "./grammars/cics-csd.tmLanguage.json" },
+      { "language": "clist", "scopeName": "source.clist", "path": "./grammars/clist.tmLanguage.json" },
+      { "language": "easytrieve", "scopeName": "source.easytrieve", "path": "./grammars/easytrieve.tmLanguage.json" }
+    ]
+  }
+}

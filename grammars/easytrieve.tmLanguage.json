@@ -1,0 +1,519 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Easytrieve",
+  "scopeName": "source.easytrieve",
+  "fileTypes": [
+    "ezt"
+  ],
+  "patterns": [
+    {
+      "include": "#comment-line"
+    },
+    {
+      "include": "#sequence-number"
+    },
+    {
+      "include": "#procedure"
+    },
+    {
+      "include": "#field-definition"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#job"
+    },
+    {
+      "include": "#statement"
+    }
+  ],
+  "repository": {
+    "comment-line": {
+      "comment": "An asterisk as the first nonblank character makes the line a comment.",
+      "name": "comment.line.asterisk.easytrieve",
+      "match": "^\\s*(\\*).*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.easytrieve"
+        }
+      }
+    },
+    "comment-inline": {
+      "comment": "Text after a blank and an asterisk; a period and space starts a new statement.",
+      "name": "comment.line.asterisk.easytrieve",
+      "match": "(?<=\\s)(\\*).*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.easytrieve"
+        }
+      }
+    },
+    "sequence-number": {
+      "comment": "Columns 73-80 are ignored by the compiler (sequence numbers).",
+      "name": "comment.line.sequence-number.easytrieve",
+      "match": "(?<=^.{71}\\s)\\S{1,8}[ \\t]*$"
+    },
+    "procedure": {
+      "comment": "name. PROC or name PROC",
+      "match": "(?i)^\\s*([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)(\\.)?\\s+(PROC)(?![\\w#@$-])",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.easytrieve"
+        },
+        "2": {
+          "name": "punctuation.terminator.label.easytrieve"
+        },
+        "3": {
+          "name": "keyword.other.declaration.easytrieve"
+        }
+      }
+    },
+    "field-definition": {
+      "comment": "[DEFINE] name start|W|S|field[+offset] length type [decimals]",
+      "match": "(?i)^\\s*(?:(DEFINE)\\s+)?([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)\\s+(?:(W|S)|(\\d+)|([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)(?:\\s*([+-]?\\d+))?)\\s+(\\d+)\\s+([ANPBUIKM])(?:\\s+(\\d+))?(?![\\w#@$-])",
+      "captures": {
+        "1": {
+          "name": "keyword.other.declaration.easytrieve"
+        },
+        "2": {
+          "name": "variable.other.definition.easytrieve"
+        },
+        "3": {
+          "name": "storage.modifier.working-storage.easytrieve"
+        },
+        "4": {
+          "name": "constant.numeric.integer.easytrieve"
+        },
+        "5": {
+          "name": "variable.other.easytrieve"
+        },
+        "6": {
+          "name": "constant.numeric.integer.easytrieve"
+        },
+        "7": {
+          "name": "constant.numeric.integer.easytrieve"
+        },
+        "8": {
+          "name": "storage.type.field.easytrieve"
+        },
+        "9": {
+          "name": "constant.numeric.integer.easytrieve"
+        }
+      }
+    },
+    "label": {
+      "patterns": [
+        {
+          "comment": "label. statement",
+          "match": "(?i)^\\s*(?!(?:BEFORE-SCREEN|PARM-REGISTER|RECORD-LENGTH|AFTER-SCREEN|BEFORE-BREAK|RECORD-COUNT|REPORT-INPUT|SYSDATE-LONG|TERM-COLUMNS|AFTER-BREAK|BEFORE-LINE|BREAK-LEVEL|ENVIRONMENT|FILE-STATUS|HIGH-VALUES|KEY-PRESSED|LINE-NUMBER|PAGE-NUMBER|RETURN-CODE|TERMINATION|UIB-ADDRESS|AFTER-LINE|ALPHABETIC|CHECKPOINT|END-REPEAT|LINE-COUNT|LOW-VALUES|PAGE-COUNT|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|OTHERWISE|SYSUSERID|TALLYSIZE|TERM-NAME|TERM-ROWS|TITLESKIP|END-CASE|END-PROC|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DECLARE|DEFAULT|DISPLAY|ELSE-IF|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|NUMERIC|PATH-ID|PERFORM|PRINTER|PROGRAM|REFRESH|RELEASE|SQLCODE|SUMFILE|SUMMARY|SYSDATE|SYSSNAP|SYSTIME|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DEFINE|DELETE|DTLCTL|END-DO|END-IF|FINISH|FLDCHK|INSERT|LABELS|MSTART|NODATE|NOMASK|NOPAGE|OCCURS|REPEAT|REPORT|RESHOW|RETAIN|SCREEN|SEARCH|SELECT|SPACES|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|USERID|ZEROES|CLOSE|DEBUG|FETCH|FINAL|INPUT|LEVEL|MACRO|POINT|PRINT|RESET|SPACE|START|STATE|SYSIN|TALLY|TITLE|UNTIL|USING|VALUE|WHILE|WRITE|ZEROS|CALL|CASE|COPY|DMAP|ELSE|EVEN|EXIT|FILE|FLOW|FROM|GOTO|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MEND|MOVE|NAME|NULL|PARM|PMAP|PROC|PUSH|READ|SKIP|SORT|STOP|WHEN|WITH|XREF|ZERO|AND|BWZ|COL|DLI|EOF|FOR|GET|HEX|IDD|JOB|KEY|NOT|POP|POS|PUT|SET|SQL|SUM|AT|BY|DO|EQ|FB|GE|GO|GQ|GR|GT|IF|LE|LQ|LS|LT|NE|NQ|OF|OR|TO|VB)(?![\\w#@$-]))(?!END-)([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)(\\.)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.label.easytrieve"
+            },
+            "2": {
+              "name": "punctuation.terminator.label.easytrieve"
+            }
+          }
+        },
+        {
+          "comment": "A name alone on a line labels the next statement (or a PROC on the next line).",
+          "match": "(?i)^\\s*(?!(?:BEFORE-SCREEN|PARM-REGISTER|RECORD-LENGTH|AFTER-SCREEN|BEFORE-BREAK|RECORD-COUNT|REPORT-INPUT|SYSDATE-LONG|TERM-COLUMNS|AFTER-BREAK|BEFORE-LINE|BREAK-LEVEL|ENVIRONMENT|FILE-STATUS|HIGH-VALUES|KEY-PRESSED|LINE-NUMBER|PAGE-NUMBER|RETURN-CODE|TERMINATION|UIB-ADDRESS|AFTER-LINE|ALPHABETIC|CHECKPOINT|END-REPEAT|LINE-COUNT|LOW-VALUES|PAGE-COUNT|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|OTHERWISE|SYSUSERID|TALLYSIZE|TERM-NAME|TERM-ROWS|TITLESKIP|END-CASE|END-PROC|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DECLARE|DEFAULT|DISPLAY|ELSE-IF|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|NUMERIC|PATH-ID|PERFORM|PRINTER|PROGRAM|REFRESH|RELEASE|SQLCODE|SUMFILE|SUMMARY|SYSDATE|SYSSNAP|SYSTIME|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DEFINE|DELETE|DTLCTL|END-DO|END-IF|FINISH|FLDCHK|INSERT|LABELS|MSTART|NODATE|NOMASK|NOPAGE|OCCURS|REPEAT|REPORT|RESHOW|RETAIN|SCREEN|SEARCH|SELECT|SPACES|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|USERID|ZEROES|CLOSE|DEBUG|FETCH|FINAL|INPUT|LEVEL|MACRO|POINT|PRINT|RESET|SPACE|START|STATE|SYSIN|TALLY|TITLE|UNTIL|USING|VALUE|WHILE|WRITE|ZEROS|CALL|CASE|COPY|DMAP|ELSE|EVEN|EXIT|FILE|FLOW|FROM|GOTO|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MEND|MOVE|NAME|NULL|PARM|PMAP|PROC|PUSH|READ|SKIP|SORT|STOP|WHEN|WITH|XREF|ZERO|AND|BWZ|COL|DLI|EOF|FOR|GET|HEX|IDD|JOB|KEY|NOT|POP|POS|PUT|SET|SQL|SUM|AT|BY|DO|EQ|FB|GE|GO|GQ|GR|GT|IF|LE|LQ|LS|LT|NE|NQ|OF|OR|TO|VB)(?![\\w#@$-]))(?!END-)([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)[ \\t]*$",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.label.easytrieve"
+            }
+          }
+        }
+      ]
+    },
+    "job": {
+      "begin": "(?i)^\\s*(JOB)(?![\\w#@$-])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.declaration.easytrieve"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w#@$-])(NAME|START|FINISH)\\s+([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.easytrieve"
+            },
+            "2": {
+              "name": "entity.name.function.easytrieve"
+            }
+          }
+        },
+        {
+          "name": "keyword.other.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:ENVIRONMENT|CHECKPOINT|FINISH|INPUT|START|NAME|NULL)(?![\\w#@$-])"
+        },
+        {
+          "include": "#continuation-statement"
+        },
+        {
+          "include": "#comment-inline"
+        },
+        {
+          "include": "#tokens"
+        }
+      ]
+    },
+    "statement": {
+      "patterns": [
+        {
+          "include": "#continuation-statement"
+        },
+        {
+          "include": "#assignment"
+        },
+        {
+          "include": "#comment-inline"
+        },
+        {
+          "include": "#tokens"
+        }
+      ]
+    },
+    "continuation-statement": {
+      "name": "meta.continuation.easytrieve",
+      "comment": "Begins at the line end, so \\G holds there; the rule ends at the next line end.",
+      "begin": "([+-])[ \\t]*(?:(?<=^.{72})\\S{1,8}[ \\t]*)?\\n",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.separator.continuation.easytrieve"
+        }
+      },
+      "end": "(?=\\n)",
+      "patterns": [
+        {
+          "include": "#continuation-statement"
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "assignment": {
+      "comment": "After = an asterisk multiplies; it does not start a comment.",
+      "begin": "(?<![<>¬^])(=)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.assignment.easytrieve"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#continuation-statement"
+        },
+        {
+          "name": "comment.line.asterisk.easytrieve",
+          "match": "(?<=\\.\\s)(\\*).*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.comment.easytrieve"
+            }
+          }
+        },
+        {
+          "include": "#expression"
+        }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arithmetic.easytrieve",
+          "match": "\\*\\*|\\*|/"
+        },
+        {
+          "include": "#tokens"
+        }
+      ]
+    },
+    "tokens": {
+      "patterns": [
+        {
+          "include": "#sequence-number"
+        },
+        {
+          "include": "#hex-string"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#macro"
+        },
+        {
+          "include": "#declaration"
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "name": "variable.other.easytrieve",
+          "match": "[A-Za-z](?:[\\w#@$-]*[\\w#@$])?"
+        }
+      ]
+    },
+    "hex-string": {
+      "name": "string.quoted.single.hex.easytrieve",
+      "match": "(?i)(?<![\\w#@$-])X'[0-9A-F]*'"
+    },
+    "string": {
+      "patterns": [
+        {
+          "include": "#string-continued"
+        },
+        {
+          "include": "#string-line"
+        }
+      ]
+    },
+    "string-continued": {
+      "comment": "A literal left open by a + or - at the line end resumes on the next line.",
+      "name": "string.quoted.single.easytrieve",
+      "begin": "(')(?:[^']|'')*?([+-])[ \\t]*(?:(?<=^.{72})\\S{1,8}[ \\t]*)?\\n",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.easytrieve"
+        },
+        "2": {
+          "name": "punctuation.separator.continuation.easytrieve"
+        }
+      },
+      "end": "('(?!'))|(?=\\n)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.easytrieve"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-tail"
+        },
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "string-tail": {
+      "comment": "A continued line of a literal that is itself continued.",
+      "begin": "(?:[^']|'')*?([+-])[ \\t]*(?:(?<=^.{72})\\S{1,8}[ \\t]*)?\\n",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.separator.continuation.easytrieve"
+        }
+      },
+      "end": "(?='(?!'))|(?=\\n)",
+      "patterns": [
+        {
+          "include": "#string-tail"
+        },
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "string-line": {
+      "name": "string.quoted.single.easytrieve",
+      "begin": "'",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.easytrieve"
+        }
+      },
+      "end": "('(?!'))|$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.easytrieve"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-escape"
+        }
+      ]
+    },
+    "string-escape": {
+      "name": "constant.character.escape.easytrieve",
+      "match": "''"
+    },
+    "macro": {
+      "patterns": [
+        {
+          "match": "(%)([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.macro.easytrieve"
+            },
+            "2": {
+              "name": "entity.name.function.macro.easytrieve"
+            }
+          }
+        },
+        {
+          "name": "variable.parameter.macro.easytrieve",
+          "match": "&[A-Za-z](?:[\\w#@$-]*[\\w#@$])?\\.?"
+        }
+      ]
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w#@$-])(FILE)\\s+([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.declaration.easytrieve"
+            },
+            "2": {
+              "name": "entity.name.type.file.easytrieve"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![\\w#@$-])(REPORT)\\s+(?!(?:BEFORE-SCREEN|AFTER-SCREEN|BEFORE-BREAK|REPORT-INPUT|AFTER-BREAK|BEFORE-LINE|TERMINATION|AFTER-LINE|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|TALLYSIZE|TITLESKIP|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DEFAULT|DISPLAY|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|PRINTER|REFRESH|RELEASE|SUMFILE|SUMMARY|SYSSNAP|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DELETE|DTLCTL|FLDCHK|INSERT|LABELS|NODATE|NOMASK|NOPAGE|OCCURS|RESHOW|RETAIN|SEARCH|SELECT|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|CLOSE|DEBUG|FETCH|FINAL|POINT|PRINT|RESET|SPACE|STATE|SYSIN|TITLE|USING|VALUE|WRITE|CALL|DMAP|EVEN|FLOW|FROM|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MOVE|PMAP|PUSH|READ|SKIP|WITH|XREF|COL|DLI|EOF|FOR|GET|HEX|IDD|KEY|POP|POS|PUT|SET|SUM|AT|BY|FB|OF|TO|VB)(?![\\w#@$-]))([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.declaration.easytrieve"
+            },
+            "2": {
+              "name": "entity.name.section.report.easytrieve"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![\\w#@$-])(MACRO)(?![\\w#@$-])",
+          "captures": {
+            "1": {
+              "name": "keyword.other.declaration.easytrieve"
+            }
+          }
+        }
+      ]
+    },
+    "reference": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w#@$-])(PERFORM|GOTO|GO\\s+TO)\\s+(?!JOB(?![\\w#@$-]))([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.easytrieve"
+            },
+            "2": {
+              "name": "entity.name.function.easytrieve"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![\\w#@$-])(PRINT)\\s+([A-Za-z](?:[\\w#@$-]*[\\w#@$])?)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.easytrieve"
+            },
+            "2": {
+              "name": "entity.name.section.report.easytrieve"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:END-REPEAT|OTHERWISE|END-CASE|ELSE-IF|PERFORM|END-DO|END-IF|REPEAT|UNTIL|WHILE|CASE|ELSE|EXIT|GOTO|STOP|WHEN|DO|GO|IF)(?![\\w#@$-])"
+        },
+        {
+          "name": "keyword.other.declaration.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:END-PROC|DECLARE|PROGRAM|DEFINE|MSTART|REPORT|SCREEN|MACRO|COPY|FILE|MEND|PARM|PROC|SORT|JOB|SQL)(?![\\w#@$-])"
+        },
+        {
+          "name": "variable.language.system.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:PARM-REGISTER|RECORD-LENGTH|RECORD-COUNT|SYSDATE-LONG|TERM-COLUMNS|BREAK-LEVEL|FILE-STATUS|KEY-PRESSED|LINE-NUMBER|PAGE-NUMBER|RETURN-CODE|UIB-ADDRESS|LINE-COUNT|PAGE-COUNT|SYSUSERID|TERM-NAME|TERM-ROWS|PATH-ID|SQLCODE|SYSDATE|SYSTIME|USERID|LEVEL|TALLY)(?![\\w#@$-])"
+        },
+        {
+          "name": "constant.language.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:HIGH-VALUES|ALPHABETIC|LOW-VALUES|NUMERIC|SPACES|ZEROES|SPACE|ZEROS|ZERO|BWZ)(?![\\w#@$-])"
+        },
+        {
+          "name": "keyword.operator.comparison.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:EQ|GE|GQ|GR|GT|LE|LQ|LS|LT|NE|NQ)(?![\\w#@$-])"
+        },
+        {
+          "name": "keyword.operator.logical.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:AND|NOT|OR)(?![\\w#@$-])"
+        },
+        {
+          "name": "keyword.other.easytrieve",
+          "match": "(?i)(?<![\\w#@$-])(?:BEFORE-SCREEN|AFTER-SCREEN|BEFORE-BREAK|REPORT-INPUT|AFTER-BREAK|BEFORE-LINE|TERMINATION|AFTER-LINE|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|TALLYSIZE|TITLESKIP|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DEFAULT|DISPLAY|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|PRINTER|REFRESH|RELEASE|SUMFILE|SUMMARY|SYSSNAP|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DELETE|DTLCTL|FLDCHK|INSERT|LABELS|NODATE|NOMASK|NOPAGE|OCCURS|RESHOW|RETAIN|SEARCH|SELECT|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|CLOSE|DEBUG|FETCH|FINAL|POINT|PRINT|RESET|SPACE|STATE|SYSIN|TITLE|USING|VALUE|WRITE|CALL|DMAP|EVEN|FLOW|FROM|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MOVE|PMAP|PUSH|READ|SKIP|WITH|XREF|COL|DLI|EOF|FOR|GET|HEX|IDD|KEY|POP|POS|PUT|SET|SUM|AT|BY|FB|OF|TO|VB)(?![\\w#@$-])"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.decimal.easytrieve",
+          "match": "(?:(?<=[\\s(,=])[+-]|(?<![\\w#@$-]))\\d+\\.\\d+(?![\\w#@$-])"
+        },
+        {
+          "name": "constant.numeric.integer.easytrieve",
+          "match": "(?:(?<=[\\s(,=])[+-]|(?<![\\w#@$-]))\\d+(?![\\w#@$-])"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.easytrieve",
+          "match": "¬=|<=|>=|<|>|="
+        },
+        {
+          "name": "keyword.operator.arithmetic.easytrieve",
+          "match": "(?<=\\s)[+-](?=\\s)"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.parens.begin.easytrieve",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.easytrieve",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.separator.comma.easytrieve",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.qualifier.easytrieve",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.terminator.statement.easytrieve",
+          "match": "\\.(?=\\s|$)"
+        }
+      ]
+    }
+  }
+}

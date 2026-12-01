@@ -1,0 +1,513 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CLIST",
+  "scopeName": "source.clist",
+  "fileTypes": [
+    "clist"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#command-start"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#command-after-then"
+    },
+    {
+      "include": "#implicit-exec"
+    },
+    {
+      "include": "#control"
+    },
+    {
+      "include": "#write"
+    },
+    {
+      "include": "#proc"
+    },
+    {
+      "include": "#goto"
+    },
+    {
+      "include": "#syscall"
+    },
+    {
+      "include": "#set"
+    },
+    {
+      "include": "#openfile"
+    },
+    {
+      "include": "#file-io"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#str-function"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#control-variable"
+    },
+    {
+      "include": "#operator-and"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#continuation"
+    },
+    {
+      "include": "#keyword-control"
+    },
+    {
+      "include": "#keyword-other"
+    },
+    {
+      "include": "#operator-mnemonic"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.block.clist",
+      "begin": "/\\*",
+      "end": "\\*/|$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.clist"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.clist"
+        }
+      }
+    },
+    "continuation": {
+      "match": "[+-](?=\\s*$)",
+      "name": "punctuation.separator.continuation.line.clist"
+    },
+    "command-start": {
+      "match": "(?i)^(\\s*)(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPEXEC|ISPSTART|ISREDIT|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])",
+      "captures": {
+        "2": {
+          "name": "entity.name.function.label.clist"
+        },
+        "3": {
+          "name": "punctuation.separator.label.clist"
+        },
+        "4": {
+          "name": "support.function.tso.clist"
+        }
+      }
+    },
+    "command-after-then": {
+      "match": "(?i)(?<![\\w.&@#$%])(THEN|ELSE)\\s+(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPEXEC|ISPSTART|ISREDIT|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])",
+      "captures": {
+        "1": {
+          "name": "keyword.control.clist"
+        },
+        "2": {
+          "name": "support.function.tso.clist"
+        }
+      }
+    },
+    "implicit-exec": {
+      "match": "(?<![\\w.&@#$%])%[A-Za-z@#$][\\w@#$]*",
+      "name": "entity.name.function.call.clist"
+    },
+    "label": {
+      "match": "^\\s*([A-Za-z][\\w#$@]{0,30})(:)(?!:)",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.label.clist"
+        },
+        "2": {
+          "name": "punctuation.separator.label.clist"
+        }
+      }
+    },
+    "control": {
+      "begin": "(?i)(?<![\\w.&@#$%])(?<!ISPEXEC\\s)(?<!ISREDIT\\s)(CONTROL)(?![\\w.@#$])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.control.clist"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(END)(\\()([^)\\s]*)(\\))",
+          "captures": {
+            "1": {
+              "name": "keyword.other.option.clist"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.clist"
+            },
+            "3": {
+              "name": "keyword.control.terminator.clist"
+            },
+            "4": {
+              "name": "punctuation.section.parens.end.clist"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:NO)?(?:LIST|CONLIST|SYMLIST|PROMPT|MSG|FLUSH|CAPS)(?![\\w.@#$])",
+          "name": "keyword.other.option.clist"
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:ASIS|MAIN)(?![\\w.@#$])",
+          "name": "keyword.other.option.clist"
+        }
+      ]
+    },
+    "write": {
+      "begin": "(?i)(?<![\\w.&@#$%])(WRITENR|WRITE)(?![\\w.@#$])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.write.clist"
+        }
+      },
+      "end": "$",
+      "contentName": "string.unquoted.text.clist",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    "goto": {
+      "match": "(?i)(?<![\\w.&@#$%])(GOTO)\\s+([A-Za-z@#$][\\w@#$]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.goto.clist"
+        },
+        "2": {
+          "name": "entity.name.function.label.clist"
+        }
+      }
+    },
+    "syscall": {
+      "match": "(?i)(?<![\\w.&@#$%])(SYSCALL)\\s+([A-Za-z@#$][\\w@#$]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.syscall.clist"
+        },
+        "2": {
+          "name": "entity.name.function.clist"
+        }
+      }
+    },
+    "set": {
+      "match": "(?i)(?<![\\w.&@#$%])(SET)\\s+(&?[A-Za-z@#$_][\\w@#$]*)\\s*(=)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.set.clist"
+        },
+        "2": {
+          "name": "variable.other.clist"
+        },
+        "3": {
+          "name": "keyword.operator.assignment.clist"
+        }
+      }
+    },
+    "openfile": {
+      "match": "(?i)(?<![\\w.&@#$%])(OPENFILE)(?:\\s+(&?[A-Za-z@#$_][\\w@#$]*))?(?:\\s+(INPUT|OUTPUT|UPDATE))?(?![\\w.@#$])",
+      "captures": {
+        "1": {
+          "name": "keyword.other.file.clist"
+        },
+        "2": {
+          "name": "variable.other.clist"
+        },
+        "3": {
+          "name": "keyword.other.option.clist"
+        }
+      }
+    },
+    "string": {
+      "name": "string.quoted.single.clist",
+      "begin": "'",
+      "end": "'|(?<![+\\-\\s])\\s*$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.clist"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.clist"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    "builtin": {
+      "match": "(?i)&(?:DATATYPE|EVAL|LENGTH|NRSTR|STR|SUBSTR|SYSCAPS|SYSCLENGTH|SYSCSUBSTR|SYSDSN|SYSINDEX|SYSLC|SYSNSUB|SYSONEBYTE|SYSTWOBYTE)(?![\\w@#$])",
+      "name": "support.function.builtin.clist"
+    },
+    "control-variable": {
+      "match": "(?i)&(?:LASTCC|MAXCC|SYSUID|SYSPREF|SYSPROC|SYSDATE|SYSSDATE|SYSJDATE|SYS4DATE|SYS4SDATE|SYS4JDATE|SYSTIME|SYSSTIME|SYSCPU|SYSSRV|SYSHSM|SYSISPF|SYSJES|SYSLRACF|SYSRACF|SYSNODE|SYSTERMID|SYSTSOE|SYSAPPCLU|SYSDFP|SYSMVS|SYSNAME|SYSSECLAB|SYSSMFID|SYSSMS|SYSCLONE|SYSPLEX|SYSSYMDEF|SYSICMD|SYSPCMD|SYSSCMD|SYSNEST|SYSENV|SYSSCAN|SYSDLM|SYSDVAL|SYSFLUSH|SYSLTERM|SYSWTERM|SYSCONLIST|SYSLIST|SYSSYMLIST|SYSASIS|SYSMSG|SYSPROMPT|SYSOUTTRAP|SYSOUTLINE\\d*|SYSABNCD|SYSABNRC|SYSREASON|SYSMSGLVL1|SYSMSGLVL2|SYSDSNAME|SYSDSORG|SYSRECFM|SYSLRECL|SYSBLKSIZE|SYSVOLUME|SYSUNIT|SYSKEYLEN|SYSALLOC|SYSUSED|SYSPRIMARY|SYSSECONDS|SYSUNITS|SYSEXTENTS|SYSCREATE|SYSREFDATE|SYSEXDATE|SYSMEMBERS)(?![\\w@#$])",
+      "name": "variable.language.control.clist"
+    },
+    "variable": {
+      "match": "&[A-Za-z@#$_][\\w@#$]*",
+      "name": "variable.other.clist"
+    },
+    "keyword-control": {
+      "match": "(?i)(?<![\\w.&@#$%])(?:IF|THEN|ELSE|DO|WHILE|UNTIL|END|SELECT|WHEN|OTHERWISE|GOTO|EXIT|RETURN|ERROR|ATTN|TO|BY)(?![\\w.@#$])",
+      "name": "keyword.control.clist"
+    },
+    "keyword-other": {
+      "match": "(?i)(?<![\\w.&@#$%])(?:PROC|SET|GLOBAL|NGLOBAL|SYSCALL|SYSREF|DATA|ENDDATA|LISTDSI|TERMING|TERMIN|READDVAL|READ|OPENFILE|GETFILE|PUTFILE|CLOSFILE|CODE|QUIT)(?![\\w.@#$])",
+      "name": "keyword.other.clist"
+    },
+    "operator-mnemonic": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:EQ|NE|GT|LT|GE|LE|NG|NL)(?![\\w.@#$(])",
+          "name": "keyword.operator.comparison.clist"
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:AND|OR)(?![\\w.@#$(])",
+          "name": "keyword.operator.logical.clist"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "&&|\\|",
+          "name": "keyword.operator.logical.clist"
+        },
+        {
+          "match": "¬=|\\^=|¬<|¬>|<=|>=|=|<|>",
+          "name": "keyword.operator.comparison.clist"
+        },
+        {
+          "match": "\\*\\*|//|[+\\-/]|(?<!\\()\\*(?!\\))",
+          "name": "keyword.operator.arithmetic.clist"
+        }
+      ]
+    },
+    "number": {
+      "match": "(?<![\\w.&@#$%])\\d+(?![\\w@#$])",
+      "name": "constant.numeric.integer.clist"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.clist"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.clist"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.clist"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.clist"
+        }
+      ]
+    },
+    "str-function": {
+      "begin": "(?i)(&(?:NRSTR|STR))(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.builtin.clist"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.clist"
+        }
+      },
+      "end": "\\)|(?<![+\\-\\s])\\s*$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.clist"
+        }
+      },
+      "contentName": "string.unquoted.argument.clist",
+      "patterns": [
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#str-parens"
+        }
+      ]
+    },
+    "str-parens": {
+      "begin": "\\(",
+      "end": "\\)|(?<![+\\-\\s])\\s*$",
+      "patterns": [
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#str-parens"
+        }
+      ]
+    },
+    "file-io": {
+      "match": "(?i)(?<![\\w.&@#$%])(GETFILE|PUTFILE|CLOSFILE)(?:\\s+(&?[A-Za-z@#$_][\\w@#$]*))?(?![\\w.@#$])",
+      "captures": {
+        "1": {
+          "name": "keyword.other.file.clist"
+        },
+        "2": {
+          "name": "variable.other.clist"
+        }
+      }
+    },
+    "proc": {
+      "begin": "(?i)(?<![\\w.&@#$%])(PROC)(?:\\s+(\\d+))?(?![\\w.@#$])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.proc.clist"
+        },
+        "2": {
+          "name": "constant.numeric.integer.clist"
+        }
+      },
+      "end": "(?<![+\\-\\s])\\s*$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "begin": "([A-Za-z@#$_][\\w@#$]*)(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.parameter.keyword.clist"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.clist"
+            }
+          },
+          "end": "\\)|(?<![+\\-\\s])\\s*$",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.parens.end.clist"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#continuation"
+            },
+            {
+              "include": "#string"
+            },
+            {
+              "include": "#builtin"
+            },
+            {
+              "include": "#control-variable"
+            },
+            {
+              "include": "#variable"
+            },
+            {
+              "include": "#number"
+            },
+            {
+              "include": "#str-parens"
+            }
+          ]
+        },
+        {
+          "match": "[A-Za-z@#$_][\\w@#$]*",
+          "name": "variable.parameter.positional.clist"
+        }
+      ]
+    },
+    "operator-and": {
+      "match": "&&",
+      "name": "keyword.operator.logical.clist"
+    }
+  }
+}

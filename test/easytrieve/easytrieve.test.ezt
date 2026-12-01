@@ -1,0 +1,192 @@
+* SYNTAX TEST "source.easytrieve" "Easytrieve statements, fields, literals and continuation"
+* Full-line comment with 'quote' and IF inside
+* <- punctuation.definition.comment.easytrieve
+* ^^^^^^^^^^^^^^^^^ comment.line.asterisk.easytrieve
+*                        ^^^^^^^ - string
+  * Indented comment line
+* ^^^^^^^^^^ comment.line.asterisk.easytrieve
+PARM DEBUG(FLOW FLDCHK) LINK(PAYPGM R)
+* <---- keyword.other.declaration.easytrieve
+*    ^^^^^ keyword.other.easytrieve
+*         ^ punctuation.section.parens.begin.easytrieve
+*          ^^^^ keyword.other.easytrieve
+*                     ^ punctuation.section.parens.end.easytrieve
+*                       ^^^^ keyword.other.easytrieve
+FILE PERSNL FB(150 1800)
+* <---- keyword.other.declaration.easytrieve
+*    ^^^^^^ entity.name.type.file.easytrieve
+*           ^^ keyword.other.easytrieve
+*              ^^^ constant.numeric.integer.easytrieve
+*                  ^^^^ constant.numeric.integer.easytrieve
+  EMP#            9   5 N  HEADING ('EMP' 'NO')
+* ^^^^ variable.other.definition.easytrieve
+*                 ^ constant.numeric.integer.easytrieve
+*                     ^ constant.numeric.integer.easytrieve
+*                       ^ storage.type.field.easytrieve
+*                          ^^^^^^^ keyword.other.easytrieve
+*                                   ^^^^^ string.quoted.single.easytrieve
+  GROSS          94   4 P 2 MASK 'ZZ,ZZ9.99'  * Gross pay
+* ^^^^^ variable.other.definition.easytrieve
+*                       ^ storage.type.field.easytrieve
+*                         ^ constant.numeric.integer.easytrieve
+*                           ^^^^ keyword.other.easytrieve
+*                                ^^^^^^^^^^^ string.quoted.single.easytrieve
+*                                             ^^^^^^^^^^^ comment.line.asterisk.easytrieve
+    HIRE-MM      HIRE-DATE +4  2 N
+*   ^^^^^^^ variable.other.definition.easytrieve
+*                ^^^^^^^^^ variable.other.easytrieve
+*                          ^^ constant.numeric.integer.easytrieve
+*                              ^ constant.numeric.integer.easytrieve
+*                                ^ storage.type.field.easytrieve
+NAME 17 8 A
+* <---- variable.other.definition.easytrieve
+*         ^ storage.type.field.easytrieve
+  WS-TOTAL  W  6 P 2 VALUE 0.00
+* ^^^^^^^^ variable.other.definition.easytrieve
+*           ^ storage.modifier.working-storage.easytrieve
+*                    ^^^^^ keyword.other.easytrieve
+*                          ^^^^ constant.numeric.decimal.easytrieve
+DEFINE WS-FLAG S 1 A VALUE 'Y'
+* <------ keyword.other.declaration.easytrieve
+*      ^^^^^^^ variable.other.definition.easytrieve
+*              ^ storage.modifier.working-storage.easytrieve
+*                ^ constant.numeric.integer.easytrieve
+*                          ^^^ string.quoted.single.easytrieve
+JOB INPUT PERSNL NAME FIRST-PROGRAM START AT-START FINISH AT-END
+* <--- keyword.other.declaration.easytrieve
+*   ^^^^^ keyword.other.easytrieve
+*         ^^^^^^ variable.other.easytrieve
+*                ^^^^ keyword.other.easytrieve
+*                     ^^^^^^^^^^^^^ entity.name.function.easytrieve
+*                                   ^^^^^ keyword.other.easytrieve
+*                                         ^^^^^^^^ entity.name.function.easytrieve
+*                                                         ^^^^^^ entity.name.function.easytrieve
+  IF EMPMASTR:MATCHED AND EMP-STATUS NE 'A' OR GROSS GT 1000
+* ^^ keyword.control.easytrieve
+*            ^ punctuation.separator.qualifier.easytrieve
+*             ^^^^^^^ keyword.other.easytrieve
+*                     ^^^ keyword.operator.logical.easytrieve
+*                         ^^^^^^^^^^ variable.other.easytrieve
+*                                    ^^ keyword.operator.comparison.easytrieve
+*                                           ^^ keyword.operator.logical.easytrieve
+*                                                       ^^^^ constant.numeric.integer.easytrieve
+    WS-TOTAL = WS-TOTAL + GROSS * 1.5 / -2
+*   ^^^^^^^^ variable.other.easytrieve
+*            ^ keyword.operator.assignment.easytrieve
+*                       ^ keyword.operator.arithmetic.easytrieve
+*                               ^ keyword.operator.arithmetic.easytrieve
+*                                 ^^^ constant.numeric.decimal.easytrieve
+*                                     ^ keyword.operator.arithmetic.easytrieve
+*                                       ^^ constant.numeric.integer.easytrieve
+    PERFORM CALC-PAY
+*   ^^^^^^^ keyword.control.easytrieve
+*           ^^^^^^^^ entity.name.function.easytrieve
+    GOTO QUIT-CHECK
+*   ^^^^ keyword.control.easytrieve
+*        ^^^^^^^^^^ entity.name.function.easytrieve
+    GO TO JOB
+*   ^^ keyword.control.easytrieve
+*         ^^^ keyword.other.declaration.easytrieve
+  ELSE-IF END-OF-FILE EQ 'Y'
+* ^^^^^^^ keyword.control.easytrieve
+*         ^^^^^^^^^^^ variable.other.easytrieve
+*                     ^^ keyword.operator.comparison.easytrieve
+    DISPLAY 'IT''S DONE' SYSDATE RETURN-CODE
+*   ^^^^^^^ keyword.other.easytrieve
+*           ^ punctuation.definition.string.begin.easytrieve
+*              ^^ constant.character.escape.easytrieve
+*                ^^^^^^^ string.quoted.single.easytrieve
+*                        ^^^^^^^ variable.language.system.easytrieve
+*                                ^^^^^^^^^^^ variable.language.system.easytrieve
+    MOVE X'F0F1' TO WS-CODE
+*   ^^^^ keyword.other.easytrieve
+*        ^^^^^^^ string.quoted.single.hex.easytrieve
+*                ^^ keyword.other.easytrieve
+  END-IF
+* ^^^^^^ keyword.control.easytrieve
+  DO WHILE WS-COUNT LT 10
+* ^^ keyword.control.easytrieve
+*    ^^^^^ keyword.control.easytrieve
+*                   ^^ keyword.operator.comparison.easytrieve
+    PUT OUTFILE FROM PERSNL. GET PERSNL
+*   ^^^ keyword.other.easytrieve
+*               ^^^^ keyword.other.easytrieve
+*                          ^ punctuation.terminator.statement.easytrieve
+*                            ^^^ keyword.other.easytrieve
+  END-DO
+* ^^^^^^ keyword.control.easytrieve
+  STOP
+* ^^^^ keyword.control.easytrieve
+  %GETDATE WS-DATE &PARM1.
+* ^ punctuation.definition.macro.easytrieve
+*  ^^^^^^^ entity.name.function.macro.easytrieve
+*                  ^^^^^^^ variable.parameter.macro.easytrieve
+CALC-PAY. PROC
+* <-------- entity.name.function.easytrieve
+*         ^^^^ keyword.other.declaration.easytrieve
+  IF HIGH-VALUES
+*    ^^^^^^^^^^^ constant.language.easytrieve
+  END-IF
+* ^^^^^^ keyword.control.easytrieve
+  QUIT-CHECK
+* ^^^^^^^^^^ entity.name.function.label.easytrieve
+END-PROC
+* <-------- keyword.other.declaration.easytrieve
+AT-END
+* <------ entity.name.function.label.easytrieve
+PROC
+* <---- keyword.other.declaration.easytrieve
+END-PROC
+SORT PERSNL TO SORTED USING (DEPT D)
+* <---- keyword.other.declaration.easytrieve
+*           ^^ keyword.other.easytrieve
+*                     ^^^^^ keyword.other.easytrieve
+REPORT PAY-RPT PRINTER RPTFILE SUMMARY LINESIZE 132 +
+* <------ keyword.other.declaration.easytrieve
+*      ^^^^^^^ entity.name.section.report.easytrieve
+*              ^^^^^^^ keyword.other.easytrieve
+*                              ^^^^^^^ keyword.other.easytrieve
+*                                               ^^^ constant.numeric.integer.easytrieve
+*                                                   ^ punctuation.separator.continuation.easytrieve
+PAGESIZE 55
+* <-------- keyword.other.easytrieve
+* <-------- meta.continuation.easytrieve
+  SEQUENCE DEPT
+* ^^^^^^^^ keyword.other.easytrieve
+* ^^^^^^^^ - meta.continuation
+  CONTROL DEPT FINAL
+* ^^^^^^^ keyword.other.easytrieve
+*              ^^^^^ keyword.other.easytrieve
+  TITLE 01 'PAYROLL REPORT FOR ' SYSDATE
+* ^^^^^ keyword.other.easytrieve
+*       ^^ constant.numeric.integer.easytrieve
+*          ^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.easytrieve
+  LINE 01 DEPT NAME GROSS -
+* ^^^^ keyword.other.easytrieve
+*                         ^ punctuation.separator.continuation.easytrieve
+  TOTAL
+* ^^^^^ meta.continuation.easytrieve
+* ^^^^^ variable.other.easytrieve
+* ^^^^^ - entity.name.function.label
+  TITLE 02 'A LONG HEADING THAT RUNS PAST +
+*          ^ punctuation.definition.string.begin.easytrieve
+*           ^^^^^^^^^^^^^^ string.quoted.single.easytrieve
+*                                         ^ punctuation.separator.continuation.easytrieve
+THE END OF A LINE' SYSDATE
+* <----------------- string.quoted.single.easytrieve
+*                ^ punctuation.definition.string.end.easytrieve
+*                  ^^^^^^^ variable.language.system.easytrieve
+*                  ^^^^^^^ - string
+BEFORE-BREAK. PROC
+* <------------ entity.name.function.easytrieve
+  DISPLAY TALLY LEVEL
+*         ^^^^^ variable.language.system.easytrieve
+*               ^^^^^ variable.language.system.easytrieve
+END-PROC
+  LIST ON                                                               00010000
+*                                                                       ^^^^^^^^ comment.line.sequence-number.easytrieve
+MACRO 2 FNAME RLEN
+* <----- keyword.other.declaration.easytrieve
+*     ^ constant.numeric.integer.easytrieve
+MEND
+* <---- keyword.other.declaration.easytrieve

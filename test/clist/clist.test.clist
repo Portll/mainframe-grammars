@@ -1,0 +1,145 @@
+/* SYNTAX TEST "source.clist" "CLIST"
+/* closed comment then code
+/* note */ SET &A = 1
+/* <- comment.block.clist punctuation.definition.comment.begin.clist
+/*      ^^ comment.block.clist punctuation.definition.comment.end.clist
+/*         ^^^ keyword.other.set.clist
+/*             ^^ variable.other.clist
+/*                ^ keyword.operator.assignment.clist
+/*                  ^ constant.numeric.integer.clist
+SET &B = 2 /* comment closed by the end of the line
+/*         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.clist
+SET &C = 3
+/* <--- keyword.other.set.clist
+PROC 1 DSN MEMBER(ABC) DEBUG
+/* <---- keyword.other.proc.clist
+/*   ^ constant.numeric.integer.clist
+/*     ^^^ variable.parameter.positional.clist
+/*         ^^^^^^ variable.parameter.keyword.clist
+/*                     ^^^^^ variable.parameter.positional.clist
+CONTROL NOLIST NOMSG PROMPT END(DONE)
+/* <------- keyword.other.control.clist
+/*      ^^^^^^ keyword.other.option.clist
+/*             ^^^^^ keyword.other.option.clist
+/*                   ^^^^^^ keyword.other.option.clist
+/*                          ^^^ keyword.other.option.clist
+/*                              ^^^^ keyword.control.terminator.clist
+GLOBAL VAR1 VAR2
+/* <------ keyword.other.clist
+NGLOBAL VAR3
+/* <------- keyword.other.clist
+START: IF &LASTCC EQ 0 AND &MAXCC < 8 THEN +
+/* <----- entity.name.function.label.clist
+/*   ^ punctuation.separator.label.clist
+/*     ^^ keyword.control.clist
+/*        ^^^^^^^ variable.language.control.clist
+/*                ^^ keyword.operator.comparison.clist
+/*                   ^ constant.numeric.integer.clist
+/*                     ^^^ keyword.operator.logical.clist
+/*                         ^^^^^^ variable.language.control.clist
+/*                                ^ keyword.operator.comparison.clist
+/*                                    ^^^^ keyword.control.clist
+/*                                         ^ punctuation.separator.continuation.line.clist
+  DO
+/*^^ keyword.control.clist
+    SET &LEN = &LENGTH(&STR(&DSN))
+/*             ^^^^^^^ support.function.builtin.clist
+/*                     ^^^^ support.function.builtin.clist
+/*                          ^^^^ string.unquoted.argument.clist
+    SET &X = &SUBSTR(1:3,&SYSUID)
+/*           ^^^^^^^ support.function.builtin.clist
+/*                   ^ constant.numeric.integer.clist
+/*                       ^^^^^^^ variable.language.control.clist
+    SET &Y = &EVAL(&A + 2 * 3)
+/*           ^^^^^ support.function.builtin.clist
+/*                    ^ keyword.operator.arithmetic.clist
+/*                        ^ keyword.operator.arithmetic.clist
+    SET &T = &SYSINDEX(&NRSTR(.),&DSN) &SYSCAPS(&N) &SYSLC(&N) &DATATYPE(&N)
+/*           ^^^^^^^^^ support.function.builtin.clist
+/*                     ^^^^^^ support.function.builtin.clist
+/*                                     ^^^^^^^^ support.function.builtin.clist
+/*                                                  ^^^^^^ support.function.builtin.clist
+/*                                                             ^^^^^^^^^ support.function.builtin.clist
+    SET &D = &SYSDATE &&SUFFIX
+/*           ^^^^^^^^ variable.language.control.clist
+/*                    ^^ keyword.operator.logical.clist
+/*                      ^^^^^^ - variable.other.clist
+  END
+/*^^^ keyword.control.clist
+ELSE GOTO FAIL
+/* <---- keyword.control.clist
+/*   ^^^^ keyword.control.goto.clist
+/*        ^^^^ entity.name.function.label.clist
+IF &A NE 'YES' THEN EXIT CODE(12)
+/*    ^^ keyword.operator.comparison.clist
+/*       ^^^^^ string.quoted.single.clist
+/*                  ^^^^ keyword.control.clist
+/*                       ^^^^ keyword.other.clist
+/*                            ^^ constant.numeric.integer.clist
+DO WHILE &I <= 10
+/* <-- keyword.control.clist
+/* ^^^^^ keyword.control.clist
+/*          ^^ keyword.operator.comparison.clist
+END
+DO UNTIL &I GE 10
+/* ^^^^^ keyword.control.clist
+END
+SELECT &A
+/* <------ keyword.control.clist
+  WHEN (1) WRITE ONE
+/*^^^^ keyword.control.clist
+/*         ^^^^^ keyword.other.write.clist
+/*               ^^^ string.unquoted.text.clist
+  OTHERWISE WRITENR VALUE IS &A
+/*^^^^^^^^^ keyword.control.clist
+/*          ^^^^^^^ keyword.other.write.clist
+/*                  ^^^^^^^^^ string.unquoted.text.clist
+/*                           ^^ variable.other.clist
+END
+ERROR DO
+/* <----- keyword.control.clist
+  RETURN
+/*^^^^^^ keyword.control.clist
+END
+ATTN OFF
+/* <---- keyword.control.clist
+READ &ANSWER
+/* <---- keyword.other.clist
+READDVAL &P1 &P2
+/* <-------- keyword.other.clist
+OPENFILE INDD INPUT
+/* <-------- keyword.other.file.clist
+/*       ^^^^ variable.other.clist
+/*            ^^^^^ keyword.other.option.clist
+GETFILE INDD
+/* <------- keyword.other.file.clist
+/*      ^^^^ variable.other.clist
+CLOSFILE INDD
+/* <-------- keyword.other.file.clist
+SYSCALL SUBR &A
+/* <------- keyword.other.syscall.clist
+/*      ^^^^ entity.name.function.clist
+LISTDSI &DSN
+/* <------- keyword.other.clist
+DATA
+/* <---- keyword.other.clist
+ENDDATA
+/* <------- keyword.other.clist
+TERMIN DONE
+/* <------ keyword.other.clist
+ALLOCATE FILE(SYSPROC) DATASET('USER.CLIST') SHR REUSE
+/* <-------- support.function.tso.clist
+/*                             ^^^^^^^^^^^^ string.quoted.single.clist
+IF &RC = 0 THEN FREE FILE(SYSPROC)
+/*              ^^^^ support.function.tso.clist
+%MYCLIST
+/* <-------- entity.name.function.call.clist
+SET &MSG = 'FIRST PART +
+/*         ^^^^^^^^^^^^^ string.quoted.single.clist
+/*                     ^ punctuation.separator.continuation.line.clist
+SECOND PART'
+/* <------------ string.quoted.single.clist
+WRITE SPLIT -
+/*          ^ punctuation.separator.continuation.line.clist
+SET &Z = 007
+/*       ^^^ constant.numeric.integer.clist
