@@ -1,0 +1,4 @@
+# Grammars are the repository's content; Linguist skips JSON by default, so count them explicitly.
+grammars/*.tmLanguage.json linguist-detectable
+# Test fixtures are sample mainframe sources, not this repository's language (.csd reads as Csound).
+test/** linguist-documentation
