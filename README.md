@@ -1,15 +1,20 @@
 # mainframe-grammars
 
-TextMate grammars for mainframe languages that have no openly licensed grammar elsewhere.
+TextMate grammars for three mainframe languages: CICS CSD, TSO/E CLIST and Easytrieve.
 
 | Language | Scope | Extensions | Grammar |
 | --- | --- | --- | --- |
 | CICS CSD (DFHCSDUP resource definitions) | `source.cics-csd` | `.csd` | [`grammars/cics-csd.tmLanguage.json`](grammars/cics-csd.tmLanguage.json) |
-| CLIST (TSO/E command lists) | `source.clist` | `.clist` | [`grammars/clist.tmLanguage.json`](grammars/clist.tmLanguage.json) |
+| CLIST (TSO/E command lists) | `source.tso-clist` | `.clist` | [`grammars/tso-clist.tmLanguage.json`](grammars/tso-clist.tmLanguage.json) |
 | Easytrieve | `source.easytrieve` | `.ezt` | [`grammars/easytrieve.tmLanguage.json`](grammars/easytrieve.tmLanguage.json) |
 
 The grammars work in any TextMate-compatible editor, and the repository is also a VS Code extension.
 They are written from the public IBM and Broadcom language references.
+
+The CLIST grammar uses the scope `source.tso-clist` and language id `tso-clist` so it can be
+installed alongside other CLIST extensions that claim `source.clist`. The `.csd` and `.ezt`
+extensions are shared with Csound documents and EZT templates, so an editor may pick the wrong
+language for a file; set the language manually in that case.
 
 ## Tests
 

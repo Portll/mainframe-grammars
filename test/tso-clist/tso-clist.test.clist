@@ -1,0 +1,325 @@
+/* SYNTAX TEST "source.tso-clist" "CLIST"
+/* closed comment then code
+/* note */ SET &A = 1
+/* <- comment.block.tso-clist punctuation.definition.comment.begin.tso-clist
+/*      ^^ comment.block.tso-clist punctuation.definition.comment.end.tso-clist
+/*         ^^^ keyword.other.set.tso-clist
+/*             ^^ variable.other.tso-clist
+/*                ^ keyword.operator.assignment.tso-clist
+/*                  ^ constant.numeric.integer.tso-clist
+SET &B = 2 /* comment closed by the end of the line
+/*         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ comment.block.tso-clist
+SET &C = 3
+/* <--- keyword.other.set.tso-clist
+PROC 1 DSN MEMBER(ABC) DEBUG
+/* <---- keyword.other.proc.tso-clist
+/*   ^ constant.numeric.integer.tso-clist
+/*     ^^^ variable.parameter.positional.tso-clist
+/*         ^^^^^^ variable.parameter.keyword.tso-clist
+/*                     ^^^^^ variable.parameter.keyword.tso-clist
+CONTROL NOLIST NOMSG PROMPT END(DONE)
+/* <------- keyword.other.control.tso-clist
+/*      ^^^^^^ keyword.other.option.tso-clist
+/*             ^^^^^ keyword.other.option.tso-clist
+/*                   ^^^^^^ keyword.other.option.tso-clist
+/*                          ^^^ keyword.other.option.tso-clist
+/*                              ^^^^ keyword.control.terminator.tso-clist
+GLOBAL VAR1 VAR2
+/* <------ keyword.other.tso-clist
+NGLOBAL VAR3
+/* <------- keyword.other.tso-clist
+START: IF &LASTCC EQ 0 AND &MAXCC < 8 THEN +
+/* <----- entity.name.function.label.tso-clist
+/*   ^ punctuation.separator.label.tso-clist
+/*     ^^ keyword.control.tso-clist
+/*        ^^^^^^^ variable.language.control.tso-clist
+/*                ^^ keyword.operator.comparison.tso-clist
+/*                   ^ constant.numeric.integer.tso-clist
+/*                     ^^^ keyword.operator.logical.tso-clist
+/*                         ^^^^^^ variable.language.control.tso-clist
+/*                                ^ keyword.operator.comparison.tso-clist
+/*                                    ^^^^ keyword.control.tso-clist
+/*                                         ^ punctuation.separator.continuation.line.tso-clist
+  DO
+/*^^ keyword.control.tso-clist
+    SET &LEN = &LENGTH(&STR(&DSN))
+/*             ^^^^^^^ support.function.builtin.tso-clist
+/*                     ^^^^ support.function.builtin.tso-clist
+/*                          ^^^^ string.unquoted.argument.tso-clist
+    SET &X = &SUBSTR(1:3,&SYSUID)
+/*           ^^^^^^^ support.function.builtin.tso-clist
+/*                   ^ constant.numeric.integer.tso-clist
+/*                       ^^^^^^^ variable.language.control.tso-clist
+    SET &Y = &EVAL(&A + 2 * 3)
+/*           ^^^^^ support.function.builtin.tso-clist
+/*                    ^ keyword.operator.arithmetic.tso-clist
+/*                        ^ keyword.operator.arithmetic.tso-clist
+    SET &T = &SYSINDEX(&NRSTR(.),&DSN) &SYSCAPS(&N) &SYSLC(&N) &DATATYPE(&N)
+/*           ^^^^^^^^^ support.function.builtin.tso-clist
+/*                     ^^^^^^ support.function.builtin.tso-clist
+/*                                     ^^^^^^^^ support.function.builtin.tso-clist
+/*                                                  ^^^^^^ support.function.builtin.tso-clist
+/*                                                             ^^^^^^^^^ support.function.builtin.tso-clist
+    SET &D = &SYSDATE &&SUFFIX
+/*           ^^^^^^^^ variable.language.control.tso-clist
+/*                    ^^ keyword.operator.logical.tso-clist
+/*                      ^^^^^^ - variable.other.tso-clist
+  END
+/*^^^ keyword.control.tso-clist
+ELSE GOTO FAIL
+/* <---- keyword.control.tso-clist
+/*   ^^^^ keyword.control.goto.tso-clist
+/*        ^^^^ entity.name.function.label.tso-clist
+IF &A NE 'YES' THEN EXIT CODE(12)
+/*    ^^ keyword.operator.comparison.tso-clist
+/*       ^^^^^ string.quoted.single.tso-clist
+/*                  ^^^^ keyword.control.tso-clist
+/*                       ^^^^ keyword.other.tso-clist
+/*                            ^^ constant.numeric.integer.tso-clist
+DO WHILE &I <= 10
+/* <-- keyword.control.tso-clist
+/* ^^^^^ keyword.control.tso-clist
+/*          ^^ keyword.operator.comparison.tso-clist
+END
+DO UNTIL &I GE 10
+/* ^^^^^ keyword.control.tso-clist
+END
+SELECT &A
+/* <------ keyword.control.tso-clist
+  WHEN (1) WRITE ONE
+/*^^^^ keyword.control.tso-clist
+/*         ^^^^^ keyword.other.write.tso-clist
+/*               ^^^ string.unquoted.text.tso-clist
+  OTHERWISE WRITENR VALUE IS &A
+/*^^^^^^^^^ keyword.control.tso-clist
+/*          ^^^^^^^ keyword.other.write.tso-clist
+/*                  ^^^^^^^^^ string.unquoted.text.tso-clist
+/*                           ^^ variable.other.tso-clist
+END
+ERROR DO
+/* <----- keyword.control.tso-clist
+  RETURN
+/*^^^^^^ keyword.control.tso-clist
+END
+ATTN OFF
+/* <---- keyword.control.tso-clist
+READ &ANSWER
+/* <---- keyword.other.tso-clist
+READDVAL &P1 &P2
+/* <-------- keyword.other.tso-clist
+OPENFILE INDD INPUT
+/* <-------- keyword.other.file.tso-clist
+/*       ^^^^ variable.other.tso-clist
+/*            ^^^^^ keyword.other.option.tso-clist
+GETFILE INDD
+/* <------- keyword.other.file.tso-clist
+/*      ^^^^ variable.other.tso-clist
+CLOSFILE INDD
+/* <-------- keyword.other.file.tso-clist
+SYSCALL SUBR &A
+/* <------- keyword.other.syscall.tso-clist
+/*      ^^^^ entity.name.function.call.tso-clist
+LISTDSI &DSN
+/* <------- keyword.other.tso-clist
+DATA
+/* <---- keyword.other.tso-clist
+ENDDATA
+/* <------- keyword.other.tso-clist
+TERMIN DONE
+/* <------ keyword.other.tso-clist
+ALLOCATE FILE(SYSPROC) DATASET('USER.CLIST') SHR REUSE
+/* <-------- support.function.tso.tso-clist
+/*                             ^^^^^^^^^^^^ string.quoted.single.tso-clist
+IF &RC = 0 THEN FREE FILE(SYSPROC)
+/*              ^^^^ support.function.tso.tso-clist
+%MYCLIST
+/* <-------- entity.name.function.call.tso-clist
+SET &MSG = 'FIRST PART +
+/*         ^^^^^^^^^^^^ - string.quoted.single.tso-clist
+/*                     ^ punctuation.separator.continuation.line.tso-clist
+SECOND PART'
+/* <------------ - string.quoted.single.tso-clist
+WRITE SPLIT -
+/*          ^ punctuation.separator.continuation.line.tso-clist
+SET &Z = 007
+/* <------------ string.unquoted.text.tso-clist
+/* <--- - keyword.other.set.tso-clist
+/*       ^^^ - constant.numeric.integer.tso-clist
+PROC 0 DSN /* dataset name   
+/*     ^^^ variable.parameter.keyword.tso-clist
+/*         ^^^^^^^^^^^^^^^^^^ comment.block.tso-clist
+SET &A = 1
+/* <--- keyword.other.set.tso-clist
+/*  ^^ variable.other.tso-clist
+CONTROL NOMSG /* unclosed   
+/*      ^^^^^ keyword.other.option.tso-clist
+SET &A = 1
+/* <--- keyword.other.set.tso-clist
+PROC 0 A +
+/*       ^ punctuation.separator.continuation.line.tso-clist
+  B /* trailing +
+/*^ variable.parameter.keyword.tso-clist
+/*              ^ comment.block.tso-clist
+SET &A = 1
+/* <--- keyword.other.set.tso-clist
+PROC 2 FIRST SECOND THIRD FOURTH(4)
+/*     ^^^^^ variable.parameter.positional.tso-clist
+/*           ^^^^^^ variable.parameter.positional.tso-clist
+/*                  ^^^^^ variable.parameter.keyword.tso-clist
+/*                        ^^^^^^ variable.parameter.keyword.tso-clist
+PROC 3 P1 +
+  P2 P3 K1
+/*^^ variable.parameter.positional.tso-clist
+/*   ^^ variable.parameter.positional.tso-clist
+/*      ^^ variable.parameter.keyword.tso-clist
+PROC 9 A B C D E F G H I J
+/*                     ^ variable.parameter.positional.tso-clist
+/*                       ^ variable.parameter.keyword.tso-clist
+PROC 0 K1 K2(DFLT)
+/*     ^^ variable.parameter.keyword.tso-clist
+/*        ^^ variable.parameter.keyword.tso-clist
+TIME: SET &B = 2
+/* <---- entity.name.function.label.tso-clist
+/* <---- - support.function.tso.tso-clist
+/*    ^^^ keyword.other.set.tso-clist
+HELP: LIST: DELETE: CANCEL:
+/* <---- entity.name.function.label.tso-clist
+/* <---- - support.function.tso.tso-clist
+LIST: TIME
+/* <---- entity.name.function.label.tso-clist
+/*    ^^^^ support.function.tso.tso-clist
+DELETE: WRITE X
+/* <------ entity.name.function.label.tso-clist
+CANCEL: RETURN
+/* <------ entity.name.function.label.tso-clist
+/* <------ - support.function.tso.tso-clist
+WRITE FIRST PART -
+  SECOND PART LIST
+/*^^^^^^^^^^^^^^^^ string.unquoted.text.tso-clist
+/*            ^^^^ - support.function.tso.tso-clist
+CONTROL NOMSG -
+  NOLIST END(ENDO)
+/*^^^^^^ keyword.other.option.tso-clist
+/*           ^^^^ keyword.control.terminator.tso-clist
+IF &NAME = O'NEIL THEN DO
+/*          ^^^^^ - string.quoted.single.tso-clist
+/*                ^^^^ keyword.control.tso-clist
+/*                     ^^ keyword.control.tso-clist
+SET &M = O'NEIL -
+  TEXT
+IF &A = 1 THEN DO
+/* <-- keyword.control.tso-clist
+/* <-- - string.quoted.single.tso-clist
+SET &Q = 'IT''S'
+/*       ^^^^^^^ string.quoted.single.tso-clist
+ISPEXEC  CONTROL ERRORS RETURN
+/* <------- support.function.tso.tso-clist
+/*       ^^^^^^^ - keyword.other.control.tso-clist
+/*                      ^^^^^^ - keyword.control.tso-clist
+ISREDIT MACRO (PARM)
+/* <------- support.function.tso.tso-clist
+/*             ^^^^ - keyword.other.tso-clist
+THEN ISPEXEC DISPLAY PANEL(&PNL)
+/*   ^^^^^^^ support.function.tso.tso-clist
+/*                         ^^^^ variable.other.tso-clist
+SET &SYSOUTTRAP = 0
+/*  ^^^^^^^^^^^ variable.language.control.tso-clist
+SET &LASTCC = 0
+/*  ^^^^^^^ variable.language.control.tso-clist
+GOTO &L
+/* <---- keyword.control.goto.tso-clist
+/*   ^^ variable.other.tso-clist
+SYSCALL SUB1
+/*      ^^^^ entity.name.function.call.tso-clist
+IF &A ^> 1 THEN EXIT
+/*    ^^ keyword.operator.comparison.tso-clist
+IF &A ^< 1 THEN EXIT
+/*    ^^ keyword.operator.comparison.tso-clist
+IF &A ¬= 1 | &B ¬> 2 THEN EXIT
+/*    ^^ keyword.operator.comparison.tso-clist
+/*         ^ keyword.operator.logical.tso-clist
+/*              ^^ keyword.operator.comparison.tso-clist
+IF &A NG 1 AND &B NL 2 THEN EXIT
+/*    ^^ keyword.operator.comparison.tso-clist
+/*                ^^ keyword.operator.comparison.tso-clist
+SET &R = &EVAL(&A // 3 ** 2)
+/*                ^^ keyword.operator.arithmetic.tso-clist
+/*                     ^^ keyword.operator.arithmetic.tso-clist
+SELECT
+  WHEN (1) CALL 'X'
+/*^^^^ keyword.control.tso-clist
+/*     ^ punctuation.section.parens.begin.tso-clist
+/*      ^ constant.numeric.integer.tso-clist
+/*         ^^^^ support.function.tso.tso-clist
+/*              ^^^ string.quoted.single.tso-clist
+  WHEN (&A = &STR(X) | 2:5) DELETE 'A.B'
+/*      ^^ variable.other.tso-clist
+/*         ^ keyword.operator.comparison.tso-clist
+/*           ^^^^ support.function.builtin.tso-clist
+/*                   ^ keyword.operator.logical.tso-clist
+/*                      ^ punctuation.separator.colon.tso-clist
+/*                          ^^^^^^ support.function.tso.tso-clist
+  OTHERWISE LISTCAT
+/*^^^^^^^^^ keyword.control.tso-clist
+/*          ^^^^^^^ support.function.tso.tso-clist
+END
+ERROR SEND 'FAILED'
+/* <----- keyword.control.tso-clist
+/*    ^^^^ support.function.tso.tso-clist
+ATTN TIME
+/* <---- keyword.control.tso-clist
+/*   ^^^^ support.function.tso.tso-clist
+DO LISTALC
+/* <-- keyword.control.tso-clist
+/* ^^^^^^^ support.function.tso.tso-clist
+END
+DATA PROMPT
+/* <---- keyword.other.tso-clist
+/*   ^^^^^^ keyword.other.tso-clist
+  &PASSWD
+/*^^^^^^^ variable.other.tso-clist
+ENDDATA
+/* <------- keyword.other.tso-clist
+DATA
+  END SAVE
+/*^^^ - keyword.control.tso-clist
+  LISTCAT LEVEL(&HLQ)
+/*^^^^^^^ support.function.tso.tso-clist
+/*              ^^^^ variable.other.tso-clist
+ENDDATA
+/* <------- keyword.other.tso-clist
+END
+/* <--- keyword.control.tso-clist
+PUTFILE OUTDD
+/* <------- keyword.other.file.tso-clist
+/*      ^^^^^ variable.other.tso-clist
+SYSREF &PARM1
+/* <------ keyword.other.tso-clist
+TERMIN DONE NEXT
+/* <------ keyword.other.tso-clist
+SET &N = &SYSNSUB(1,&&VAR)
+/*       ^^^^^^^^ support.function.builtin.tso-clist
+SET &S = &SYSONEBYTE(&A) &SYSTWOBYTE(&B)
+/*       ^^^^^^^^^^^ support.function.builtin.tso-clist
+/*                       ^^^^^^^^^^^ support.function.builtin.tso-clist
+IF &SYSDSN('USER.DATA') = OK THEN EXIT
+/* ^^^^^^^ support.function.builtin.tso-clist
+/*         ^^^^^^^^^^^ string.quoted.single.tso-clist
+DO &I = 1 TO 10 BY 2
+/* <-- keyword.control.tso-clist
+/* ^^ variable.other.tso-clist
+/*    ^ keyword.operator.comparison.tso-clist
+/*      ^ constant.numeric.integer.tso-clist
+/*        ^^ keyword.control.tso-clist
+/*           ^^ constant.numeric.integer.tso-clist
+/*              ^^ keyword.control.tso-clist
+/*                 ^ constant.numeric.integer.tso-clist
+END
+LISTDSI &DSN DIRECTORY
+WRITE &SYSTRKSCYL &SYSBLKSTRK &SYSADIRBLK &SYSUDIRBLK &SYSUPDATED &SYSPASSWORD
+/*    ^^^^^^^^^^^ variable.language.control.tso-clist
+/*                ^^^^^^^^^^^ variable.language.control.tso-clist
+/*                            ^^^^^^^^^^^ variable.language.control.tso-clist
+/*                                        ^^^^^^^^^^^ variable.language.control.tso-clist
+/*                                                    ^^^^^^^^^^^ variable.language.control.tso-clist
+/*                                                                ^^^^^^^^^^^^ variable.language.control.tso-clist
