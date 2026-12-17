@@ -243,3 +243,116 @@ DEFINE FILE(F3) GROUP(G)
 *<------------- string.unquoted.value.cics-csd - comment.line.asterisk.cics-csd
 *            ^ punctuation.section.parens.end.cics-csd
 *                   ^^ constant.numeric.integer.cics-csd
+* commands abbreviate to their uppercase part: ALter, APpend, Copy, DEFine,
+* DELete, EXTract, INITialize, LIst, MIGrate, REMove, SERvice, UPgrade,
+* USERdefine, VERify (IBM DFHCSDUP Figure 1)
+INIT
+*<---- keyword.control.command.cics-csd
+UP
+*<-- keyword.control.command.cics-csd
+LI G(SETM*)
+*<-- keyword.control.command.cics-csd
+*  ^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*    ^^^^^ entity.name.resource.cics-csd
+C G(SETMP3) T(PCTZ4) Replace
+*<- keyword.control.command.cics-csd
+*           ^ entity.other.attribute-name.cics-csd
+*                    ^^^^^^^ keyword.other.option.cics-csd
+AP LI(SECLIST)  To(MODLIST) FR(CSDF1)
+*<-- keyword.control.command.cics-csd
+*  ^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+USER PROGRAM(P2) GROUP(G)
+*<---- keyword.control.command.cics-csd
+* an abbreviated command ends the previous statement
+DEFINE TRANSACTION(T1) GROUP(G) PROGRAM(P1)
+AL PROGRAM(P1) GROUP(G) RELOAD(YES)
+*<-- keyword.control.command.cics-csd
+*  ^^^^^^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*          ^^ entity.name.resource.cics-csd
+DEFINE TRANSACTION(T2) GROUP(G) PROGRAM(P1)
+DEL PROGRAM(P1) GROUP(G)
+*<--- keyword.control.command.cics-csd
+*   ^^^^^^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+       ALL
+*      ^^^ keyword.other.option.cics-csd - keyword.control.command.cics-csd
+REM G(G) LI(L1)
+*<--- keyword.control.command.cics-csd
+*   ^ storage.type.resource.cics-csd
+*        ^^ storage.type.resource.cics-csd
+* a command needs a blank or the end of the record after it
+DEFINE PROGRAM(P4) GROUP(G)
+       C1(X) CO(Y)
+*      ^^ entity.other.attribute-name.cics-csd - keyword.control.command.cics-csd
+*            ^^ entity.other.attribute-name.cics-csd - keyword.control.command.cics-csd
+       COPYX
+*      ^^^^^ - keyword.control.command.cics-csd
+       DESCRIPTION(C)
+*                  ^ string.unquoted.description.cics-csd - keyword.control.command.cics-csd
+* resource, GROUP and LIST keywords abbreviate in the resource position
+DEF PROG(PAY01) G(PAYG)
+*   ^^^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*        ^^^^^ entity.name.resource.cics-csd
+*               ^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*                 ^^^^ entity.name.resource.cics-csd
+DEFINE TRANS(T1) GROUP(G)
+*      ^^^^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*            ^^ entity.name.resource.cics-csd
+DEFINE TD(CSSL) GR(G)
+*      ^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*         ^^^^ entity.name.resource.cics-csd
+*               ^^ storage.type.resource.cics-csd
+APPEND LI(SECLIST) TO(MODLIST)
+*      ^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*         ^^^^^^^ entity.name.resource.cics-csd
+*                  ^^ entity.other.attribute-name.cics-csd
+* deeper in the statement a resource keyword is an attribute
+DEFINE TRANSACTION(T3) GROUP(G) PROG(P1) PROF(DFHCICST) DUMP(YES)
+*                               ^^^^ entity.other.attribute-name.cics-csd - storage.type.resource.cics-csd
+*                                    ^^ string.unquoted.value.cics-csd - entity.name.resource.cics-csd
+*                                        ^^^^ entity.other.attribute-name.cics-csd - storage.type.resource.cics-csd
+*                                                       ^^^^ entity.other.attribute-name.cics-csd - storage.type.resource.cics-csd
+DEFINE DUMPCODE(SR0001) GROUP(G)
+*      ^^^^^^^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*               ^^^^^^ entity.name.resource.cics-csd
+DEFINE DU(SR0002) GROUP(G)
+*      ^^ storage.type.resource.cics-csd - entity.other.attribute-name.cics-csd
+*         ^^^^^^ entity.name.resource.cics-csd
+* blanks may stand between ( and the opening apostrophe
+DEFINE PROGRAM(P3) GROUP(G) DESCRIPTION( 'a)b' ) STATUS(ENABLED)
+*                                        ^^^^^ string.quoted.single.cics-csd
+*                                                ^^^^^^ entity.other.attribute-name.cics-csd
+*                                       ^ string.unquoted.description.cics-csd - string.quoted.single.cics-csd
+*                                             ^ string.unquoted.description.cics-csd - string.quoted.single.cics-csd
+       HOST( a'b) PORT(80)
+*            ^^^ string.unquoted.value.cics-csd - string.quoted.single.cics-csd
+*                 ^^^^ entity.other.attribute-name.cics-csd
+* a doubled apostrophe split by the column-72 continuation is one escape
+       DESCRIPTION('It                                                '*
+*                                                                     ^ string.quoted.single.cics-csd constant.character.escape.cics-csd
+*                                                                      ^ punctuation.separator.continuation.cics-csd
+'s the menu') STATUS(ENABLED)
+*<- string.quoted.single.cics-csd constant.character.escape.cics-csd
+*<----------- string.quoted.single.cics-csd
+*             ^^^^^^ entity.other.attribute-name.cics-csd
+* so a closing apostrophe in column 71 takes the escape scope, but the value
+* still closes when the next record does not start with an apostrophe
+       DESCRIPTION('abc                                               '*
+) STATUS(ENABLED)
+*<- punctuation.section.parens.end.cics-csd
+* ^^^^^^ entity.other.attribute-name.cics-csd
+* after a column-72 continuation, column 73 is the sequence field
+       DESCRIPTION(abc                                                 *)0000010
+*                                                                       ^^^^^^^^ comment.line.sequence-number.cics-csd - punctuation.section.parens.end.cics-csd
+continued) PORT(80)
+*<--------- string.unquoted.description.cics-csd
+*          ^^^^ entity.other.attribute-name.cics-csd
+       DESCRIPTION('abc                                                *'0000020
+*                                                                       ^^^^^^^^ string.quoted.single.cics-csd comment.line.sequence-number.cics-csd - punctuation.definition.string.end.cics-csd
+def') PORT(80)
+*<--- string.quoted.single.cics-csd
+*     ^^^^ entity.other.attribute-name.cics-csd
+       HOST(a(b                                                        *)0000030
+*                                                                       ^^^^^^^^ comment.line.sequence-number.cics-csd
+c)d) PORT(80)
+*<- string.unquoted.value.cics-csd
+*    ^^^^ entity.other.attribute-name.cics-csd

@@ -85,6 +85,11 @@ DEFINE WS-FLAG S 1 A VALUE 'Y'
 *                  ^^ constant.numeric.integer.easytrieve
 *                     ^^^^^ keyword.other.easytrieve
 *                           ^^^^^^ variable.other.easytrieve
+* A field definition may follow a period separator.
+  A-FLD 1 5 A. B-FLD 6 5 N
+*              ^^^^^ variable.other.definition.easytrieve
+*                    ^ constant.numeric.integer.easytrieve
+*                        ^ storage.type.field.easytrieve
 FILE PERSNL VSAM (F)
 *    ^^^^^^ entity.name.type.file.easytrieve
 *           ^^^^ keyword.other.easytrieve
@@ -94,6 +99,10 @@ FILE IN1 F(80) CARD
 *        ^ keyword.other.easytrieve
 *          ^^ constant.numeric.integer.easytrieve
 *              ^^^^ keyword.other.easytrieve
+FILE CODES TABLE INSTREAM
+*    ^^^^^ entity.name.type.file.easytrieve
+*          ^^^^^ keyword.other.easytrieve
+*                ^^^^^^^^ keyword.other.easytrieve
 * F, V and U are record formats only on a FILE statement.
   F 1 1 A
 * ^ variable.other.definition.easytrieve
@@ -119,6 +128,23 @@ JOB INPUT PERSNL +
 *        ^^^^^^^^^^^ meta.continuation.easytrieve entity.name.function.easytrieve
 *                    ^^^^^ keyword.other.easytrieve
 *                          ^^^^^^^^ entity.name.function.easytrieve
+* Synchronized files: each name in the INPUT list is a file, each KEY a field.
+JOB INPUT (PERSNL KEY (EMP#) PAYFILE KEY (EMP#)) NAME MATCH-JOB
+*         ^ punctuation.section.parens.begin.easytrieve
+*          ^^^^^^ entity.name.type.file.easytrieve
+*                 ^^^ keyword.other.easytrieve
+*                      ^^^^ variable.other.easytrieve
+*                      ^^^^ - entity.name.type.file.easytrieve
+*                            ^^^^^^^ entity.name.type.file.easytrieve
+*                                         ^^^^ variable.other.easytrieve
+*                                                ^^^^ keyword.other.easytrieve
+*                                                     ^^^^^^^^^ entity.name.function.easytrieve
+JOB INPUT (PERSNL KEY (EMP#) +
+*          ^^^^^^ entity.name.type.file.easytrieve
+           PAYFILE KEY EMP#)
+*          ^^^^^^^ entity.name.type.file.easytrieve
+*                      ^^^^ variable.other.easytrieve
+*                      ^^^^ - entity.name.type.file.easytrieve
 * Keywords inside hyphenated names stay part of the name.
   MY-JOB-NAME = IF-COUNT + END-DO-FLAG
 * ^^^^^^^^^^^ variable.other.easytrieve
@@ -172,6 +198,14 @@ JOB INPUT PERSNL +
     WS-C EQ WS-A
 *        ^^ keyword.operator.assignment.easytrieve
 *           ^^^^ variable.other.easytrieve
+* ROUNDED, TRUNCATED and INTEGER may come between the target and the operator.
+    WS-AMT ROUNDED = GROSS * 1.05
+*          ^^^^^^^ keyword.other.easytrieve
+*                  ^ keyword.operator.assignment.easytrieve
+    WS-CNT INTEGER TRUNCATED EQ WS-AMT / 3
+*          ^^^^^^^ keyword.other.easytrieve
+*                  ^^^^^^^^^ keyword.other.easytrieve
+*                            ^^ keyword.operator.assignment.easytrieve
     RETURN-CODE = 4
 *   ^^^^^^^^^^^ variable.language.system.easytrieve
 *               ^ keyword.operator.assignment.easytrieve
@@ -201,6 +235,12 @@ JOB INPUT PERSNL +
 *   ^^^^ keyword.other.easytrieve
 *        ^^^^^^^ string.quoted.single.hex.easytrieve
 *                ^^ keyword.other.easytrieve
+    SEARCH CODES WITH WS-CODE GIVING WS-DESC
+*   ^^^^^^ keyword.other.easytrieve
+*                             ^^^^^^ keyword.other.easytrieve
+*                                    ^^^^^^^ variable.other.easytrieve
+    MOVE WS-A TO WS-B FILL '*'
+*                     ^^^^ keyword.other.easytrieve
   END-IF
 * ^^^^^^ keyword.control.easytrieve
   CASE WS-CODE
@@ -310,6 +350,19 @@ SORT PERSNL TO SORTED USING (DEPT D) NAME MYSORT BEFORE SRT-PROC
 *                                         ^^^^^^ entity.name.function.easytrieve
 *                                                ^^^^^^ keyword.other.easytrieve
 *                                                       ^^^^^^^^ entity.name.function.easytrieve
+* Inside USING, NAME is a key field and the key after it is not a procedure.
+SORT PERSNL TO SORTED USING (NAME DEPT D) NAME SRT1
+*                            ^^^^ variable.other.easytrieve
+*                            ^^^^ - keyword.other.easytrieve
+*                                 ^^^^ variable.other.easytrieve
+*                                 ^^^^ - entity.name.function.easytrieve
+*                                         ^^^^ keyword.other.easytrieve
+*                                              ^^^^ entity.name.function.easytrieve
+* A REPORT with no name: its first option is not the name.
+REPORT CONTROLSKIP 2
+*      ^^^^^^^^^^^ keyword.other.easytrieve
+*      ^^^^^^^^^^^ - entity.name.section.report.easytrieve
+*                  ^ constant.numeric.integer.easytrieve
 REPORT PAY-RPT PRINTER RPTFILE SUMMARY LINESIZE 132 +
 * <------ keyword.other.declaration.easytrieve
 *      ^^^^^^^ entity.name.section.report.easytrieve
@@ -355,6 +408,15 @@ HALF' TALLY
 *   ^ punctuation.definition.string.end.easytrieve
 *     ^^^^^ variable.language.system.easytrieve
 *     ^^^^^ - string.quoted.single.easytrieve
+  TITLE 04 'THREE +
+*           ^^^^^ string.quoted.single.easytrieve
+LINE +
+* <---- string.quoted.single.easytrieve
+*    ^ punctuation.separator.continuation.easytrieve
+LITERAL' TALLY
+* <------- string.quoted.single.easytrieve
+*        ^^^^^ variable.language.system.easytrieve
+*        ^^^^^ - string.quoted.single.easytrieve
   DISPLAY 'IT''S' -
 *                 ^ punctuation.separator.continuation.easytrieve
 'MORE'
@@ -396,9 +458,30 @@ ENDPAGE
 *                                                                       ^^^^^^^^ meta.continuation.easytrieve comment.line.sequence-number.easytrieve
   WS-B
 * ^^^^ meta.continuation.easytrieve variable.other.easytrieve
+* Every continued line stays in the one continuation.
+  DISPLAY WS-A +
+    WS-B +
+*   ^^^^ meta.continuation.easytrieve variable.other.easytrieve
+*        ^ meta.continuation.easytrieve punctuation.separator.continuation.easytrieve
+    WS-C
+*   ^^^^ meta.continuation.easytrieve variable.other.easytrieve
+  DISPLAY WS-D
+*         ^^^^ - meta.continuation.easytrieve
   DISPLAY (XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX)00040000
 *                                                                      ^ punctuation.section.parens.end.easytrieve
 *                                                                       ^^^^^^^^ comment.line.sequence-number.easytrieve
+* The sequence field is never decimals, a report name or part of a label.
+  EMPNAME     17  20  A                                                 00010000
+*                     ^ storage.type.field.easytrieve
+*                                                                       ^^^^^^^^ comment.line.sequence-number.easytrieve
+*                                                                       ^^^^^^^^ - constant.numeric.integer.easytrieve
+RTN-1                                                                   00060000
+* <----- entity.name.function.label.easytrieve
+*                                                                       ^^^^^^^^ comment.line.sequence-number.easytrieve
+  PRINT                                                                 PAY00020
+* ^^^^^ keyword.other.easytrieve
+*                                                                       ^^^^^^^^ comment.line.sequence-number.easytrieve
+*                                                                       ^^^^^^^^ - entity.name.section.report.easytrieve
 MACRO 2 FNAME RLEN
 * <----- keyword.other.declaration.easytrieve
 *     ^ constant.numeric.integer.easytrieve
