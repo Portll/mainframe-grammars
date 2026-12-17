@@ -5,36 +5,83 @@
   "fileTypes": ["csd"],
   "patterns": [
     { "include": "#comment" },
-    { "include": "#command" },
-    { "include": "#description" },
-    { "include": "#attribute" },
-    { "include": "#option" }
+    { "include": "#statement-delete" },
+    { "include": "#statement" },
+    { "include": "#operands" }
   ],
   "repository": {
     "comment": {
-      "comment": "DFHCSDUP: a record with * in column 1 is a comment; leading blanks tolerated.",
-      "match": "^\\s*(\\*).*$",
+      "comment": "DFHCSDUP: a record with * in column 1 is a comment.",
+      "match": "^(\\*).*$",
       "name": "comment.line.asterisk.cics-csd",
       "captures": {
         "1": { "name": "punctuation.definition.comment.cics-csd" }
       }
     },
-    "command": {
-      "comment": "A command starts a record: DEFINE TYPE(name), DELETE GROUP(name), LIST ALL, ...",
-      "match": "(?i)^\\s*(USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?(?:\\s+(ATOMSERVICE|BUNDLE|CONNECTION|CORBASERVER|DB2CONN|DB2ENTRY|DB2TRAN|DJAR|DOCTEMPLATE|ENQMODEL|EPADAPTER|EPADAPTERSET|EVENTBINDING|EVENTPROCESS|FENODE|FEPOOL|FEPROPSET|FETARGET|FILE|GROUP|IPCONN|JOURNALMODEL|JVMSERVER|LIBRARY|LIST|LSRPOOL|MAPSET|MQCONN|MQINI|MQMONITOR|MQQUEUE|OSGIBUNDLE|PACKAGESET|PARTITIONSET|PARTNER|PIPELINE|POLICY|PROCESSTYPE|PROFILE|PROGRAM|REQUESTMODEL|SESSIONS|TCPIPSERVICE|TDQUEUE|TERMINAL|TRANCLASS|TRANSACTION|TSMODEL|TYPETERM|URIMAP|WEBSERVICE|XMLTRANSFORM)\\s*(\\()\\s*([^()\\s']*)\\s*(\\)))?",
-      "captures": {
+    "statement": {
+      "comment": "A command starts a statement; its operands run on until the next record that starts with a command.",
+      "begin": "(?i)^\\s*(USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?",
+      "end": "(?i)^(?=\\s*(?:USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\())",
+      "beginCaptures": {
         "1": { "name": "keyword.control.command.cics-csd" },
-        "2": { "name": "keyword.other.option.cics-csd" },
-        "3": { "name": "storage.type.resource.cics-csd" },
-        "4": { "name": "punctuation.section.parens.begin.cics-csd" },
-        "5": { "name": "entity.name.resource.cics-csd" },
-        "6": { "name": "punctuation.section.parens.end.cics-csd" }
+        "2": { "name": "keyword.other.option.cics-csd" }
+      },
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#target" },
+        { "include": "#operands" }
+      ]
+    },
+    "statement-delete": {
+      "begin": "(?i)^\\s*(DELETE)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?",
+      "end": "(?i)^(?=\\s*(?:(?:USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\()|REMOVE\\s+(?:GROUP|LIST)\\s*\\())",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.command.cics-csd" },
+        "2": { "name": "keyword.other.option.cics-csd" }
+      },
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#target" },
+        { "include": "#operands" }
+      ]
+    },
+    "target": {
+      "begin": "(?i)(?<![\\w@#$-])(ATOMSERVICE|BUNDLE|CONNECTION|CORBASERVER|DB2CONN|DB2ENTRY|DB2TRAN|DJAR|DOCTEMPLATE|ENQMODEL|EVENTPROCESS|FILE|IPCONN|JOURNALMODEL|JVMSERVER|LIBRARY|LSRPOOL|MAPSET|MQCONN|MQMONITOR|MQQUEUE|PACKAGESET|PARTITIONSET|PARTNER|PIPELINE|PROCESSTYPE|PROFILE|PROGRAM|REQUESTMODEL|SESSIONS|TABLE|TCPIPSERVICE|TDQUEUE|TERMINAL|TRANCLASS|TRANSACTION|TSMODEL|TYPETERM|URIMAP|WEBSERVICE)\\s*(\\()\\s*([^()\\s']*)\\s*(\\))",
+      "end": "(?i)^(?=\\s*(?:USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\())",
+      "beginCaptures": {
+        "1": { "name": "storage.type.resource.cics-csd" },
+        "2": { "name": "punctuation.section.parens.begin.cics-csd" },
+        "3": { "name": "entity.name.resource.cics-csd" },
+        "4": { "name": "punctuation.section.parens.end.cics-csd" }
+      },
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#operands" }
+      ]
+    },
+    "operands": {
+      "patterns": [
+        { "include": "#group-list" },
+        { "include": "#description" },
+        { "include": "#attribute" },
+        { "include": "#option" },
+        { "include": "#continuation" },
+        { "include": "#sequence" }
+      ]
+    },
+    "group-list": {
+      "match": "(?i)(?<![\\w@#$-])(GROUP|LIST)\\s*(\\()\\s*([^()\\s']*)\\s*(\\))",
+      "captures": {
+        "1": { "name": "storage.type.resource.cics-csd" },
+        "2": { "name": "punctuation.section.parens.begin.cics-csd" },
+        "3": { "name": "entity.name.resource.cics-csd" },
+        "4": { "name": "punctuation.section.parens.end.cics-csd" }
       }
     },
     "description": {
-      "comment": "DESCRIPTION(free text): the whole value is a string.",
-      "begin": "(?i)\\b(DESCRIPTION)\\s*(\\()",
-      "end": "(\\))|(?<![*\\n])$",
+      "comment": "DESCRIPTION(free text), abbreviable to DESC: the whole value is a string.",
+      "begin": "(?i)(?<![\\w@#$-])(DESC(?:RIPTION|RIPTIO|RIPTI|RIPT|RIP|RI|R)?)\\s*(\\()",
+      "end": "(\\))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "beginCaptures": {
         "1": { "name": "entity.other.attribute-name.cics-csd" },
         "2": { "name": "punctuation.section.parens.begin.cics-csd" }
@@ -45,14 +92,21 @@
       "contentName": "string.unquoted.description.cics-csd",
       "patterns": [
         { "include": "#quoted" },
+        { "include": "#text" }
+      ]
+    },
+    "text": {
+      "patterns": [
+        { "match": "''", "name": "constant.character.escape.cics-csd" },
         { "include": "#parens-text" },
-        { "include": "#continuation" }
+        { "include": "#continuation" },
+        { "include": "#sequence" }
       ]
     },
     "attribute": {
       "comment": "KEYWORD(value). The value ends at its closing paren or at end of line unless column 72 holds the * continuation.",
       "begin": "(?i)\\b([A-Z@#$][A-Z0-9@#$_-]*)\\s*(\\()",
-      "end": "(\\))|(?<![*\\n])$",
+      "end": "(\\))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "beginCaptures": {
         "1": { "name": "entity.other.attribute-name.cics-csd" },
         "2": { "name": "punctuation.section.parens.begin.cics-csd" }
@@ -62,14 +116,15 @@
       },
       "contentName": "string.unquoted.value.cics-csd",
       "patterns": [
+        { "include": "#quoted" },
         { "include": "#value" }
       ]
     },
     "value": {
       "patterns": [
-        { "include": "#quoted" },
         { "include": "#parens-value" },
         { "include": "#continuation" },
+        { "include": "#sequence" },
         {
           "match": "(?i)(?<![\\w@#$.\\-/])(YES|NO)(?![\\w@#$.\\-/])",
           "name": "constant.language.boolean.cics-csd"
@@ -85,45 +140,48 @@
       ]
     },
     "quoted": {
-      "comment": "Apostrophe-quoted value; a doubled apostrophe is an escaped one.",
-      "begin": "'",
-      "end": "'(?!')|(?<![*\\n])$",
+      "comment": "Apostrophe-quoted value: the apostrophe must be the first character of the value; a doubled apostrophe is an escaped one.",
+      "begin": "(?<=\\()'",
+      "end": "('(?!'))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "beginCaptures": {
         "0": { "name": "punctuation.definition.string.begin.cics-csd" }
       },
       "endCaptures": {
-        "0": { "name": "punctuation.definition.string.end.cics-csd" }
+        "1": { "name": "punctuation.definition.string.end.cics-csd" }
       },
       "name": "string.quoted.single.cics-csd",
       "patterns": [
         { "match": "''", "name": "constant.character.escape.cics-csd" },
-        { "include": "#continuation" }
+        { "include": "#continuation" },
+        { "include": "#sequence" }
       ]
     },
     "parens-text": {
       "comment": "Balanced parentheses inside free text, e.g. DESCRIPTION(call (RFC6902) op).",
       "begin": "\\(",
-      "end": "\\)|(?<![*\\n])$",
+      "end": "\\)|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "patterns": [
-        { "include": "#quoted" },
-        { "include": "#parens-text" },
-        { "include": "#continuation" }
+        { "include": "#text" }
       ]
     },
     "parens-value": {
       "begin": "\\(",
-      "end": "\\)|(?<![*\\n])$",
+      "end": "\\)|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "patterns": [
         { "include": "#value" }
       ]
     },
     "continuation": {
-      "comment": "An * ending a record inside a value continues the value on the next record (column 72 rule).",
-      "match": "\\*$",
+      "comment": "An * in column 72 continues a value on the next record (column 72 rule).",
+      "match": "(?<=^.{71})\\*",
       "name": "punctuation.separator.continuation.cics-csd"
     },
+    "sequence": {
+      "match": "(?<=^.{72})[^\\n]+",
+      "name": "comment.line.sequence-number.cics-csd"
+    },
     "option": {
-      "comment": "Bare operands: DELETE GROUP(x) ALL, LIST ALL OBJECTS, COPY ... REPLACE|MERGE, UPGRADE REPLACE.",
+      "comment": "Bare operands: DELETE GROUP(x) ALL|REMOVE, LIST ALL OBJECTS, COPY ... REPLACE|MERGE, UPGRADE REPLACE.",
       "match": "(?i)(?<![\\w@#$\\-])(ALL|OBJECTS|REPLACE|MERGE|REMOVE)(?![\\w@#$\\-(])",
       "name": "keyword.other.option.cics-csd"
     }

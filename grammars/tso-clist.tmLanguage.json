@@ -1,0 +1,1143 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "CLIST",
+  "scopeName": "source.tso-clist",
+  "fileTypes": [
+    "clist"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#data-block"
+    },
+    {
+      "include": "#command-start"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#ispf-command"
+    },
+    {
+      "include": "#when"
+    },
+    {
+      "include": "#command-after-keyword"
+    },
+    {
+      "include": "#implicit-exec"
+    },
+    {
+      "include": "#control"
+    },
+    {
+      "include": "#write"
+    },
+    {
+      "include": "#proc"
+    },
+    {
+      "include": "#goto"
+    },
+    {
+      "include": "#syscall"
+    },
+    {
+      "include": "#set"
+    },
+    {
+      "include": "#openfile"
+    },
+    {
+      "include": "#file-io"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#str-function"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#control-variable"
+    },
+    {
+      "include": "#operator-and"
+    },
+    {
+      "include": "#variable"
+    },
+    {
+      "include": "#continuation"
+    },
+    {
+      "include": "#keyword-control"
+    },
+    {
+      "include": "#keyword-other"
+    },
+    {
+      "include": "#operator-mnemonic"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.block.tso-clist",
+      "begin": "/\\*",
+      "end": "\\*/|$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.tso-clist"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.tso-clist"
+        }
+      }
+    },
+    "continuation": {
+      "begin": "[+-](?=\\s*$)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.continuation.line.tso-clist"
+        }
+      },
+      "end": "^"
+    },
+    "command-start": {
+      "match": "(?i)^(\\s*)(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:)",
+      "captures": {
+        "2": {
+          "name": "entity.name.function.label.tso-clist"
+        },
+        "3": {
+          "name": "punctuation.separator.label.tso-clist"
+        },
+        "4": {
+          "name": "support.function.tso.tso-clist"
+        }
+      }
+    },
+    "implicit-exec": {
+      "match": "(?<![\\w.&@#$%])%[A-Za-z@#$][\\w@#$]*",
+      "name": "entity.name.function.call.tso-clist"
+    },
+    "label": {
+      "match": "^\\s*([A-Za-z][\\w#$@]{0,30})(:)(?!:)",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.label.tso-clist"
+        },
+        "2": {
+          "name": "punctuation.separator.label.tso-clist"
+        }
+      }
+    },
+    "control": {
+      "begin": "(?i)(?<![\\w.&@#$%])(CONTROL)(?![\\w.@#$])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.control.tso-clist"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(END)(\\()([^)\\s]*)(\\))",
+          "captures": {
+            "1": {
+              "name": "keyword.other.option.tso-clist"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.tso-clist"
+            },
+            "3": {
+              "name": "keyword.control.terminator.tso-clist"
+            },
+            "4": {
+              "name": "punctuation.section.parens.end.tso-clist"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:NO)?(?:LIST|CONLIST|SYMLIST|PROMPT|MSG|FLUSH|CAPS)(?![\\w.@#$])",
+          "name": "keyword.other.option.tso-clist"
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:ASIS|MAIN)(?![\\w.@#$])",
+          "name": "keyword.other.option.tso-clist"
+        }
+      ]
+    },
+    "write": {
+      "begin": "(?i)(?<![\\w.&@#$%])(WRITENR|WRITE)(?![\\w.@#$])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.write.tso-clist"
+        }
+      },
+      "end": "$",
+      "contentName": "string.unquoted.text.tso-clist",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    "goto": {
+      "match": "(?i)(?<![\\w.&@#$%])(GOTO)(?![\\w.@#$])(?:\\s+([A-Za-z@#$][\\w@#$]*))?",
+      "captures": {
+        "1": {
+          "name": "keyword.control.goto.tso-clist"
+        },
+        "2": {
+          "name": "entity.name.function.label.tso-clist"
+        }
+      }
+    },
+    "syscall": {
+      "match": "(?i)(?<![\\w.&@#$%])(SYSCALL)\\s+([A-Za-z@#$][\\w@#$]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.syscall.tso-clist"
+        },
+        "2": {
+          "name": "entity.name.function.call.tso-clist"
+        }
+      }
+    },
+    "set": {
+      "match": "(?i)(?<![\\w.&@#$%])(SET)\\s+(&?[A-Za-z@#$_][\\w@#$]*)\\s*(=)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.set.tso-clist"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#control-variable"
+            },
+            {
+              "include": "#variable"
+            },
+            {
+              "match": "[A-Za-z@#$_][\\w@#$]*",
+              "name": "variable.other.tso-clist"
+            }
+          ]
+        },
+        "3": {
+          "name": "keyword.operator.assignment.tso-clist"
+        }
+      }
+    },
+    "openfile": {
+      "match": "(?i)(?<![\\w.&@#$%])(OPENFILE)(?:\\s+(&?[A-Za-z@#$_][\\w@#$]*))?(?:\\s+(INPUT|OUTPUT|UPDATE))?(?![\\w.@#$])",
+      "captures": {
+        "1": {
+          "name": "keyword.other.file.tso-clist"
+        },
+        "2": {
+          "name": "variable.other.tso-clist"
+        },
+        "3": {
+          "name": "keyword.other.option.tso-clist"
+        }
+      }
+    },
+    "string": {
+      "name": "string.quoted.single.tso-clist",
+      "begin": "(?<![\\w@#$])'(?=(?:[^'\\n]|'')*')",
+      "end": "'(?!')|$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.tso-clist"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.tso-clist"
+        }
+      },
+      "patterns": [
+        {
+          "match": "''"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        }
+      ]
+    },
+    "builtin": {
+      "match": "(?i)&(?:DATATYPE|EVAL|LENGTH|NRSTR|STR|SUBSTR|SYSCAPS|SYSCLENGTH|SYSCSUBSTR|SYSDSN|SYSINDEX|SYSLC|SYSNSUB|SYSONEBYTE|SYSTWOBYTE)(?![\\w@#$])",
+      "name": "support.function.builtin.tso-clist"
+    },
+    "control-variable": {
+      "match": "(?i)&(?:LASTCC|MAXCC|SYSUID|SYSPREF|SYSPROC|SYSDATE|SYSSDATE|SYSJDATE|SYS4DATE|SYS4SDATE|SYS4JDATE|SYSTIME|SYSSTIME|SYSCPU|SYSSRV|SYSHSM|SYSISPF|SYSJES|SYSLRACF|SYSRACF|SYSNODE|SYSTERMID|SYSTSOE|SYSAPPCLU|SYSDFP|SYSMVS|SYSNAME|SYSSECLAB|SYSSMFID|SYSSMS|SYSCLONE|SYSPLEX|SYSSYMDEF|SYSICMD|SYSPCMD|SYSSCMD|SYSNEST|SYSENV|SYSSCAN|SYSDLM|SYSDVAL|SYSFLUSH|SYSLTERM|SYSWTERM|SYSCONLIST|SYSLIST|SYSSYMLIST|SYSASIS|SYSMSG|SYSPROMPT|SYSOUTTRAP|SYSOUTLINE\\d*|SYSABNCD|SYSABNRC|SYSREASON|SYSMSGLVL1|SYSMSGLVL2|SYSDSNAME|SYSDSORG|SYSRECFM|SYSLRECL|SYSBLKSIZE|SYSVOLUME|SYSUNIT|SYSKEYLEN|SYSALLOC|SYSUSED|SYSPRIMARY|SYSSECONDS|SYSUNITS|SYSEXTENTS|SYSCREATE|SYSREFDATE|SYSEXDATE|SYSMEMBERS|SYSTRKSCYL|SYSBLKSTRK|SYSADIRBLK|SYSUDIRBLK|SYSUPDATED|SYSPASSWORD|SYSRACFA|SYSUSEDPAGES|SYSDSSMS|SYSDATACLASS|SYSSTORCLASS|SYSMGMTCLASS)(?![\\w@#$])",
+      "name": "variable.language.control.tso-clist"
+    },
+    "variable": {
+      "match": "&[A-Za-z@#$_][\\w@#$]*",
+      "name": "variable.other.tso-clist"
+    },
+    "keyword-control": {
+      "match": "(?i)(?<![\\w.&@#$%])(?:IF|THEN|ELSE|DO|WHILE|UNTIL|END|SELECT|WHEN|OTHERWISE|EXIT|RETURN|ERROR|ATTN|TO|BY)(?![\\w.@#$])",
+      "name": "keyword.control.tso-clist"
+    },
+    "keyword-other": {
+      "match": "(?i)(?<![\\w.&@#$%])(?:PROC|SET|GLOBAL|NGLOBAL|SYSCALL|SYSREF|DATA|ENDDATA|LISTDSI|TERMING|TERMIN|READDVAL|READ|OPENFILE|GETFILE|PUTFILE|CLOSFILE|CODE|QUIT)(?![\\w.@#$])",
+      "name": "keyword.other.tso-clist"
+    },
+    "operator-mnemonic": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:EQ|NE|GT|LT|GE|LE|NG|NL)(?![\\w.@#$(])",
+          "name": "keyword.operator.comparison.tso-clist"
+        },
+        {
+          "match": "(?i)(?<![\\w.&@#$%])(?:AND|OR)(?![\\w.@#$(])",
+          "name": "keyword.operator.logical.tso-clist"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "&&|\\|",
+          "name": "keyword.operator.logical.tso-clist"
+        },
+        {
+          "match": "¬=|¬<|¬>|\\^=|\\^<|\\^>|<=|>=|=|<|>",
+          "name": "keyword.operator.comparison.tso-clist"
+        },
+        {
+          "match": "\\*\\*|//|[+\\-/]|(?<!\\()\\*(?!\\))",
+          "name": "keyword.operator.arithmetic.tso-clist"
+        }
+      ]
+    },
+    "number": {
+      "match": "(?<![\\w.&@#$%])\\d+(?![\\w@#$])",
+      "name": "constant.numeric.integer.tso-clist"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.tso-clist"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.tso-clist"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.tso-clist"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.tso-clist"
+        }
+      ]
+    },
+    "str-function": {
+      "begin": "(?i)(&(?:NRSTR|STR))(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.builtin.tso-clist"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.tso-clist"
+        }
+      },
+      "end": "\\)|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.tso-clist"
+        }
+      },
+      "contentName": "string.unquoted.argument.tso-clist",
+      "patterns": [
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#str-parens"
+        }
+      ]
+    },
+    "str-parens": {
+      "begin": "\\(",
+      "end": "\\)|$",
+      "patterns": [
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#str-parens"
+        }
+      ]
+    },
+    "file-io": {
+      "match": "(?i)(?<![\\w.&@#$%])(GETFILE|PUTFILE|CLOSFILE)(?:\\s+(&?[A-Za-z@#$_][\\w@#$]*))?(?![\\w.@#$])",
+      "captures": {
+        "1": {
+          "name": "keyword.other.file.tso-clist"
+        },
+        "2": {
+          "name": "variable.other.tso-clist"
+        }
+      }
+    },
+    "proc": {
+      "begin": "(?i)(?<![\\w.&@#$%])(PROC)(?![\\w.@#$])",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.proc.tso-clist"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "begin": "(?<![\\w@#$])0*0(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-0"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*1(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-1"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*2(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-2"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*3(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-3"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*4(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-4"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*5(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-5"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*6(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-6"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*7(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-7"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*8(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-8"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])0*9(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-9"
+            }
+          ]
+        },
+        {
+          "begin": "(?<![\\w@#$])\\d+(?![\\w@#$])",
+          "beginCaptures": {
+            "0": {
+              "name": "constant.numeric.integer.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-uncounted"
+            }
+          ]
+        },
+        {
+          "include": "#proc-params-uncounted"
+        }
+      ]
+    },
+    "operator-and": {
+      "match": "&&",
+      "name": "keyword.operator.logical.tso-clist"
+    },
+    "command-after-keyword": {
+      "match": "(?i)(?<![\\w.&@#$%])(THEN|ELSE|OTHERWISE|DO|ERROR|ATTN)\\s+(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:)",
+      "captures": {
+        "1": {
+          "name": "keyword.control.tso-clist"
+        },
+        "2": {
+          "name": "support.function.tso.tso-clist"
+        }
+      }
+    },
+    "ispf-command": {
+      "begin": "(?i)(?<![\\w.&@#$%])(ISPEXEC|ISREDIT)(?![\\w.@#$])(?!\\s*:)",
+      "beginCaptures": {
+        "1": {
+          "name": "support.function.tso.tso-clist"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#operator-and"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "when": {
+      "begin": "(?i)(?<![\\w.&@#$%])(WHEN)(?=\\s*\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.tso-clist"
+        }
+      },
+      "end": "(?i)(?<=\\))(?:\\s*(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:))?|$",
+      "endCaptures": {
+        "1": {
+          "name": "support.function.tso.tso-clist"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#paren-group"
+        }
+      ]
+    },
+    "paren-group": {
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.tso-clist"
+        }
+      },
+      "end": "\\)|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.tso-clist"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#operator-and"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#operator-mnemonic"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#paren-group"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.tso-clist"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.tso-clist"
+        }
+      ]
+    },
+    "data-block": {
+      "begin": "(?i)^\\s*(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?(DATA)(?:\\s+(PROMPT))?(?=\\s*(?:/\\*.*)?$)",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.label.tso-clist"
+        },
+        "2": {
+          "name": "punctuation.separator.label.tso-clist"
+        },
+        "3": {
+          "name": "keyword.other.tso-clist"
+        },
+        "4": {
+          "name": "keyword.other.tso-clist"
+        }
+      },
+      "end": "(?i)(?<![\\w.&@#$%])(ENDDATA)(?![\\w.@#$])",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.other.tso-clist"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#command-start"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#operator-and"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#continuation"
+        }
+      ]
+    },
+    "proc-keyword-default": {
+      "begin": "([A-Za-z@#$_][\\w@#$]*)(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.parameter.keyword.tso-clist"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.tso-clist"
+        }
+      },
+      "end": "\\)|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.tso-clist"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#str-parens"
+        }
+      ]
+    },
+    "proc-params-0": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "match": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*",
+          "name": "variable.parameter.keyword.tso-clist"
+        }
+      ]
+    },
+    "proc-params-1": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-0"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-2": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-1"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-3": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-2"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-4": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-3"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-5": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-4"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-6": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-5"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-7": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-6"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-8": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-7"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-9": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "begin": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*(?![\\w@#$(])",
+          "beginCaptures": {
+            "0": {
+              "name": "variable.parameter.positional.tso-clist"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#proc-params-8"
+            }
+          ]
+        }
+      ]
+    },
+    "proc-params-uncounted": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#proc-keyword-default"
+        },
+        {
+          "match": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*",
+          "name": "variable.parameter.positional.tso-clist"
+        }
+      ]
+    }
+  }
+}

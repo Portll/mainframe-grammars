@@ -1,33 +1,53 @@
 {
   "name": "mainframe-grammars",
   "displayName": "Mainframe Grammars",
-  "description": "TextMate grammars for CICS CSD, CLIST and Easytrieve",
-  "version": "0.1.0",
+  "description": "TextMate grammars for CICS CSD, TSO/E CLIST and Easytrieve",
+  "version": "0.2.0",
   "publisher": "portll",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/Portll/mainframe-grammars"
   },
+  "bugs": {
+    "url": "https://github.com/Portll/mainframe-grammars/issues"
+  },
+  "homepage": "https://github.com/Portll/mainframe-grammars#readme",
+  "keywords": ["mainframe", "z/OS", "CICS", "DFHCSDUP", "CLIST", "TSO", "Easytrieve", "textmate"],
   "engines": {
     "vscode": "^1.60.0"
   },
   "categories": ["Programming Languages"],
   "scripts": {
-    "test": "vscode-tmgrammar-test -g grammars/cics-csd.tmLanguage.json 'test/cics-csd/*' && vscode-tmgrammar-test -g grammars/clist.tmLanguage.json 'test/clist/*' && vscode-tmgrammar-test -g grammars/easytrieve.tmLanguage.json 'test/easytrieve/*'"
+    "test": "node scripts/test.mjs"
   },
   "devDependencies": {
     "vscode-tmgrammar-test": "^0.1.3"
   },
   "contributes": {
     "languages": [
-      { "id": "cics-csd", "aliases": ["CICS CSD", "dfhcsdup"], "extensions": [".csd"] },
-      { "id": "clist", "aliases": ["CLIST"], "extensions": [".clist"] },
-      { "id": "easytrieve", "aliases": ["Easytrieve"], "extensions": [".ezt"] }
+      {
+        "id": "cics-csd",
+        "aliases": ["CICS CSD", "dfhcsdup"],
+        "extensions": [".csd"],
+        "configuration": "./language-configuration/cics-csd.json"
+      },
+      {
+        "id": "tso-clist",
+        "aliases": ["TSO CLIST", "CLIST"],
+        "extensions": [".clist"],
+        "configuration": "./language-configuration/tso-clist.json"
+      },
+      {
+        "id": "easytrieve",
+        "aliases": ["Easytrieve"],
+        "extensions": [".ezt"],
+        "configuration": "./language-configuration/easytrieve.json"
+      }
     ],
     "grammars": [
       { "language": "cics-csd", "scopeName": "source.cics-csd", "path": "./grammars/cics-csd.tmLanguage.json" },
-      { "language": "clist", "scopeName": "source.clist", "path": "./grammars/clist.tmLanguage.json" },
+      { "language": "tso-clist", "scopeName": "source.tso-clist", "path": "./grammars/tso-clist.tmLanguage.json" },
       { "language": "easytrieve", "scopeName": "source.easytrieve", "path": "./grammars/easytrieve.tmLanguage.json" }
     ]
   }
