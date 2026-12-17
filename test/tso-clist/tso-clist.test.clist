@@ -62,8 +62,8 @@ START: IF &LASTCC EQ 0 AND &MAXCC < 8 THEN +
 /*                                                             ^^^^^^^^^ support.function.builtin.tso-clist
     SET &D = &SYSDATE &&SUFFIX
 /*           ^^^^^^^^ variable.language.control.tso-clist
-/*                    ^^ keyword.operator.logical.tso-clist
-/*                      ^^^^^^ - variable.other.tso-clist
+/*                    ^^ - keyword.operator.logical.tso-clist
+/*                    ^^^^^^^^ variable.other.tso-clist
   END
 /*^^^ keyword.control.tso-clist
 ELSE GOTO FAIL
@@ -323,3 +323,116 @@ WRITE &SYSTRKSCYL &SYSBLKSTRK &SYSADIRBLK &SYSUDIRBLK &SYSUPDATED &SYSPASSWORD
 /*                                        ^^^^^^^^^^^ variable.language.control.tso-clist
 /*                                                    ^^^^^^^^^^^ variable.language.control.tso-clist
 /*                                                                ^^^^^^^^^^^^ variable.language.control.tso-clist
+/* &&NAME is a double-ampersand reference; && before a blank is AND
+SET &SYSOUTTRAP = 500
+LISTCAT LEVEL(&SYSUID)
+DO &I = 1 TO &SYSOUTLINE
+  SET &LINE = &&SYSOUTLINE&I
+/*            ^^ - keyword.operator.logical.tso-clist
+/*              ^^^^^^^^^^ variable.language.control.tso-clist
+/*                        ^^ variable.other.tso-clist
+  IF &SUBSTR(1:3,&&SYSOUTLINE&I) = IDC THEN GOTO NEXT
+/*               ^^ - keyword.operator.logical.tso-clist
+/*                 ^^^^^^^^^^ variable.language.control.tso-clist
+END
+IF &A = 1 && &B = 2 THEN EXIT
+/*        ^^ keyword.operator.logical.tso-clist
+IF &A = 1 &&(&B = 2) THEN EXIT
+/*        ^^ keyword.operator.logical.tso-clist
+/* a continued line is operand text, not a new command or label
+FREE DATASET('A.B') +
+  DELETE
+/*^^^^^^ - support.function.tso.tso-clist
+LISTDS 'SYS1.PROCLIB' MEMBERS -
+  STATUS
+/*^^^^^^ - support.function.tso.tso-clist
+SET &MSG = UNABLE TO +
+  DELETE THE DATA SET
+/*^^^^^^ - support.function.tso.tso-clist
+SET &MSG = SEE +
+  NOTE: CHECK THE LOG
+/*^^^^ - entity.name.function.label.tso-clist
+SET &MSG = A +
+  B +
+/*  ^ punctuation.separator.continuation.line.tso-clist
+WRITE C
+/* <----- - keyword.other.write.tso-clist
+DELETE X
+/* <------ support.function.tso.tso-clist
+SET &MSG = A +
+
+DELETE X
+/* <------ support.function.tso.tso-clist
+/* a continued line after THEN, ELSE or WHEN (...) starts a command
+IF &RC > 0 THEN +
+/*              ^ punctuation.separator.continuation.line.tso-clist
+  WRITE ERROR
+/*^^^^^ keyword.other.write.tso-clist
+ELSE -
+  DELETE X
+/*^^^^^^ support.function.tso.tso-clist
+SELECT
+  WHEN (&A = 1) +
+/*              ^ punctuation.separator.continuation.line.tso-clist
+    DELETE X
+/*  ^^^^^^ support.function.tso.tso-clist
+END
+/* a comment between statement start and a TSO command or DATA
+/* step 1 */ ALLOC FILE(SYSUT1) DUMMY
+/* <-- comment.block.tso-clist punctuation.definition.comment.begin.tso-clist
+/*           ^^^^^ support.function.tso.tso-clist
+START: /* init */ FREE FILE(SYSUT1)
+/* <----- entity.name.function.label.tso-clist
+/*        ^^^^ comment.block.tso-clist
+/*                ^^^^ support.function.tso.tso-clist
+IF &RC = 0 THEN /* clean up */ DELETE 'A.B'
+/*         ^^^^ keyword.control.tso-clist
+/*                 ^^^^^ comment.block.tso-clist
+/*                             ^^^^^^ support.function.tso.tso-clist
+SELECT
+  WHEN (1) /* c */ DELETE 'A.B'
+/*            ^ comment.block.tso-clist
+/*                 ^^^^^^ support.function.tso.tso-clist
+END
+SET &A = 1 /* c */ DELETE X
+/*                 ^^^^^^ - support.function.tso.tso-clist
+/* edit commands */ DATA
+/*                  ^^^^ keyword.other.tso-clist
+  END SAVE
+/*^^^ - keyword.control.tso-clist
+ENDDATA
+/* WRITE, PROC and CONTROL start a statement only at statement position
+IF &MODE = WRITE THEN DO
+/*         ^^^^^ - keyword.other.write.tso-clist
+/*               ^^^^ keyword.control.tso-clist
+/*                    ^^ keyword.control.tso-clist
+END
+IF &TYPE = PROC THEN DO
+/*         ^^^^ - keyword.other.proc.tso-clist
+/*              ^^^^ keyword.control.tso-clist
+/*                   ^^ keyword.control.tso-clist
+END
+PERMIT 'A.B' ID(GRP1) ACCESS(CONTROL)
+/*                           ^^^^^^^ - keyword.other.control.tso-clist
+L1: WRITE HI
+/* <-- entity.name.function.label.tso-clist
+/*  ^^^^^ keyword.other.write.tso-clist
+/* c */ WRITE HI
+/*      ^^^^^ keyword.other.write.tso-clist
+ELSE /* c */ CONTROL LIST
+/*           ^^^^^^^ keyword.other.control.tso-clist
+SELECT
+  WHEN (2) /* c */ WRITE TWO
+/*                 ^^^^^ keyword.other.write.tso-clist
+END
+/* SET with EQ, and SET of a control variable without the ampersand
+SET &RC EQ &LASTCC
+/* <--- keyword.other.set.tso-clist
+/*      ^^ keyword.operator.assignment.tso-clist
+SET SYSOUTTRAP = 200
+/*  ^^^^^^^^^^ variable.language.control.tso-clist
+SET COUNT = 1
+/*  ^^^^^ variable.other.tso-clist
+/* implicit exec inside ISPEXEC SELECT CMD()
+ISPEXEC SELECT CMD(%MYCLIST &DSN) NEWAPPL(ISR)
+/*                 ^^^^^^^^ entity.name.function.call.tso-clist

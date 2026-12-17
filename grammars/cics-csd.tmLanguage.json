@@ -20,8 +20,8 @@
     },
     "statement": {
       "comment": "A command starts a statement; its operands run on until the next record that starts with a command.",
-      "begin": "(?i)^\\s*(USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?",
-      "end": "(?i)^(?=\\s*(?:USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\())",
+      "begin": "(?i)^\\s*(USER(?:DEFINE|DEFIN|DEFI|DEF|DE|D)?|DEF(?:INE|IN|I)?|AL(?:TER|TE|T)?|ADD|AP(?:PEND|PEN|PE|P)?|CHECK|C(?:OPY|OP|O)?|EXT(?:RACT|RAC|RA|R)?|INIT(?:IALIZE|IALIZ|IALI|IAL|IA|I)?|LI(?:ST|S)?|MIG(?:RATE|RAT|RA|R)?|PROCESS|REM(?:OVE|OV|O)?|SCAN|SER(?:VICE|VIC|VI|V)?|UP(?:GRADE|GRAD|GRA|GR|G)?|VER(?:IFY|IF|I)?)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?",
+      "end": "(?i)^(?=\\s*(?:USER(?:DEFINE|DEFIN|DEFI|DEF|DE|D)?|DEF(?:INE|IN|I)?|DEL(?:ETE|ET|E)?|AL(?:TER|TE|T)?|ADD|AP(?:PEND|PEN|PE|P)?|CHECK|C(?:OPY|OP|O)?|EXT(?:RACT|RAC|RA|R)?|INIT(?:IALIZE|IALIZ|IALI|IAL|IA|I)?|LI(?:ST|S)?|MIG(?:RATE|RAT|RA|R)?|PROCESS|REM(?:OVE|OV|O)?|SCAN|SER(?:VICE|VIC|VI|V)?|UP(?:GRADE|GRAD|GRA|GR|G)?|VER(?:IFY|IF|I)?)(?=\\s|$)(?!\\s*\\())",
       "beginCaptures": {
         "1": { "name": "keyword.control.command.cics-csd" },
         "2": { "name": "keyword.other.option.cics-csd" }
@@ -33,8 +33,8 @@
       ]
     },
     "statement-delete": {
-      "begin": "(?i)^\\s*(DELETE)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?",
-      "end": "(?i)^(?=\\s*(?:(?:USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\()|REMOVE\\s+(?:GROUP|LIST)\\s*\\())",
+      "begin": "(?i)^\\s*(DEL(?:ETE|ET|E)?)(?=\\s|$)(?!\\s*\\()(?:\\s+(ALL)(?=\\s|$))?",
+      "end": "(?i)^(?=\\s*(?:(?:USER(?:DEFINE|DEFIN|DEFI|DEF|DE|D)?|DEF(?:INE|IN|I)?|DEL(?:ETE|ET|E)?|AL(?:TER|TE|T)?|ADD|AP(?:PEND|PEN|PE|P)?|CHECK|C(?:OPY|OP|O)?|EXT(?:RACT|RAC|RA|R)?|INIT(?:IALIZE|IALIZ|IALI|IAL|IA|I)?|LI(?:ST|S)?|MIG(?:RATE|RAT|RA|R)?|PROCESS|SCAN|SER(?:VICE|VIC|VI|V)?|UP(?:GRADE|GRAD|GRA|GR|G)?|VER(?:IFY|IF|I)?)(?=\\s|$)(?!\\s*\\()|REM(?:OVE|OV|O)?\\s+(?:G(?:ROUP|ROU|RO|R)?|LI(?:ST|S)?)\\s*\\())",
       "beginCaptures": {
         "1": { "name": "keyword.control.command.cics-csd" },
         "2": { "name": "keyword.other.option.cics-csd" }
@@ -46,8 +46,8 @@
       ]
     },
     "target": {
-      "begin": "(?i)(?<![\\w@#$-])(ATOMSERVICE|BUNDLE|CONNECTION|CORBASERVER|DB2CONN|DB2ENTRY|DB2TRAN|DJAR|DOCTEMPLATE|ENQMODEL|EVENTPROCESS|FILE|IPCONN|JOURNALMODEL|JVMSERVER|LIBRARY|LSRPOOL|MAPSET|MQCONN|MQMONITOR|MQQUEUE|PACKAGESET|PARTITIONSET|PARTNER|PIPELINE|PROCESSTYPE|PROFILE|PROGRAM|REQUESTMODEL|SESSIONS|TABLE|TCPIPSERVICE|TDQUEUE|TERMINAL|TRANCLASS|TRANSACTION|TSMODEL|TYPETERM|URIMAP|WEBSERVICE)\\s*(\\()\\s*([^()\\s']*)\\s*(\\))",
-      "end": "(?i)^(?=\\s*(?:USERDEFINE|DEF(?:INE|IN|I)?|ALTER|ADD|APPEND|CHECK|COPY|DELETE|EXTRACT|INITIALIZE|LIST|MIGRATE|PROCESS|REMOVE|SCAN|SERVICE|UPGRADE|VERIFY)(?=\\s|$)(?!\\s*\\())",
+      "begin": "(?i)(?<![\\w@#$-])(A(?:TOMSERVICE|TOMSERVIC|TOMSERVI|TOMSERV|TOMSER|TOMSE|TOMS|TOM|TO|T)?|B(?:UNDLE|UNDL|UND|UN|U)?|CON(?:NECTION|NECTIO|NECTI|NECT|NEC|NE|N)?|COR(?:BASERVER|BASERVE|BASERV|BASER|BASE|BAS|BA|B)?|DB2C(?:ONN|ON|O)?|DB2E(?:NTRY|NTR|NT|N)?|DB2T(?:RAN|RA|R)?|DJ(?:AR|A)?|DO(?:CTEMPLATE|CTEMPLAT|CTEMPLA|CTEMPL|CTEMP|CTEM|CTE|CT|C)?|DU(?:MPCODE|MPCOD|MPCO|MPC|MP|M)?|E(?:NQMODEL|NQMODE|NQMOD|NQMO|NQM|NQ|N)?|EVENTPROCESS|F(?:ILE|IL|I)?|I(?:PCONN|PCON|PCO|PC|P)?|JO(?:URNALMODEL|URNALMODE|URNALMOD|URNALMO|URNALM|URNAL|URNA|URN|UR|U)?|JV(?:MSERVER|MSERVE|MSERV|MSER|MSE|MS|M)?|LI(?:BRARY|BRAR|BRA|BR|B)?|LSR(?:POOL|POO|PO|P)?|MA(?:PSET|PSE|PS|P)?|MQC(?:ONN|ON|O)?|MQM(?:ONITOR|ONITO|ONIT|ONI|ON|O)?|MQQUEUE|PACKAGESET|PARTI(?:TIONSET|TIONSE|TIONS|TION|TIO|TI|T)?|PARTN(?:ER|E)?|PI(?:PELINE|PELIN|PELI|PEL|PE|P)?|PROC(?:ESSTYPE|ESSTYP|ESSTY|ESST|ESS|ES|E)?|PROF(?:ILE|IL|I)?|PROG(?:RAM|RA|R)?|R(?:EQUESTMODEL|EQUESTMODE|EQUESTMOD|EQUESTMO|EQUESTM|EQUEST|EQUES|EQUE|EQU|EQ|E)?|S(?:ESSIONS|ESSION|ESSIO|ESSI|ESS|ES|E)?|TABLE|TC(?:PIPSERVICE|PIPSERVIC|PIPSERVI|PIPSERV|PIPSER|PIPSE|PIPS|PIP|PI|P)?|TD(?:QUEUE|QUEU|QUE|QU|Q)?|TE(?:RMINAL|RMINA|RMIN|RMI|RM|R)?|TRANC(?:LASS|LAS|LA|L)?|TRANS(?:ACTION|ACTIO|ACTI|ACT|AC|A)?|TS(?:MODEL|MODE|MOD|MO|M)?|TY(?:PETERM|PETER|PETE|PET|PE|P)?|U(?:RIMAP|RIMA|RIM|RI|R)?|W(?:EBSERVICE|EBSERVIC|EBSERVI|EBSERV|EBSER|EBSE|EBS|EB|E)?)\\s*(\\()\\s*([^()\\s']*)\\s*(\\))",
+      "end": "(?i)^(?=\\s*(?:USER(?:DEFINE|DEFIN|DEFI|DEF|DE|D)?|DEF(?:INE|IN|I)?|DEL(?:ETE|ET|E)?|AL(?:TER|TE|T)?|ADD|AP(?:PEND|PEN|PE|P)?|CHECK|C(?:OPY|OP|O)?|EXT(?:RACT|RAC|RA|R)?|INIT(?:IALIZE|IALIZ|IALI|IAL|IA|I)?|LI(?:ST|S)?|MIG(?:RATE|RAT|RA|R)?|PROCESS|REM(?:OVE|OV|O)?|SCAN|SER(?:VICE|VIC|VI|V)?|UP(?:GRADE|GRAD|GRA|GR|G)?|VER(?:IFY|IF|I)?)(?=\\s|$)(?!\\s*\\())",
       "beginCaptures": {
         "1": { "name": "storage.type.resource.cics-csd" },
         "2": { "name": "punctuation.section.parens.begin.cics-csd" },
@@ -70,7 +70,7 @@
       ]
     },
     "group-list": {
-      "match": "(?i)(?<![\\w@#$-])(GROUP|LIST)\\s*(\\()\\s*([^()\\s']*)\\s*(\\))",
+      "match": "(?i)(?<![\\w@#$-])(G(?:ROUP|ROU|RO|R)?|LI(?:ST|S)?)\\s*(\\()\\s*([^()\\s']*)\\s*(\\))",
       "captures": {
         "1": { "name": "storage.type.resource.cics-csd" },
         "2": { "name": "punctuation.section.parens.begin.cics-csd" },
@@ -81,7 +81,7 @@
     "description": {
       "comment": "DESCRIPTION(free text), abbreviable to DESC: the whole value is a string.",
       "begin": "(?i)(?<![\\w@#$-])(DESC(?:RIPTION|RIPTIO|RIPTI|RIPT|RIP|RI|R)?)\\s*(\\()",
-      "end": "(\\))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
+      "end": "(\\)(?<!^.{73}))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "beginCaptures": {
         "1": { "name": "entity.other.attribute-name.cics-csd" },
         "2": { "name": "punctuation.section.parens.begin.cics-csd" }
@@ -97,16 +97,16 @@
     },
     "text": {
       "patterns": [
+        { "include": "#sequence" },
         { "match": "''", "name": "constant.character.escape.cics-csd" },
         { "include": "#parens-text" },
-        { "include": "#continuation" },
-        { "include": "#sequence" }
+        { "include": "#continuation" }
       ]
     },
     "attribute": {
       "comment": "KEYWORD(value). The value ends at its closing paren or at end of line unless column 72 holds the * continuation.",
       "begin": "(?i)\\b([A-Z@#$][A-Z0-9@#$_-]*)\\s*(\\()",
-      "end": "(\\))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
+      "end": "(\\)(?<!^.{73}))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "beginCaptures": {
         "1": { "name": "entity.other.attribute-name.cics-csd" },
         "2": { "name": "punctuation.section.parens.begin.cics-csd" }
@@ -122,9 +122,9 @@
     },
     "value": {
       "patterns": [
+        { "include": "#sequence" },
         { "include": "#parens-value" },
         { "include": "#continuation" },
-        { "include": "#sequence" },
         {
           "match": "(?i)(?<![\\w@#$.\\-/])(YES|NO)(?![\\w@#$.\\-/])",
           "name": "constant.language.boolean.cics-csd"
@@ -140,33 +140,44 @@
       ]
     },
     "quoted": {
-      "comment": "Apostrophe-quoted value: the apostrophe must be the first character of the value; a doubled apostrophe is an escaped one.",
-      "begin": "(?<=\\()'",
-      "end": "('(?!'))|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
+      "comment": "Apostrophe-quoted value: the apostrophe must be the first non-blank character of the value; a doubled apostrophe is an escaped one.",
+      "begin": "(?<=\\()\\s*(?=')",
+      "end": "(?<=')(?!(?<=^.{71})\\*)|^(?!')|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
+      "patterns": [
+        { "include": "#sequence" },
+        { "include": "#continuation" },
+        { "include": "#quoted-string" }
+      ]
+    },
+    "quoted-string": {
+      "begin": "^(')|(')",
+      "end": "(')(?<=^.{71})(?=\\*)|(')(?!')(?<!^.{73})|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "beginCaptures": {
-        "0": { "name": "punctuation.definition.string.begin.cics-csd" }
+        "1": { "name": "constant.character.escape.cics-csd" },
+        "2": { "name": "punctuation.definition.string.begin.cics-csd" }
       },
       "endCaptures": {
-        "1": { "name": "punctuation.definition.string.end.cics-csd" }
+        "1": { "name": "constant.character.escape.cics-csd" },
+        "2": { "name": "punctuation.definition.string.end.cics-csd" }
       },
       "name": "string.quoted.single.cics-csd",
       "patterns": [
+        { "include": "#sequence" },
         { "match": "''", "name": "constant.character.escape.cics-csd" },
-        { "include": "#continuation" },
-        { "include": "#sequence" }
+        { "include": "#continuation" }
       ]
     },
     "parens-text": {
       "comment": "Balanced parentheses inside free text, e.g. DESCRIPTION(call (RFC6902) op).",
       "begin": "\\(",
-      "end": "\\)|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
+      "end": "\\)(?<!^.{73})|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "patterns": [
         { "include": "#text" }
       ]
     },
     "parens-value": {
       "begin": "\\(",
-      "end": "\\)|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
+      "end": "\\)(?<!^.{73})|$(?<!.{72})(?<!\\n)|(?<=^.{71}[^*\\n])",
       "patterns": [
         { "include": "#value" }
       ]

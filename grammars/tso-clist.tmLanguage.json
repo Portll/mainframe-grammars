@@ -7,91 +7,19 @@
   ],
   "patterns": [
     {
-      "include": "#comment"
-    },
-    {
       "include": "#data-block"
     },
     {
       "include": "#command-start"
     },
     {
+      "include": "#statement"
+    },
+    {
       "include": "#label"
     },
     {
-      "include": "#ispf-command"
-    },
-    {
-      "include": "#when"
-    },
-    {
-      "include": "#command-after-keyword"
-    },
-    {
-      "include": "#implicit-exec"
-    },
-    {
-      "include": "#control"
-    },
-    {
-      "include": "#write"
-    },
-    {
-      "include": "#proc"
-    },
-    {
-      "include": "#goto"
-    },
-    {
-      "include": "#syscall"
-    },
-    {
-      "include": "#set"
-    },
-    {
-      "include": "#openfile"
-    },
-    {
-      "include": "#file-io"
-    },
-    {
-      "include": "#string"
-    },
-    {
-      "include": "#str-function"
-    },
-    {
-      "include": "#builtin"
-    },
-    {
-      "include": "#control-variable"
-    },
-    {
-      "include": "#operator-and"
-    },
-    {
-      "include": "#variable"
-    },
-    {
-      "include": "#continuation"
-    },
-    {
-      "include": "#keyword-control"
-    },
-    {
-      "include": "#keyword-other"
-    },
-    {
-      "include": "#operator-mnemonic"
-    },
-    {
-      "include": "#number"
-    },
-    {
-      "include": "#operator"
-    },
-    {
-      "include": "#punctuation"
+      "include": "#operand"
     }
   ],
   "repository": {
@@ -119,8 +47,39 @@
       },
       "end": "^"
     },
+    "continued-statement": {
+      "begin": "([+-])(?=\\s*$)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.separator.continuation.line.tso-clist"
+        }
+      },
+      "end": "(?<=[^\\s+-])[^\\S\\n]*$|^[^\\S\\n]*$",
+      "patterns": [
+        {
+          "include": "#operand"
+        }
+      ]
+    },
+    "continued-command": {
+      "begin": "(?i)(?<![\\w.&@#$%])(THEN|ELSE|OTHERWISE|DO|ERROR|ATTN)\\s*([+-])(?=\\s*$)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.tso-clist"
+        },
+        "2": {
+          "name": "punctuation.separator.continuation.line.tso-clist"
+        }
+      },
+      "end": "(?<=[^\\s+-])[^\\S\\n]*$|^[^\\S\\n]*$",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
     "command-start": {
-      "match": "(?i)^(\\s*)(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:)",
+      "match": "(?i)^(\\s*)(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:)",
       "captures": {
         "2": {
           "name": "entity.name.function.label.tso-clist"
@@ -129,6 +88,13 @@
           "name": "punctuation.separator.label.tso-clist"
         },
         "4": {
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        },
+        "5": {
           "name": "support.function.tso.tso-clist"
         }
       }
@@ -147,6 +113,87 @@
           "name": "punctuation.separator.label.tso-clist"
         }
       }
+    },
+    "statement": {
+      "begin": "(?i)^\\s*(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(?=(?:WRITENR|WRITE|CONTROL|PROC)(?![\\w.@#$])(?!\\s*:))",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.function.label.tso-clist"
+        },
+        "2": {
+          "name": "punctuation.separator.label.tso-clist"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#control"
+        },
+        {
+          "include": "#write"
+        },
+        {
+          "include": "#proc"
+        }
+      ]
+    },
+    "keyword-statement": {
+      "begin": "(?i)(?<![\\w.&@#$%])(THEN|ELSE|OTHERWISE|DO|ERROR|ATTN)\\s+((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(?=(?:WRITENR|WRITE|CONTROL|PROC)(?![\\w.@#$])(?!\\s*:))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.tso-clist"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#control"
+        },
+        {
+          "include": "#write"
+        },
+        {
+          "include": "#proc"
+        }
+      ]
+    },
+    "when-statement": {
+      "begin": "(?i)(?<=\\))\\s*((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(?=(?:WRITENR|WRITE|CONTROL|PROC)(?![\\w.@#$])(?!\\s*:))",
+      "beginCaptures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#control"
+        },
+        {
+          "include": "#write"
+        },
+        {
+          "include": "#proc"
+        }
+      ]
     },
     "control": {
       "begin": "(?i)(?<![\\w.&@#$%])(CONTROL)(?![\\w.@#$])",
@@ -243,7 +290,7 @@
       }
     },
     "set": {
-      "match": "(?i)(?<![\\w.&@#$%])(SET)\\s+(&?[A-Za-z@#$_][\\w@#$]*)\\s*(=)",
+      "match": "(?i)(?<![\\w.&@#$%])(SET)\\s+(&?[A-Za-z@#$_][\\w@#$]*)\\s*(=|EQ(?![\\w.@#$]))",
       "captures": {
         "1": {
           "name": "keyword.other.set.tso-clist"
@@ -255,6 +302,10 @@
             },
             {
               "include": "#variable"
+            },
+            {
+              "match": "(?i)(?<![\\w@#$&])(?:LASTCC|MAXCC|SYSUID|SYSPREF|SYSPROC|SYSDATE|SYSSDATE|SYSJDATE|SYS4DATE|SYS4SDATE|SYS4JDATE|SYSTIME|SYSSTIME|SYSCPU|SYSSRV|SYSHSM|SYSISPF|SYSJES|SYSLRACF|SYSRACF|SYSNODE|SYSTERMID|SYSTSOE|SYSAPPCLU|SYSDFP|SYSMVS|SYSNAME|SYSSECLAB|SYSSMFID|SYSSMS|SYSCLONE|SYSPLEX|SYSSYMDEF|SYSICMD|SYSPCMD|SYSSCMD|SYSNEST|SYSENV|SYSSCAN|SYSDLM|SYSDVAL|SYSFLUSH|SYSLTERM|SYSWTERM|SYSCONLIST|SYSLIST|SYSSYMLIST|SYSASIS|SYSMSG|SYSPROMPT|SYSOUTTRAP|SYSOUTLINE\\d*|SYSABNCD|SYSABNRC|SYSREASON|SYSMSGLVL1|SYSMSGLVL2|SYSDSNAME|SYSDSORG|SYSRECFM|SYSLRECL|SYSBLKSIZE|SYSVOLUME|SYSUNIT|SYSKEYLEN|SYSALLOC|SYSUSED|SYSPRIMARY|SYSSECONDS|SYSUNITS|SYSEXTENTS|SYSCREATE|SYSREFDATE|SYSEXDATE|SYSMEMBERS|SYSTRKSCYL|SYSBLKSTRK|SYSADIRBLK|SYSUDIRBLK|SYSUPDATED|SYSPASSWORD|SYSRACFA|SYSUSEDPAGES|SYSDSSMS|SYSDATACLASS|SYSSTORCLASS|SYSMGMTCLASS)(?![\\w@#$])",
+              "name": "variable.language.control.tso-clist"
             },
             {
               "match": "[A-Za-z@#$_][\\w@#$]*",
@@ -315,11 +366,11 @@
       "name": "support.function.builtin.tso-clist"
     },
     "control-variable": {
-      "match": "(?i)&(?:LASTCC|MAXCC|SYSUID|SYSPREF|SYSPROC|SYSDATE|SYSSDATE|SYSJDATE|SYS4DATE|SYS4SDATE|SYS4JDATE|SYSTIME|SYSSTIME|SYSCPU|SYSSRV|SYSHSM|SYSISPF|SYSJES|SYSLRACF|SYSRACF|SYSNODE|SYSTERMID|SYSTSOE|SYSAPPCLU|SYSDFP|SYSMVS|SYSNAME|SYSSECLAB|SYSSMFID|SYSSMS|SYSCLONE|SYSPLEX|SYSSYMDEF|SYSICMD|SYSPCMD|SYSSCMD|SYSNEST|SYSENV|SYSSCAN|SYSDLM|SYSDVAL|SYSFLUSH|SYSLTERM|SYSWTERM|SYSCONLIST|SYSLIST|SYSSYMLIST|SYSASIS|SYSMSG|SYSPROMPT|SYSOUTTRAP|SYSOUTLINE\\d*|SYSABNCD|SYSABNRC|SYSREASON|SYSMSGLVL1|SYSMSGLVL2|SYSDSNAME|SYSDSORG|SYSRECFM|SYSLRECL|SYSBLKSIZE|SYSVOLUME|SYSUNIT|SYSKEYLEN|SYSALLOC|SYSUSED|SYSPRIMARY|SYSSECONDS|SYSUNITS|SYSEXTENTS|SYSCREATE|SYSREFDATE|SYSEXDATE|SYSMEMBERS|SYSTRKSCYL|SYSBLKSTRK|SYSADIRBLK|SYSUDIRBLK|SYSUPDATED|SYSPASSWORD|SYSRACFA|SYSUSEDPAGES|SYSDSSMS|SYSDATACLASS|SYSSTORCLASS|SYSMGMTCLASS)(?![\\w@#$])",
+      "match": "(?i)(?<!&)&+(?:LASTCC|MAXCC|SYSUID|SYSPREF|SYSPROC|SYSDATE|SYSSDATE|SYSJDATE|SYS4DATE|SYS4SDATE|SYS4JDATE|SYSTIME|SYSSTIME|SYSCPU|SYSSRV|SYSHSM|SYSISPF|SYSJES|SYSLRACF|SYSRACF|SYSNODE|SYSTERMID|SYSTSOE|SYSAPPCLU|SYSDFP|SYSMVS|SYSNAME|SYSSECLAB|SYSSMFID|SYSSMS|SYSCLONE|SYSPLEX|SYSSYMDEF|SYSICMD|SYSPCMD|SYSSCMD|SYSNEST|SYSENV|SYSSCAN|SYSDLM|SYSDVAL|SYSFLUSH|SYSLTERM|SYSWTERM|SYSCONLIST|SYSLIST|SYSSYMLIST|SYSASIS|SYSMSG|SYSPROMPT|SYSOUTTRAP|SYSOUTLINE\\d*|SYSABNCD|SYSABNRC|SYSREASON|SYSMSGLVL1|SYSMSGLVL2|SYSDSNAME|SYSDSORG|SYSRECFM|SYSLRECL|SYSBLKSIZE|SYSVOLUME|SYSUNIT|SYSKEYLEN|SYSALLOC|SYSUSED|SYSPRIMARY|SYSSECONDS|SYSUNITS|SYSEXTENTS|SYSCREATE|SYSREFDATE|SYSEXDATE|SYSMEMBERS|SYSTRKSCYL|SYSBLKSTRK|SYSADIRBLK|SYSUDIRBLK|SYSUPDATED|SYSPASSWORD|SYSRACFA|SYSUSEDPAGES|SYSDSSMS|SYSDATACLASS|SYSSTORCLASS|SYSMGMTCLASS)(?![\\w@#$])",
       "name": "variable.language.control.tso-clist"
     },
     "variable": {
-      "match": "&[A-Za-z@#$_][\\w@#$]*",
+      "match": "(?<!&)&+[A-Za-z@#$_][\\w@#$]*",
       "name": "variable.other.tso-clist"
     },
     "keyword-control": {
@@ -345,7 +396,7 @@
     "operator": {
       "patterns": [
         {
-          "match": "&&|\\|",
+          "match": "&&(?![A-Za-z@#$_&])|\\|",
           "name": "keyword.operator.logical.tso-clist"
         },
         {
@@ -630,16 +681,23 @@
       ]
     },
     "operator-and": {
-      "match": "&&",
+      "match": "&&(?![A-Za-z@#$_&])",
       "name": "keyword.operator.logical.tso-clist"
     },
     "command-after-keyword": {
-      "match": "(?i)(?<![\\w.&@#$%])(THEN|ELSE|OTHERWISE|DO|ERROR|ATTN)\\s+(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:)",
+      "match": "(?i)(?<![\\w.&@#$%])(THEN|ELSE|OTHERWISE|DO|ERROR|ATTN)\\s+((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:)",
       "captures": {
         "1": {
           "name": "keyword.control.tso-clist"
         },
         "2": {
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        },
+        "3": {
           "name": "support.function.tso.tso-clist"
         }
       }
@@ -661,6 +719,9 @@
         },
         {
           "include": "#string"
+        },
+        {
+          "include": "#implicit-exec"
         },
         {
           "include": "#str-function"
@@ -692,9 +753,16 @@
           "name": "keyword.control.tso-clist"
         }
       },
-      "end": "(?i)(?<=\\))(?:\\s*(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:))?|$",
+      "end": "(?i)(?<=\\))(?!\\s*(?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*(?:WRITENR|WRITE|CONTROL|PROC)(?![\\w.@#$])(?!\\s*:))(?!\\s*[+-]\\s*$)(?:\\s*((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(ALLOCATE|ALLOC|ALTLIB|ATTRIB|ATTR|CALL|CANCEL|DEFINE|DELETE|DEL|EDIT|EXECUTIL|EXEC|EX|FREE|HELP|ISPSTART|LINK|LISTALC|LISTA|LISTBC|LISTCAT|LISTC|LISTDS|LISTD|LIST|LOADGO|LOGOFF|OUTPUT|PRINTDS|PROFILE|PROTECT|RECEIVE|RENAME|REPRO|RUN|SEND|SMCOPY|STATUS|SUBMIT|SUB|TERMINAL|TEST|TIME|TRANSMIT|XMIT)(?![\\w.@#$])(?!\\s*:))?|$",
       "endCaptures": {
         "1": {
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
+        },
+        "2": {
           "name": "support.function.tso.tso-clist"
         }
       },
@@ -707,6 +775,23 @@
         },
         {
           "include": "#paren-group"
+        },
+        {
+          "include": "#when-statement"
+        },
+        {
+          "begin": "(?<=\\))\\s*([+-])(?=\\s*$)",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.separator.continuation.line.tso-clist"
+            }
+          },
+          "end": "(?<=[^\\s+-])[^\\S\\n]*$|^[^\\S\\n]*$",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
         }
       ]
     },
@@ -771,7 +856,7 @@
       ]
     },
     "data-block": {
-      "begin": "(?i)^\\s*(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?(DATA)(?:\\s+(PROMPT))?(?=\\s*(?:/\\*.*)?$)",
+      "begin": "(?i)^\\s*(?:([A-Za-z][\\w#$@]{0,30})(:)\\s*)?((?:/\\*(?:[^*]|\\*(?!/))*+\\*/\\s*)*)(DATA)(?:\\s+(PROMPT))?(?=\\s*(?:/\\*.*)?$)",
       "beginCaptures": {
         "1": {
           "name": "entity.name.function.label.tso-clist"
@@ -780,9 +865,16 @@
           "name": "punctuation.separator.label.tso-clist"
         },
         "3": {
-          "name": "keyword.other.tso-clist"
+          "patterns": [
+            {
+              "include": "#comment"
+            }
+          ]
         },
         "4": {
+          "name": "keyword.other.tso-clist"
+        },
+        "5": {
           "name": "keyword.other.tso-clist"
         }
       },
@@ -794,10 +886,10 @@
       },
       "patterns": [
         {
-          "include": "#comment"
+          "include": "#command-start"
         },
         {
-          "include": "#command-start"
+          "include": "#comment"
         },
         {
           "include": "#string"
@@ -1136,6 +1228,85 @@
         {
           "match": "(?<![\\w.&@#$%])[A-Za-z@#$_][\\w@#$]*",
           "name": "variable.parameter.positional.tso-clist"
+        }
+      ]
+    },
+    "operand": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#ispf-command"
+        },
+        {
+          "include": "#when"
+        },
+        {
+          "include": "#keyword-statement"
+        },
+        {
+          "include": "#command-after-keyword"
+        },
+        {
+          "include": "#implicit-exec"
+        },
+        {
+          "include": "#goto"
+        },
+        {
+          "include": "#syscall"
+        },
+        {
+          "include": "#set"
+        },
+        {
+          "include": "#openfile"
+        },
+        {
+          "include": "#file-io"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#str-function"
+        },
+        {
+          "include": "#builtin"
+        },
+        {
+          "include": "#control-variable"
+        },
+        {
+          "include": "#operator-and"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#continued-command"
+        },
+        {
+          "include": "#continued-statement"
+        },
+        {
+          "include": "#keyword-control"
+        },
+        {
+          "include": "#keyword-other"
+        },
+        {
+          "include": "#operator-mnemonic"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
         }
       ]
     }

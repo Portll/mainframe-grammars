@@ -112,7 +112,7 @@
         },
         {
           "comment": "A name alone on a line labels the next statement (or a PROC on the next line).",
-          "match": "(?i)^[ \\t]*(?!(?:PARM-REGISTER|RECORD-LENGTH|RECORD-COUNT|SYSDATE-LONG|TERM-COLUMNS|BREAK-LEVEL|ENVIRONMENT|FILE-STATUS|HIGH-VALUES|KEY-PRESSED|LINE-NUMBER|PAGE-NUMBER|RETURN-CODE|UIB-ADDRESS|ALPHABETIC|CHECKPOINT|END-REPEAT|LINE-COUNT|LOW-VALUES|PAGE-COUNT|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|OTHERWISE|SYSUSERID|TALLYSIZE|TERM-NAME|TERM-ROWS|TITLESKIP|END-CASE|END-PROC|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DECLARE|DEFAULT|DISPLAY|ELSE-IF|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|NUMERIC|PATH-ID|PERFORM|PRINTER|PROGRAM|REFRESH|RELEASE|SQLCODE|SUMFILE|SUMMARY|SYSDATE|SYSSNAP|SYSTIME|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DEFINE|DELETE|DTLCTL|END-DO|END-IF|FINISH|FLDCHK|INSERT|LABELS|MSTART|NODATE|NOMASK|NOPAGE|OCCURS|REPEAT|REPORT|RESHOW|RETAIN|SCREEN|SEARCH|SELECT|SPACES|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|USERID|ZEROES|CLOSE|DEBUG|EJECT|FETCH|FINAL|INPUT|LEVEL|MACRO|POINT|PRINT|RESET|SPACE|START|STATE|SYSIN|TALLY|TITLE|UNTIL|USING|VALUE|WHILE|WRITE|ZEROS|CALL|CASE|COPY|DMAP|ELSE|EVEN|EXIT|FILE|FLOW|FROM|GOTO|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MEND|MOVE|NAME|NULL|PARM|PMAP|PROC|PUSH|READ|SKIP|SORT|STOP|WHEN|WITH|XREF|ZERO|AND|BWZ|COL|DLI|EOF|FOR|GET|HEX|IDD|JOB|KEY|NOT|POP|POS|PUT|SET|SQL|SUM|AT|BY|DO|EQ|FB|GE|GO|GQ|GR|GT|IF|LE|LQ|LS|LT|NE|NQ|OF|OR|TO|VB)(?![\\w#@$-]))((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)[ \\t]*$",
+          "match": "(?i)^[ \\t]*(?!(?:PARM-REGISTER|RECORD-LENGTH|RECORD-COUNT|SYSDATE-LONG|TERM-COLUMNS|BREAK-LEVEL|ENVIRONMENT|FILE-STATUS|HIGH-VALUES|KEY-PRESSED|LINE-NUMBER|PAGE-NUMBER|RETURN-CODE|UIB-ADDRESS|ALPHABETIC|CHECKPOINT|END-REPEAT|LINE-COUNT|LOW-VALUES|PAGE-COUNT|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|OTHERWISE|SYSUSERID|TALLYSIZE|TERM-NAME|TERM-ROWS|TITLESKIP|END-CASE|END-PROC|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DECLARE|DEFAULT|DISPLAY|ELSE-IF|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|NUMERIC|PATH-ID|PERFORM|PRINTER|PROGRAM|REFRESH|RELEASE|SQLCODE|SUMFILE|SUMMARY|SYSDATE|SYSSNAP|SYSTIME|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DEFINE|DELETE|DTLCTL|END-DO|END-IF|FINISH|FLDCHK|INSERT|LABELS|MSTART|NODATE|NOMASK|NOPAGE|OCCURS|REPEAT|REPORT|RESHOW|RETAIN|SCREEN|SEARCH|SELECT|SPACES|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|USERID|ZEROES|CLOSE|DEBUG|EJECT|FETCH|FINAL|INPUT|LEVEL|MACRO|POINT|PRINT|RESET|SPACE|START|STATE|SYSIN|TALLY|TITLE|UNTIL|USING|VALUE|WHILE|WRITE|ZEROS|CALL|CASE|COPY|DMAP|ELSE|EVEN|EXIT|FILE|FLOW|FROM|GOTO|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MEND|MOVE|NAME|NULL|PARM|PMAP|PROC|PUSH|READ|SKIP|SORT|STOP|WHEN|WITH|XREF|ZERO|AND|BWZ|COL|DLI|EOF|FOR|GET|HEX|IDD|JOB|KEY|NOT|POP|POS|PUT|SET|SQL|SUM|AT|BY|DO|EQ|FB|GE|GO|GQ|GR|GT|IF|LE|LQ|LS|LT|NE|NQ|OF|OR|TO|VB)(?![\\w#@$-]))((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)[ \\t]*(?:$|(?<=^.{72})(?=\\S))",
           "captures": {
             "1": {
               "name": "entity.name.function.label.easytrieve"
@@ -125,9 +125,20 @@
       "name": "punctuation.terminator.statement.easytrieve",
       "match": "\\.(?=\\s)"
     },
+    "continuation-marker": {
+      "match": "([+-])[ \\t]*(?:(?<=^.{72})(\\S[^\\n]{0,7})[ \\t]*)?\\n",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.continuation.easytrieve"
+        },
+        "2": {
+          "name": "comment.line.sequence-number.easytrieve"
+        }
+      }
+    },
     "field-definition": {
       "comment": "[DEFINE] name start|W|S|field[+offset] length type [decimals]",
-      "begin": "(?i)^[ \\t]*(?:(DEFINE)[ \\t]+)?((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)[ \\t]+(?:(W|S)|(\\d+)|(\\*)|((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)(?:[ \\t]*([+-]?\\d+))?)[ \\t]+(\\d+)[ \\t]+([ANPBUIKM])(?:[ \\t]+(\\d+))?(?![\\w#@$-])",
+      "begin": "(?i)(?:^|(?<=\\.[ \\t]))[ \\t]*(?:(DEFINE)[ \\t]+)?((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)[ \\t]+(?:(W|S)|(\\d+)|(\\*)|((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)(?:[ \\t]*([+-]?\\d+))?)[ \\t]+(\\d+)[ \\t]+([ANPBUIKM])(?:[ \\t]+(?<!^.{72})(\\d+))?(?![\\w#@$-])",
       "beginCaptures": {
         "1": {
           "name": "keyword.other.declaration.easytrieve"
@@ -195,7 +206,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#field-definition-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#field-definition-body"
@@ -233,6 +244,9 @@
           }
         },
         {
+          "include": "#job-input-files"
+        },
+        {
           "match": "(?i)(?<![\\w#@$-])(INPUT)[ \\t]+(?!(?:NULL|SQL)(?![\\w#@$-]))((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)",
           "captures": {
             "1": {
@@ -252,6 +266,85 @@
         }
       ]
     },
+    "job-input-files": {
+      "begin": "(?i)(?<![\\w#@$-])(INPUT)[ \\t]*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.easytrieve"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.easytrieve"
+        }
+      },
+      "end": "(\\))|(?=\\.\\s|\\n)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.end.easytrieve"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#continuation-marker"
+        },
+        {
+          "include": "#job-input-key"
+        },
+        {
+          "include": "#sequence-number"
+        },
+        {
+          "name": "entity.name.type.file.easytrieve",
+          "match": "(?<![\\w#@$-])(?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?"
+        },
+        {
+          "include": "#tokens"
+        }
+      ]
+    },
+    "job-input-key": {
+      "patterns": [
+        {
+          "begin": "(?i)(?<![\\w#@$-])(KEY)[ \\t]*(\\()",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.easytrieve"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.easytrieve"
+            }
+          },
+          "end": "(\\))|(?=\\.\\s|\\n)",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.section.parens.end.easytrieve"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#continuation-marker"
+            },
+            {
+              "include": "#tokens"
+            }
+          ]
+        },
+        {
+          "match": "(?i)(?<![\\w#@$-])(KEY)(?![\\w#@$-])(?:[ \\t]+(?<!^.{72})((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?))?",
+          "captures": {
+            "1": {
+              "name": "keyword.other.easytrieve"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "include": "#tokens"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
     "job-continuation": {
       "name": "meta.continuation.easytrieve",
       "begin": "([+-])[ \\t]*(?:(?<=^.{72})(\\S[^\\n]{0,7})[ \\t]*)?\\n",
@@ -266,7 +359,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#job-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#job-body"
@@ -297,7 +390,7 @@
       "patterns": [
         {
           "name": "keyword.other.easytrieve",
-          "match": "(?i)(?<![\\w#@$-])(?:CARD|VSAM|F|U|V)(?![\\w#@$-])"
+          "match": "(?i)(?<![\\w#@$-])(?:TABLE|CARD|VSAM|F|U|V)(?![\\w#@$-])"
         },
         {
           "include": "#tokens"
@@ -318,7 +411,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#file-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#file-body"
@@ -359,6 +452,9 @@
           }
         },
         {
+          "include": "#sort-keys"
+        },
+        {
           "match": "(?i)(?<![\\w#@$-])(NAME|BEFORE)[ \\t]+((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)",
           "captures": {
             "1": {
@@ -372,6 +468,28 @@
         {
           "name": "keyword.other.easytrieve",
           "match": "(?i)(?<![\\w#@$-])(?:BEFORE|NAME)(?![\\w#@$-])"
+        },
+        {
+          "include": "#tokens"
+        }
+      ]
+    },
+    "sort-keys": {
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.easytrieve"
+        }
+      },
+      "end": "(\\))|(?=\\.\\s|\\n)",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.end.easytrieve"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#continuation-marker"
         },
         {
           "include": "#tokens"
@@ -392,7 +510,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#sort-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#sort-body"
@@ -400,7 +518,7 @@
       ]
     },
     "report": {
-      "begin": "(?i)(?<![\\w#@$-])(REPORT)(?![\\w#@$-])(?:[ \\t]+(?!(?:BEFORE-SCREEN|AFTER-SCREEN|BEFORE-BREAK|REPORT-INPUT|AFTER-BREAK|BEFORE-LINE|TERMINATION|AFTER-LINE|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|TALLYSIZE|TITLESKIP|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DEFAULT|DISPLAY|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|PRINTER|REFRESH|RELEASE|SUMFILE|SUMMARY|SYSSNAP|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DELETE|DTLCTL|FLDCHK|INSERT|LABELS|NODATE|NOMASK|NOPAGE|OCCURS|RESHOW|RETAIN|SEARCH|SELECT|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|CLOSE|DEBUG|FETCH|FINAL|POINT|PRINT|RESET|SPACE|STATE|SYSIN|TITLE|USING|VALUE|WRITE|CALL|DMAP|EVEN|FLOW|FROM|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MOVE|PMAP|PUSH|READ|SKIP|WITH|XREF|COL|DLI|EOF|FOR|GET|HEX|IDD|KEY|POP|POS|PUT|SET|SUM|AT|BY|FB|OF|TO|VB)(?![\\w#@$-]))((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?))?",
+      "begin": "(?i)(?<![\\w#@$-])(REPORT)(?![\\w#@$-])(?:[ \\t]+(?<!^.{72})(?!(?:BEFORE-SCREEN|AFTER-SCREEN|BEFORE-BREAK|REPORT-INPUT|CONTROLSKIP|AFTER-BREAK|BEFORE-LINE|TERMINATION|AFTER-LINE|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|TALLYSIZE|TITLESKIP|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DEFAULT|DISPLAY|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|PRINTER|REFRESH|RELEASE|SUMFILE|SUMMARY|SYSSNAP|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DELETE|DTLCTL|FLDCHK|INSERT|LABELS|NODATE|NOMASK|NOPAGE|OCCURS|RESHOW|RETAIN|SEARCH|SELECT|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|CLOSE|DEBUG|FETCH|FINAL|POINT|PRINT|RESET|SPACE|STATE|SYSIN|TITLE|USING|VALUE|WRITE|CALL|DMAP|EVEN|FLOW|FROM|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MOVE|PMAP|PUSH|READ|SKIP|WITH|XREF|COL|DLI|EOF|FOR|GET|HEX|IDD|KEY|POP|POS|PUT|SET|SUM|AT|BY|FB|OF|TO|VB)(?![\\w#@$-]))((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?))?",
       "beginCaptures": {
         "1": {
           "name": "keyword.other.declaration.easytrieve"
@@ -440,7 +558,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#report-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#report-body"
@@ -503,7 +621,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#file-io-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#file-io-body"
@@ -552,7 +670,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#sql-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#sql-body"
@@ -601,7 +719,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#listing-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#listing-body"
@@ -610,7 +728,7 @@
     },
     "assignment": {
       "comment": "A statement that starts with a field name and = or EQ assigns; elsewhere = compares.",
-      "begin": "(?i)(?<![\\w#@$-])((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?(?:[ \\t]*:[ \\t]*(?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)?(?:[ \\t]*\\([^()\\n]*\\))?)(?:[ \\t]*(=)|[ \\t]+(EQ)(?![\\w#@$-]))",
+      "begin": "(?i)(?<![\\w#@$-])((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?(?:[ \\t]*:[ \\t]*(?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)?(?:[ \\t]*\\([^()\\n]*\\))?)((?:[ \\t]+(?:TRUNCATED|ROUNDED|INTEGER)(?![\\w#@$-])){0,2})(?:[ \\t]*(=)|[ \\t]+(EQ)(?![\\w#@$-]))",
       "beginCaptures": {
         "1": {
           "patterns": [
@@ -620,9 +738,16 @@
           ]
         },
         "2": {
-          "name": "keyword.operator.assignment.easytrieve"
+          "patterns": [
+            {
+              "include": "#assignment-option"
+            }
+          ]
         },
         "3": {
+          "name": "keyword.operator.assignment.easytrieve"
+        },
+        "4": {
           "name": "keyword.operator.assignment.easytrieve"
         }
       },
@@ -635,6 +760,10 @@
           "include": "#assignment-body"
         }
       ]
+    },
+    "assignment-option": {
+      "name": "keyword.other.easytrieve",
+      "match": "(?i)(?<![\\w#@$-])(?:TRUNCATED|ROUNDED|INTEGER)(?![\\w#@$-])"
     },
     "assignment-body": {
       "patterns": [
@@ -657,7 +786,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#assignment-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#assignment-body"
@@ -698,7 +827,7 @@
       "end": "(?=\\.\\s|\\n)",
       "patterns": [
         {
-          "include": "#statement-continuation"
+          "include": "#continuation-marker"
         },
         {
           "include": "#statement-body"
@@ -749,28 +878,11 @@
       "match": "(?i)(?<![\\w#@$-])X'[0-9A-F]*'"
     },
     "string": {
-      "patterns": [
-        {
-          "include": "#string-continued"
-        },
-        {
-          "include": "#string-line"
-        }
-      ]
-    },
-    "string-continued": {
-      "comment": "A literal left open by a + or - at the line end resumes on the next line.",
       "name": "string.quoted.single.easytrieve",
-      "begin": "(')(?:[^']|'')*?([+-])[ \\t]*(?:(?<=^.{72})(\\S[^\\n]{0,7})[ \\t]*)?\\n",
+      "begin": "'",
       "beginCaptures": {
-        "1": {
+        "0": {
           "name": "punctuation.definition.string.begin.easytrieve"
-        },
-        "2": {
-          "name": "punctuation.separator.continuation.easytrieve"
-        },
-        "3": {
-          "name": "comment.line.sequence-number.easytrieve"
         }
       },
       "end": "('(?!'))|(?=\\n)",
@@ -781,49 +893,8 @@
       },
       "patterns": [
         {
-          "include": "#string-tail"
+          "include": "#continuation-marker"
         },
-        {
-          "include": "#string-escape"
-        }
-      ]
-    },
-    "string-tail": {
-      "comment": "A continued line of a literal that is itself continued.",
-      "begin": "(?:[^']|'')*?([+-])[ \\t]*(?:(?<=^.{72})(\\S[^\\n]{0,7})[ \\t]*)?\\n",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.separator.continuation.easytrieve"
-        },
-        "2": {
-          "name": "comment.line.sequence-number.easytrieve"
-        }
-      },
-      "end": "(?='(?!'))|(?=\\n)",
-      "patterns": [
-        {
-          "include": "#string-tail"
-        },
-        {
-          "include": "#string-escape"
-        }
-      ]
-    },
-    "string-line": {
-      "name": "string.quoted.single.easytrieve",
-      "begin": "'",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.string.begin.easytrieve"
-        }
-      },
-      "end": "('(?!'))|$",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.easytrieve"
-        }
-      },
-      "patterns": [
         {
           "include": "#string-escape"
         }
@@ -878,7 +949,7 @@
           }
         },
         {
-          "match": "(?i)(?<![\\w#@$-])(PRINT)[ \\t]+((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)",
+          "match": "(?i)(?<![\\w#@$-])(PRINT)[ \\t]+(?<!^.{72})((?![0-9]+(?![\\w#@$-]))[A-Za-z0-9#@$](?:[\\w#@$-]*[\\w#@$])?)",
           "captures": {
             "1": {
               "name": "keyword.other.easytrieve"
@@ -918,7 +989,7 @@
         },
         {
           "name": "keyword.other.easytrieve",
-          "match": "(?i)(?<![\\w#@$-])(?:BEFORE-SCREEN|AFTER-SCREEN|BEFORE-BREAK|REPORT-INPUT|AFTER-BREAK|BEFORE-LINE|TERMINATION|AFTER-LINE|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|TALLYSIZE|TITLESKIP|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DEFAULT|DISPLAY|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|PRINTER|REFRESH|RELEASE|SUMFILE|SUMMARY|SYSSNAP|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DELETE|DTLCTL|FLDCHK|INSERT|LABELS|NODATE|NOMASK|NOPAGE|OCCURS|RESHOW|RETAIN|SEARCH|SELECT|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|CLOSE|DEBUG|EJECT|FETCH|FINAL|INDEX|POINT|PRINT|RESET|SPACE|STATE|SYSIN|TITLE|USING|VALUE|WRITE|CALL|DMAP|EVEN|FLOW|FROM|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MOVE|PMAP|PUSH|READ|SKIP|THRU|WITH|XREF|COL|DLI|EOF|FOR|GET|HEX|IDD|KEY|POP|POS|PUT|SET|SUM|AT|BY|FB|OF|TO|VB)(?![\\w#@$-])"
+          "match": "(?i)(?<![\\w#@$-])(?:BEFORE-SCREEN|AFTER-SCREEN|BEFORE-BREAK|REPORT-INPUT|CONTROLSKIP|AFTER-BREAK|BEFORE-LINE|TERMINATION|AFTER-LINE|SEQUENTIAL|DUPLICATE|FIRST-DUP|NOHEADING|TALLYSIZE|TITLESKIP|ENDTABLE|INSTREAM|LAST-DUP|LINESIZE|NOADJUST|NOSPREAD|PAGESIZE|RETRIEVE|ROLLBACK|SEQUENCE|SUMSPACE|SYSPRINT|TRANSFER|CONTROL|DEFAULT|DISPLAY|ENDPAGE|EXECUTE|FLOWSIZ|HEADING|INDEXED|MATCHED|MESSAGE|NEWPAGE|NOPRINT|PRINTER|REFRESH|RELEASE|SUMFILE|SUMMARY|SYSSNAP|VARYING|VIRTUAL|ABEXIT|ACCESS|COMMIT|CREATE|CURSOR|DELETE|DTLCTL|FLDCHK|GIVING|INSERT|LABELS|NODATE|NOMASK|NOPAGE|OCCURS|RESHOW|RETAIN|SEARCH|SELECT|SPREAD|SUMCTL|SYSIPT|SYSLST|UPDATE|CLOSE|DEBUG|EJECT|FETCH|FINAL|INDEX|POINT|PRINT|RESET|SPACE|STATE|SYSIN|TITLE|USING|VALUE|WRITE|CALL|DMAP|EVEN|FILL|FLOW|FROM|IDMS|INTO|LIKE|LINE|LINK|LIST|MASK|MOVE|PMAP|PUSH|READ|SKIP|THRU|WITH|XREF|COL|DLI|EOF|FOR|GET|HEX|IDD|KEY|POP|POS|PUT|SET|SUM|AT|BY|FB|OF|TO|VB)(?![\\w#@$-])"
         }
       ]
     },
