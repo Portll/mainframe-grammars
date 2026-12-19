@@ -484,3 +484,54 @@ DELETE PROD.COLUMN.ONE
 /*                ^^^^^^^^ string.unquoted.dataset.idcams
   DELETE PROD.AFTER.UNCLOSED
 /*^^^^^^ keyword.control.command.idcams
+
+ /* PARM MARGINS moves the margins from the record after the command */
+ PARM /* MARGINS(1 80) */ GRAPHICS(CHAIN(TN))
+/*       ^^^^^^^ comment.block.idcams - variable.parameter.idcams
+DELETE PROD.STILL.DEFAULT
+/* <- invalid.illegal.margin.idcams
+/* <~----- - keyword.control.command.idcams
+XDELETE PROD.COLUMN.ONE.IGNORED
+/* <- invalid.illegal.margin.idcams
+/* <~------ keyword.control.command.idcams
+  PARM MARGINS(1 80)                                                   -00000010
+/*^^^^ keyword.control.command.idcams
+/*     ^^^^^^^ variable.parameter.idcams
+/*             ^ constant.numeric.integer.idcams
+/*               ^^ constant.numeric.integer.idcams
+/*                                                                     ^ punctuation.separator.continuation.line.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams
+       GRAPHICS(CHAIN(TN))                                              PURGE
+/*     ^^^^^^^^ variable.parameter.idcams
+/*                                                                      ^^^^^ comment.line.sequence-number.idcams - variable.parameter.idcams
+DELETE PROD.COLUMN.ONE                                                  PURGE
+/* <------ keyword.control.command.idcams - invalid.illegal.margin.idcams
+/*     ^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                                                      ^^^^^ variable.parameter.idcams - comment.line.sequence-number.idcams
+DELETE PROD.COLUMN.EIGHTY                                                       ERASE
+/*                                                                              ^^^^^ comment.line.sequence-number.idcams - variable.parameter.idcams
+/* a comment from column 1
+*/ DELETE PROD.AFTER.COMMENT
+/* ^^^^^^ keyword.control.command.idcams - comment.block.idcams
+  PARM MARGINS(2,80) /* new margins start on the next record */
+/*     ^^^^^^^ variable.parameter.idcams
+/*              ^ punctuation.separator.comma.idcams
+/*                      ^^^^^^^^^^^ comment.block.idcams
+XDELETE PROD.COLUMN.TWO                                                 PURGE
+/* <- invalid.illegal.margin.idcams
+/* <~------ keyword.control.command.idcams
+/*                                                                      ^^^^^ variable.parameter.idcams - comment.line.sequence-number.idcams
+  PARM MARGINS(1 72)
+DELETE PROD.SEQUENCED                                                   00000020
+/* <------ keyword.control.command.idcams - invalid.illegal.margin.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams - constant.numeric.integer.idcams
+  IF LASTCC = 0 THEN PARM MARGINS(2 72); ignored
+/*                   ^^^^ keyword.control.command.idcams
+/*                                       ^^^^^^^ comment.other.ignored.idcams
+DELETE PROD.DEFAULT.AGAIN
+/* <- invalid.illegal.margin.idcams
+/* <~----- - keyword.control.command.idcams
+  PARM MARGINS(3 70)
+DELETE PROD.OTHER.PAIR                                                  00000030
+/* <------ keyword.control.command.idcams - invalid.illegal.margin.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams
