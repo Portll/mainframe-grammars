@@ -1,8 +1,8 @@
 {
   "name": "mainframe-grammars",
   "displayName": "Mainframe Grammars",
-  "description": "TextMate grammars for CICS CSD, TSO/E CLIST and Easytrieve",
-  "version": "0.2.0",
+  "description": "TextMate grammars for CICS CSD, TSO/E CLIST, Easytrieve, IDCAMS and DFSORT",
+  "version": "0.3.0",
   "publisher": "portll",
   "license": "MIT",
   "repository": {
@@ -13,7 +13,7 @@
     "url": "https://github.com/Portll/mainframe-grammars/issues"
   },
   "homepage": "https://github.com/Portll/mainframe-grammars#readme",
-  "keywords": ["mainframe", "z/OS", "CICS", "DFHCSDUP", "CLIST", "TSO", "Easytrieve", "textmate"],
+  "keywords": ["mainframe", "z/OS", "CICS", "DFHCSDUP", "CLIST", "TSO", "Easytrieve", "textmate", "IDCAMS", "VSAM", "DFSORT"],
   "engines": {
     "vscode": "^1.60.0"
   },
@@ -43,12 +43,26 @@
         "aliases": ["Easytrieve"],
         "extensions": [".ezt"],
         "configuration": "./language-configuration/easytrieve.json"
+      },
+      {
+        "id": "idcams",
+        "aliases": ["IDCAMS", "Access Method Services"],
+        "extensions": [".idcams"],
+        "configuration": "./language-configuration/idcams.json"
+      },
+      {
+        "id": "dfsort",
+        "aliases": ["DFSORT"],
+        "extensions": [".dfsort"],
+        "configuration": "./language-configuration/dfsort.json"
       }
     ],
     "grammars": [
       { "language": "cics-csd", "scopeName": "source.cics-csd", "path": "./grammars/cics-csd.tmLanguage.json" },
       { "language": "tso-clist", "scopeName": "source.tso-clist", "path": "./grammars/tso-clist.tmLanguage.json" },
-      { "language": "easytrieve", "scopeName": "source.easytrieve", "path": "./grammars/easytrieve.tmLanguage.json" }
+      { "language": "easytrieve", "scopeName": "source.easytrieve", "path": "./grammars/easytrieve.tmLanguage.json" },
+      { "language": "idcams", "scopeName": "source.idcams", "path": "./grammars/idcams.tmLanguage.json" },
+      { "language": "dfsort", "scopeName": "source.dfsort", "path": "./grammars/dfsort.tmLanguage.json" }
     ]
   }
 }

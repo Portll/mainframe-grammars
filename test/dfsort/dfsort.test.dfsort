@@ -1,0 +1,407 @@
+* SYNTAX TEST "source.dfsort" "DFSORT"
+* --- comment records: an asterisk in column 1 ---
+* SORT FIELDS=COPY and C'quoted' text are part of the comment
+*<- comment.line.asterisk.dfsort punctuation.definition.comment.dfsort
+*^^^^^^^^^^^^^^^^^ comment.line.asterisk.dfsort
+*      ^^^^^^ comment.line.asterisk.dfsort - variable.parameter.dfsort
+*                      ^^^^^^^^^ comment.line.asterisk.dfsort - string.quoted.single.dfsort
+* --- SORT with formats and order, remark after the operand field ---
+ SORT FIELDS=(1,8,CH,A,9,4,PD,D),EQUALS     by key COPY 2, then amount
+*^^^^ meta.statement.dfsort keyword.control.statement.dfsort
+*     ^^^^^^ variable.parameter.dfsort
+*           ^ keyword.operator.assignment.dfsort
+*            ^ punctuation.section.parens.begin.dfsort
+*             ^ constant.numeric.integer.dfsort
+*              ^ punctuation.separator.comma.dfsort
+*                 ^^ support.type.format.dfsort
+*                    ^ keyword.other.order.dfsort
+*                          ^^ support.type.format.dfsort
+*                             ^ keyword.other.order.dfsort
+*                              ^ punctuation.section.parens.end.dfsort
+*                                ^^^^^^ keyword.other.option.dfsort
+*                                           ^^ comment.line.remark.dfsort
+*                                                  ^^^^ comment.line.remark.dfsort - keyword.other.option.dfsort
+*                                                       ^ comment.line.remark.dfsort - constant.numeric.integer.dfsort
+*                                                        ^ comment.line.remark.dfsort - punctuation.separator.comma.dfsort
+ SORT FIELDS=(1,8,A,21,4,D),FORMAT=CH,SKIPREC=10,STOPAFT=5000
+*                 ^ keyword.other.order.dfsort
+*                           ^^^^^^ variable.parameter.dfsort
+*                                  ^^ support.type.format.dfsort
+*                                     ^^^^^^^ variable.parameter.dfsort
+*                                                        ^^^^ constant.numeric.integer.dfsort
+* --- a label in column 1; SUM FIELDS=NONE ---
+SUMSTEP  SUM FIELDS=NONE
+*<------- meta.statement.dfsort entity.name.label.dfsort
+*        ^^^ keyword.control.statement.dfsort
+*                   ^^^^ keyword.other.option.dfsort - keyword.operator.comparison.dfsort
+ SUM FIELDS=(21,4,PD,31,8,ZD),FORMAT=PD
+*                         ^^ support.type.format.dfsort
+* --- an operation in column 1 is a label, not an operation ---
+SORT FIELDS=COPY
+*<---- entity.name.label.dfsort - keyword.control.statement.dfsort
+*    ^^^^^^  - variable.parameter.dfsort
+* --- INCLUDE COND with AND/OR across comma-blank continuation ---
+ INCLUDE COND=((1,3,CH,EQ,C'NSW',AND,       state, step 1
+*^^^^^^^ keyword.control.statement.dfsort
+*        ^^^^ variable.parameter.dfsort
+*              ^ punctuation.section.parens.begin.dfsort
+*                      ^^ keyword.operator.comparison.dfsort
+*                         ^^^^^^ string.quoted.single.dfsort
+*                         ^ storage.type.string.dfsort
+*                          ^ punctuation.definition.string.begin.dfsort
+*                              ^ punctuation.definition.string.end.dfsort
+*                                ^^^ keyword.operator.logical.dfsort
+*                                   ^ punctuation.separator.comma.dfsort
+*                                           ^^^^^^ comment.line.remark.dfsort
+*                                                       ^ comment.line.remark.dfsort - constant.numeric.integer.dfsort
+               5,2,ZD,GT,+10),OR,           amount
+*              ^ meta.statement.dfsort constant.numeric.integer.dfsort
+*                     ^^ keyword.operator.comparison.dfsort
+*                        ^^^ constant.numeric.integer.dfsort
+*                             ^^ keyword.operator.logical.dfsort
+*                                           ^^^^^^ comment.line.remark.dfsort
+               (21,1,BI,ALL,X'0F'),|,(22,1,BI,NONE,B'10000000'),&,
+*                       ^^^ keyword.operator.comparison.dfsort
+*                           ^^^^^ string.quoted.single.hex.dfsort
+*                                  ^ keyword.operator.logical.dfsort
+*                                             ^^^^ keyword.operator.comparison.dfsort - keyword.other.option.dfsort
+*                                                  ^^^^^^^^^^^ string.quoted.single.binary.dfsort
+*                                                               ^ keyword.operator.logical.dfsort
+               30,2,PD,LE,-5)
+*                      ^^ keyword.operator.comparison.dfsort
+*                         ^^ constant.numeric.integer.dfsort
+ INCLUDE COND=(1,80,SS,EQ,C'ERROR',OR,9,8,Y4T,GE,DATE1P-30)
+*                   ^^ support.type.format.dfsort
+*                                         ^^^ support.type.format.dfsort
+*                                                ^^^^^^^^^ support.function.dfsort
+ OMIT COND=(1,1,CH,EQ,C'*',OR,2,1,CH,EQ,C',',OR,3,1,CH,EQ,C' ')
+*^^^^ keyword.control.statement.dfsort
+*                       ^ string.quoted.single.dfsort
+*                                         ^ string.quoted.single.dfsort - punctuation.separator.comma.dfsort
+*                                                            ^ string.quoted.single.dfsort - comment.line.remark.dfsort
+*                                                             ^ punctuation.section.parens.end.dfsort
+* --- a remark that holds a quote does not open a literal ---
+ OMIT COND=(5,1,CH,NE,C'Y')    don't keep these
+*                              ^^^^^ comment.line.remark.dfsort - string.quoted.single.dfsort
+ OPTION COPY
+*^^^^^^ keyword.control.statement.dfsort - string.quoted.single.dfsort
+*       ^^^^ keyword.other.option.dfsort
+* --- OPTION operands ---
+ OPTION EQUALS,DYNALLOC=(SYSDA,3),FILSZ=E5000,Y2PAST=1980,MAINSIZE=MAX,
+*              ^^^^^^^^ variable.parameter.dfsort
+*                        ^^^^^ variable.other.symbol.dfsort
+*                                             ^^^^^^ variable.parameter.dfsort
+*                                                    ^^^^ constant.numeric.integer.dfsort
+*                                                                  ^^^ keyword.other.option.dfsort - support.function.dfsort
+        VLSCMP,VLSHRT,ZDPRINT,NOSZERO
+*       ^^^^^^ keyword.other.option.dfsort
+*                             ^^^^^^^ keyword.other.option.dfsort
+* --- INREC/OUTREC BUILD: column positions, edit masks, fills, repeated literals ---
+ OUTREC BUILD=(1:1,8,10:9,4,PD,M11,25:C'IT''S',3X,2C'-',41:DATE1(/),Z)
+*       ^^^^^ variable.parameter.dfsort
+*              ^ constant.numeric.column.dfsort
+*               ^ punctuation.separator.colon.dfsort
+*                    ^^ constant.numeric.column.dfsort
+*                              ^^^ support.constant.edit-mask.dfsort
+*                                         ^^ string.quoted.single.dfsort constant.character.escape.dfsort
+*                                              ^^ constant.other.fill.dfsort
+*                                                 ^^^^^ string.quoted.single.dfsort
+*                                                 ^ constant.numeric.integer.dfsort
+*                                                          ^^^^^ support.function.dfsort
+*                                                                ^ constant.character.separator.dfsort - constant.other.newline.dfsort
+*                                                                   ^ constant.other.fill.dfsort
+ OUTREC BUILD=(1,5,ZD,EDIT=(I,III,IIT.TT),SIGNS=(,-),6,5,ZD,TO=PDF)
+*                     ^^^^ variable.parameter.dfsort
+*                           ^^^^^^^^^^^^ string.unquoted.edit-pattern.dfsort - variable.other.symbol.dfsort punctuation.separator.comma.dfsort
+*                                                 ^ constant.character.sign.dfsort
+*                                                           ^^ variable.parameter.dfsort
+*                                                              ^^^ support.type.format.dfsort
+ INREC BUILD=(1,10,JFY=(SHIFT=LEFT),11,10,SQZ=(SHIFT=RIGHT),TRAN=LTOU)
+*                  ^^^ support.function.dfsort
+*                       ^^^^^ variable.parameter.dfsort
+*                             ^^^^ keyword.other.option.dfsort
+*                                                           ^^^^ support.function.dfsort
+*                                                                ^^^^ keyword.other.option.dfsort
+ INREC BUILD=(1,1,CHANGE=(3,C'A',C'ACT'),NOMATCH=(C'???'),SEQNUM,8,ZD)
+*                 ^^^^^^ support.function.dfsort
+*                                        ^^^^^^^ support.function.dfsort
+*                                                   ^^^ string.quoted.single.dfsort - constant.language.match-indicator.dfsort
+*                                                         ^^^^^^ support.function.dfsort
+* --- IFTHEN: WHEN=INIT, GROUP, (condition), NONE ---
+ INREC IFTHEN=(WHEN=INIT,OVERLAY=(81:SEQNUM,8,ZD)),
+*      ^^^^^^ variable.parameter.dfsort
+*              ^^^^ variable.parameter.dfsort
+*                   ^^^^ keyword.other.option.dfsort
+*                        ^^^^^^^ variable.parameter.dfsort
+       IFTHEN=(WHEN=GROUP,BEGIN=(1,3,CH,EQ,C'HDR'),PUSH=(90:1,8,ID=3)),
+*                   ^^^^^ keyword.other.option.dfsort
+*                         ^^^^^ variable.parameter.dfsort
+*                                                  ^^^^ variable.parameter.dfsort
+*                                                               ^^ variable.parameter.dfsort
+       IFTHEN=(WHEN=(1,1,CH,EQ,C'D'),OVERLAY=(100:C'Y'),HIT=NEXT),
+*                   ^ punctuation.section.parens.begin.dfsort
+*                                                       ^^^ variable.parameter.dfsort
+*                                                           ^^^^ keyword.other.option.dfsort
+       IFTHEN=(WHEN=NONE,BUILD=(1,80)),IFOUTLEN=80
+*                   ^^^^ keyword.other.option.dfsort - keyword.operator.comparison.dfsort
+*                                      ^^^^^^^^ variable.parameter.dfsort
+ OUTREC FINDREP=(IN=C'Mr.',OUT=C'Mister'),IFOUTLEN=100
+*       ^^^^^^^ variable.parameter.dfsort
+*        ^^ variable.parameter.dfsort
+*                   ^^^^^^ string.quoted.single.dfsort
+*                          ^^^ variable.parameter.dfsort
+ INREC PARSE=(%01=(ENDBEFR=C',',FIXLEN=10),%=(ENDBEFR=C';')),
+*             ^^^ variable.other.parsed-field.dfsort
+*                  ^^^^^^^ variable.parameter.dfsort
+*                                          ^ variable.other.parsed-field.dfsort
+       BUILD=(%01,X,%02)
+*                   ^^^ variable.other.parsed-field.dfsort
+* --- OUTFIL: FNAMES, reports with HEADER1, / line breaks, PAGE and DATE ---
+ OUTFIL FNAMES=(RPT1,RPT2),INCLUDE=(1,3,CH,EQ,C'NSW'),REMOVECC,
+*^^^^^^ keyword.control.statement.dfsort
+*       ^^^^^^ variable.parameter.dfsort
+*               ^^^^ entity.name.type.file.dfsort - variable.other.symbol.dfsort
+*                    ^^^^ entity.name.type.file.dfsort
+*                          ^^^^^^^ variable.parameter.dfsort
+*                                                     ^^^^^^^^ keyword.other.option.dfsort
+        HEADER1=(1:'MONTHLY REPORT',40:DATE=(MD4/),60:'PAGE ',PAGE,/,
+*       ^^^^^^^ variable.parameter.dfsort
+*                  ^^^^^^^^^^^^^^^^ string.quoted.single.dfsort
+*                                      ^^^^ support.function.dfsort
+*                                            ^^^^ constant.other.date-format.dfsort - constant.other.newline.dfsort
+*                                                             ^^^^ support.function.dfsort
+*                                                                  ^ constant.other.newline.dfsort
+                 1:'NAME',20:'AMOUNT',2/,1:80C'=')
+*                                     ^^ constant.other.newline.dfsort
+*                                          ^^^^^^ string.quoted.single.dfsort
+ OUTFIL FNAMES=REJECTS,SAVE
+*              ^^^^^^^ entity.name.type.file.dfsort
+*                      ^^^^ keyword.other.option.dfsort
+ OUTFIL FILES=03,NODETAIL,SECTIONS=(1,3,SKIP=P,HEADER3=(1:'BR ',1,3)),
+*             ^^ entity.name.type.file.dfsort
+*                ^^^^^^^^ keyword.other.option.dfsort
+*                         ^^^^^^^^ variable.parameter.dfsort
+*                                            ^ keyword.other.option.dfsort
+        TRAILER1=(1:'COUNT: ',COUNT=(M11,LENGTH=8),/,TOT=(21,6,ZD,M12))
+*       ^^^^^^^^ variable.parameter.dfsort
+*                             ^^^^^ support.function.dfsort
+*                                        ^^^^^^ variable.parameter.dfsort
+*                                                    ^^^ support.function.dfsort
+*                                                                 ^^^ support.constant.edit-mask.dfsort
+ OUTFIL FNAMES=(OUT1,OUT2,OUT3),SPLITBY=100,VTOF,OUTREC=(1,80)
+*                               ^^^^^^^ variable.parameter.dfsort
+*                                           ^^^^ keyword.other.option.dfsort
+*                                                ^^^^^^ variable.parameter.dfsort
+ OUTFIL STARTREC=5,ENDREC=50,SAMPLE=(10,2),LINES=60,ACCEPT=10,SKIP=2L
+*                            ^^^^^^ variable.parameter.dfsort
+*                                                                  ^^ constant.numeric.integer.dfsort
+* --- JOINKEYS, JOIN and REFORMAT ---
+ JOINKEYS FILE=F1,FIELDS=(1,10,A),SORTED,NOSEQCK
+*^^^^^^^^ keyword.control.statement.dfsort
+*              ^^ entity.name.type.file.dfsort
+*                                 ^^^^^^ keyword.other.option.dfsort
+*                                        ^^^^^^^ keyword.other.option.dfsort
+ JOINKEYS F2=MASTER,FIELDS=(5,10,A),TYPE=V,INCLUDE=(1,1,CH,EQ,C'A')
+*         ^^ variable.parameter.dfsort - entity.name.type.file.dfsort
+*            ^^^^^^ variable.other.symbol.dfsort
+*                                        ^ keyword.other.option.dfsort
+ JOIN UNPAIRED,F1,ONLY
+*^^^^ keyword.control.statement.dfsort
+*     ^^^^^^^^ keyword.other.option.dfsort
+*              ^^ entity.name.type.file.dfsort
+*                 ^^^^ keyword.other.option.dfsort
+ REFORMAT FIELDS=(F1:1,80,F2:20,10,?),FILL=C' '
+*^^^^^^^^ keyword.control.statement.dfsort
+*                 ^^ entity.name.type.file.dfsort
+*                   ^ punctuation.separator.colon.dfsort
+*                                  ^ constant.language.match-indicator.dfsort
+*                                     ^^^^ variable.parameter.dfsort
+* --- RECORD, ALTSEQ, MODS, DEBUG, END ---
+ RECORD TYPE=V,LENGTH=(1000,,,100)
+*^^^^^^ keyword.control.statement.dfsort
+*       ^^^^ variable.parameter.dfsort
+*            ^ keyword.other.option.dfsort
+ ALTSEQ CODE=(F040,C1C2,5B7B)
+*^^^^^^ keyword.control.statement.dfsort
+*             ^^^^ constant.numeric.hex.dfsort
+*                  ^^^^ constant.numeric.hex.dfsort - variable.other.symbol.dfsort
+ MODS E15=(E15MOD,2000,EXITLIB,C)
+*^^^^ keyword.control.statement.dfsort
+*     ^^^ variable.parameter.dfsort
+*          ^^^^^^ variable.other.symbol.dfsort
+ DEBUG ABEND
+*^^^^^ keyword.control.statement.dfsort
+*      ^^^^^ keyword.other.option.dfsort
+* --- SYMNAMES symbols that contain keywords ---
+ INCLUDE COND=(INCLUDE-FLAG,EQ,COPY-FLAG,AND,EQ_CODE,NE,Y2T-DATE)
+*              ^^^^^^^^^^^^ variable.other.symbol.dfsort - variable.parameter.dfsort
+*                              ^^^^^^^^^ variable.other.symbol.dfsort - keyword.other.option.dfsort
+*                                            ^^^^^^^ variable.other.symbol.dfsort - keyword.operator.comparison.dfsort
+*                                                       ^^^^^^^^ variable.other.symbol.dfsort - support.type.format.dfsort
+ SORT FIELDS=(CUST#,A,AMOUNT@,D,$KEY,A)
+*             ^^^^^ variable.other.symbol.dfsort
+*                               ^^^^ variable.other.symbol.dfsort
+* --- mixed case ---
+ sort fields=(1,5,ch,a),equals
+*^^^^ keyword.control.statement.dfsort
+*     ^^^^^^ variable.parameter.dfsort
+*                 ^^ support.type.format.dfsort
+*                    ^ keyword.other.order.dfsort
+*                       ^^^^^^ keyword.other.option.dfsort
+ Include Cond=(1,1,Ch,Eq,c'x',Or,2,1,Zd,Gt,+0)
+*^^^^^^^ keyword.control.statement.dfsort
+*                     ^^ keyword.operator.comparison.dfsort
+*                        ^^^^ string.quoted.single.dfsort
+*                             ^^ keyword.operator.logical.dfsort
+* --- a FNAMES list continued after a comma-blank keeps its file names ---
+ OUTFIL FNAMES=(OUT01,OUT02,OUT03,
+*               ^^^^^ entity.name.type.file.dfsort
+*                                ^ meta.statement.dfsort punctuation.separator.comma.dfsort
+               OUT04,OUT05),SPLIT
+*              ^^^^^ meta.statement.dfsort entity.name.type.file.dfsort - variable.other.symbol.dfsort
+*                         ^ meta.statement.dfsort punctuation.section.parens.end.dfsort
+*                           ^^^^^ meta.statement.dfsort keyword.other.option.dfsort - entity.name.type.file.dfsort
+ OUTFIL FNAMES=(OUT01,OUT02,     first three
+*                          ^ punctuation.separator.comma.dfsort
+*                                ^^^^^ meta.statement.dfsort comment.line.remark.dfsort - entity.name.type.file.dfsort
+               OUT03),SPLIT1R=10
+*              ^^^^^ meta.statement.dfsort entity.name.type.file.dfsort
+*                     ^^^^^^^ meta.statement.dfsort variable.parameter.dfsort
+ OUTFIL FNAMES(A,B),FILES=(01,02)
+*       ^^^^^^ variable.parameter.dfsort
+*                ^ entity.name.type.file.dfsort
+*                             ^^ entity.name.type.file.dfsort
+ OUTFIL FNAMES=(AAAAAAA1,AAAAAAA2,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA,X00010000
+*                                                                      ^ punctuation.separator.continuation.dfsort - entity.name.type.file.dfsort
+               OUT7),SAVE
+*              ^^^^ entity.name.type.file.dfsort
+*                    ^^^^ keyword.other.option.dfsort
+ OUTREC BUILD=(1,5,ZD,EDIT=(I,III,      edit
+*                           ^^^^^ string.unquoted.edit-pattern.dfsort
+*                                ^ punctuation.separator.comma.dfsort - string.unquoted.edit-pattern.dfsort
+*                                       ^^^^ comment.line.remark.dfsort
+               IIT.TT),6,5,ZD)
+*                      ^ constant.numeric.integer.dfsort
+* --- MERGE FILES=n is a count; file lists belong to OUTFIL ---
+ MERGE FIELDS=(1,4,CH,A),FILES=3
+*                        ^^^^^ variable.parameter.dfsort
+*                              ^ constant.numeric.integer.dfsort - entity.name.type.file.dfsort
+* --- parameter(value) is the same as parameter=(value) ---
+ SORT FIELDS(1,4,CH,A),EQUALS
+*     ^^^^^^ variable.parameter.dfsort - variable.other.symbol.dfsort
+*                ^^ support.type.format.dfsort
+ INCLUDE COND(1,4,EQ,5,4),FORMAT(CH)
+*        ^^^^ variable.parameter.dfsort - variable.other.symbol.dfsort
+*                         ^^^^^^ variable.parameter.dfsort - variable.other.symbol.dfsort
+ OPTION AVGRLEN(100),DYNALLOC(SYSDA,3)
+*       ^^^^^^^ variable.parameter.dfsort - variable.other.symbol.dfsort
+*                    ^^^^^^^^ variable.parameter.dfsort - keyword.other.option.dfsort
+ OUTREC BUILD(1,5,ZD,EDIT(IIT.TT),SIGNS(,-))
+*       ^^^^^ variable.parameter.dfsort - variable.other.symbol.dfsort
+*                    ^^^^ variable.parameter.dfsort - variable.other.symbol.dfsort
+*                         ^^^^^^ string.unquoted.edit-pattern.dfsort
+ OUTFIL HEADER1(DATE(4MD/),TIME(12:))
+*       ^^^^^^^ variable.parameter.dfsort
+*                    ^^^^ constant.other.date-format.dfsort
+*                       ^ constant.other.date-format.dfsort - constant.other.newline.dfsort
+*                               ^^^ constant.other.date-format.dfsort - constant.numeric.column.dfsort
+ INCLUDE COND=(MYSYM(1),EQ,1)
+*              ^^^^^ variable.other.symbol.dfsort - variable.parameter.dfsort
+* --- OUTFIL header date and time forms ---
+ OUTFIL HEADER1=(&DATE=(MD4/),&TIME=(12:),&DATENS=(4MD),
+*                ^^^^^ support.function.dfsort
+*                       ^^^^ constant.other.date-format.dfsort
+*                          ^ constant.other.date-format.dfsort - constant.other.newline.dfsort
+*                                    ^^^ constant.other.date-format.dfsort - constant.numeric.column.dfsort
+*                                                  ^^^ constant.other.date-format.dfsort
+                YDDD=(DY-),YDDDNS=(DY),&TIMENS=(24))
+*               ^^^^ support.function.dfsort - variable.parameter.dfsort
+*                     ^^^ constant.other.date-format.dfsort - variable.other.symbol.dfsort
+*                          ^^^^^^ support.function.dfsort - variable.parameter.dfsort
+*                                  ^^ constant.other.date-format.dfsort - variable.other.symbol.dfsort
+*                                      ^^^^^^^ support.function.dfsort
+*                                               ^^ constant.other.date-format.dfsort - constant.numeric.integer.dfsort
+* --- a label is any nonblank but an asterisk, 1-70 characters ---
+STEP-1   SORT FIELDS=COPY
+*<------ meta.statement.dfsort entity.name.label.dfsort
+*        ^^^^ meta.statement.dfsort keyword.control.statement.dfsort
+*                    ^^^^ keyword.other.option.dfsort
+1STPASS  OPTION COPY
+*<------- meta.statement.dfsort entity.name.label.dfsort
+*        ^^^^^^ keyword.control.statement.dfsort
+LBL.X    ALTSEQ CODE=(F040)
+*<----- meta.statement.dfsort entity.name.label.dfsort
+*        ^^^^^^ keyword.control.statement.dfsort
+*                     ^^^^ constant.numeric.hex.dfsort
+* --- only COUNT and DATE1-3(P) take a +n or -n offset ---
+ INCLUDE COND=(TOT-1,EQ,MAX-2,AND,PAGE-1,EQ,DT-5,OR,DATE-01,EQ,A)
+*              ^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+*                       ^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+*                                 ^^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+*                                           ^^^^ variable.other.symbol.dfsort - support.function.dfsort
+*                                                   ^^^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+ INCLUDE COND=(1,8,Y4T,GT,DATE2P-3,OR,DATE1-FIELD,EQ,DATE4-1)
+*                         ^^^^^^^^ support.function.dfsort
+*                                     ^^^^^^^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+*                                                    ^^^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+ OUTFIL TRAILER1=(COUNT-2=(M11),COUNT+1,TOT_1)
+*                 ^^^^^^^ support.function.dfsort
+*                               ^^^^^^^ support.function.dfsort
+*                                       ^^^^^ variable.other.symbol.dfsort - support.function.dfsort
+* --- sequence numbers in columns 73-80 ---
+ SORT FIELDS=COPY                                                       00010000
+*            ^^^^ keyword.other.option.dfsort
+*                                                                       ^^^^^^^^ comment.line.sequence-number.dfsort - comment.line.remark.dfsort
+ SUM FIELDS=(1,4,ZD),FORMAT=ZD                                          SUMS0020
+*                                                                       ^^^^^^^^ comment.line.sequence-number.dfsort - comment.line.remark.dfsort
+* --- an operand broken at column 71 with a continuation character in 72 ---
+ OPTION COPY,VLSCMP,ZDPRINT,NOSZERO,DYNALLOC=(SYSDA,13),NOVLSHRT,EQUALSX00010000
+*                                                                ^^^^^^ keyword.other.option.dfsort - variable.other.symbol.dfsort
+*                                                                      ^ punctuation.separator.continuation.dfsort
+*                                                                       ^^^^^^^^ comment.line.sequence-number.dfsort
+               ,SOLRF
+*              ^ punctuation.separator.comma.dfsort
+*               ^^^^^ keyword.other.option.dfsort
+ INCLUDE COND=(1,1,CH,EQ,C'A',OR,2,1,CH,EQ,C'B',OR,3,1,CH,EQ,ACCT-TYPESX00010000
+*                                                            ^^^^^^^^^^ variable.other.symbol.dfsort
+*                                                                      ^ punctuation.separator.continuation.dfsort - variable.other.symbol.dfsort
+*                                                                       ^^^^^^^^ comment.line.sequence-number.dfsort - variable.other.symbol.dfsort
+               ,EQ,C'C')
+*               ^^ keyword.operator.comparison.dfsort
+* --- a literal continued: through column 71, then from column 16 ---
+ INCLUDE COND=(1,40,CH,EQ,C'THE LITERAL THAT RUNS RIGHT UP TO COLUMN 71*00010000
+*                         ^^^ string.quoted.single.dfsort
+*                                                             ^^^^^^^^^ string.quoted.single.dfsort - comment.line.remark.dfsort
+*                                                                      ^ string.quoted.single.dfsort punctuation.separator.continuation.dfsort
+*                                                                       ^^^^^^^^ comment.line.sequence-number.dfsort
+                AND ONTO THE NEXT RECORD')
+*              ^ string.quoted.single.dfsort
+*               ^^^^^^^^ string.quoted.single.dfsort - keyword.operator.logical.dfsort comment.line.remark.dfsort
+*                                       ^ string.quoted.single.dfsort punctuation.definition.string.end.dfsort
+*                                        ^ meta.statement.dfsort punctuation.section.parens.end.dfsort - string.quoted.single.dfsort
+* --- an unterminated literal ends with its record ---
+ OMIT COND=(1,3,CH,EQ,C'ABC
+*                       ^^^ string.quoted.single.dfsort
+ SORT FIELDS=COPY
+*^^^^ keyword.control.statement.dfsort - string.quoted.single.dfsort
+* --- a remark continued: blank before column 72, nonblank in 72 ---
+ SORT FIELDS=(1,4,CH,A)   first half of a long remark                  +00010000
+*                         ^^^^^ comment.line.remark.dfsort
+*                                                                      ^ punctuation.separator.continuation.dfsort
+     SORT IS STILL REMARK TEXT HERE
+*    ^^^^ comment.line.remark.dfsort - keyword.control.statement.dfsort
+*                  ^^^^^^ comment.line.remark.dfsort
+ OUTREC BUILD=(1,80)
+*^^^^^^ keyword.control.statement.dfsort - comment.line.remark.dfsort
+* --- comment records between continued records; col 1 nonblank ends a continuation ---
+ SORT FIELDS=(1,4,CH,A),
+* explain the next key
+* ^^^^^^^ comment.line.asterisk.dfsort - comment.line.remark.dfsort
+       EQUALS
+*      ^^^^^^ keyword.other.option.dfsort
+ SORT FIELDS=(1,4,CH,A),
+NEXTSTEP OUTREC BUILD=(1,80)
+*<-------- entity.name.label.dfsort - comment.line.remark.dfsort
+*        ^^^^^^ keyword.control.statement.dfsort
+ END
+*^^^ keyword.control.statement.dfsort

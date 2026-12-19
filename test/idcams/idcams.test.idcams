@@ -1,0 +1,486 @@
+/* SYNTAX TEST "source.idcams" "IDCAMS"
+ /* Rebuild the customer KSDS: delete, define, load, verify.     -
+    then DELETE, the hyphen above is the mark a partial comment needs */
+/*  ^^^^ comment.block.idcams
+/*                                                                    ^^ comment.block.idcams punctuation.definition.comment.end.idcams
+/*       ^^^^^^ comment.block.idcams - keyword.control.command.idcams
+  DELETE PROD.CUSTOMER.KSDS CLUSTER PURGE
+/*^^^^^^ keyword.control.command.idcams
+/*       ^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                          ^^^^^^^ storage.type.entry.idcams
+/*                                  ^^^^^ variable.parameter.idcams
+  IF LASTCC = 8 THEN SET MAXCC = 0
+/*^^ keyword.control.conditional.idcams
+/*   ^^^^^^ variable.language.condition-code.idcams
+/*          ^ keyword.operator.comparison.idcams
+/*            ^ constant.numeric.integer.idcams
+/*              ^^^^ keyword.control.conditional.idcams
+/*                   ^^^ keyword.control.command.idcams
+/*                       ^^^^^ variable.language.condition-code.idcams
+/*                             ^ keyword.operator.assignment.idcams
+/*                               ^ constant.numeric.integer.idcams
+  SET MAXCC=0
+/*^^^ keyword.control.command.idcams
+/*    ^^^^^ variable.language.condition-code.idcams
+/*         ^ keyword.operator.assignment.idcams - keyword.operator.comparison.idcams
+/*          ^ constant.numeric.integer.idcams
+  DEFINE CLUSTER ( -
+/*^^^^^^ keyword.control.command.idcams
+/*       ^^^^^^^ storage.type.entry.idcams
+/*               ^ punctuation.section.parens.begin.idcams
+/*                 ^ punctuation.separator.continuation.line.idcams
+         NAME(PROD.CUSTOMER.KSDS)  /* cluster name */ -
+/*       ^^^^ variable.parameter.idcams
+/*            ^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                 ^^ comment.block.idcams punctuation.definition.comment.begin.idcams
+/*                                                    ^ punctuation.separator.continuation.line.idcams
+         INDEXED KEYS(8 0) RECORDSIZE(200 400) -
+/*       ^^^^^^^ variable.parameter.idcams
+/*               ^^^^ variable.parameter.idcams
+/*                    ^ constant.numeric.integer.idcams
+/*                      ^ constant.numeric.integer.idcams
+/*                         ^^^^^^^^^^ variable.parameter.idcams
+/*                                    ^^^ constant.numeric.integer.idcams
+/*                                             ^ punctuation.separator.continuation.line.idcams
+         FREESPACE(10 20) SHAREOPTIONS(2 3) -
+/*       ^^^^^^^^^ variable.parameter.idcams
+/*                 ^^ constant.numeric.integer.idcams
+/*                        ^^^^^^^^^^^^ variable.parameter.idcams
+/*                                       ^ constant.numeric.integer.idcams
+         CYL(50 10) VOLUMES(PRD001 PRD002) -
+/*       ^^^ variable.parameter.idcams
+/*           ^^ constant.numeric.integer.idcams
+/*                  ^^^^^^^ variable.parameter.idcams
+/*                          ^^^^^^ - constant.numeric.integer.idcams
+         STORCLAS(SCPROD) MGMTCLAS(MCSTD) DATACLAS(DCKSDS) -
+/*       ^^^^^^^^ variable.parameter.idcams
+/*                        ^^^^^^^^ variable.parameter.idcams
+/*                                        ^^^^^^^^ variable.parameter.idcams
+         LOG(UNDO) BWO(TYPECICS) REUSE SPEED) -
+/*       ^^^ variable.parameter.idcams
+/*                 ^^^ variable.parameter.idcams
+/*                               ^^^^^ variable.parameter.idcams
+/*                                          ^ punctuation.section.parens.end.idcams
+       DATA ( -
+/*     ^^^^ storage.type.component.idcams
+         NAME(PROD.CUSTOMER.KSDS.DATA) -
+/*            ^^^^^^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams - storage.type.component.idcams
+         CONTROLINTERVALSIZE(4096)) -
+/*       ^^^^^^^^^^^^^^^^^^^ variable.parameter.idcams
+/*                           ^^^^ constant.numeric.integer.idcams
+       INDEX ( -
+/*     ^^^^^ storage.type.component.idcams
+         NAME(PROD.CUSTOMER.KSDS.INDEX) CISZ(2048) IMBED) -
+/*                                      ^^^^ variable.parameter.idcams
+/*                                                 ^^^^^ variable.parameter.idcams
+       CATALOG(UCAT.PROD/SECRET)
+/*     ^^^^^^^ variable.parameter.idcams
+/*             ^^^^^^^^^ string.unquoted.dataset.idcams
+/*                      ^ punctuation.separator.password.idcams
+/*                       ^^^^^^ variable.other.password.idcams
+  IF LASTCC=0-
+/*^^ keyword.control.conditional.idcams
+/*   ^^^^^^ variable.language.condition-code.idcams
+/*         ^ keyword.operator.comparison.idcams
+/*          ^ constant.numeric.integer.idcams
+/*           ^ punctuation.separator.continuation.line.idcams
+    THEN REPRO INFILE(SEQIN) OUTDATASET(PROD.CUSTOMER.KSDS) REPLACE
+/*  ^^^^ keyword.control.conditional.idcams
+/*       ^^^^^ keyword.control.command.idcams
+/*             ^^^^^^ variable.parameter.idcams
+/*                           ^^^^^^^^^^ variable.parameter.idcams
+/*                                      ^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                                          ^^^^^^^ variable.parameter.idcams
+    ELSE PRINT INDATASET(PROD.CUSTOMER.KSDS) CHARACTER COUNT(10)
+/*  ^^^^ keyword.control.conditional.idcams
+/*       ^^^^^ keyword.control.command.idcams
+/*                                           ^^^^^^^^^ variable.parameter.idcams
+/*                                                     ^^^^^ variable.parameter.idcams
+/*                                                           ^^ constant.numeric.integer.idcams
+
+ /* Generation data group and its generations */
+  DEFINE GENERATIONDATAGROUP (NAME(PROD.DAILY.EXTRACT) -
+/*       ^^^^^^^^^^^^^^^^^^^ storage.type.entry.idcams
+/*                                 ^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+         LIMIT(30) NOEMPTY SCRATCH FIFO)
+/*       ^^^^^ variable.parameter.idcams
+/*             ^^ constant.numeric.integer.idcams
+/*                 ^^^^^^^ variable.parameter.idcams
+/*                         ^^^^^^^ variable.parameter.idcams
+/*                                 ^^^^ variable.parameter.idcams
+  DEF GDG (NAME(PROD.WEEKLY) LIM(5) EMP NSCR)
+/*^^^ keyword.control.command.idcams
+/*    ^^^ storage.type.entry.idcams
+/*              ^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                           ^^^ variable.parameter.idcams
+/*                                  ^^^ variable.parameter.idcams
+/*                                      ^^^^ variable.parameter.idcams
+  REPRO IDS(PROD.DAILY.EXTRACT(0)) ODS(PROD.DAILY.EXTRACT(+1))
+/*          ^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                             ^ constant.numeric.generation.idcams
+/*                                                        ^^ constant.numeric.generation.idcams
+/*                                                       ^ punctuation.section.parens.begin.idcams
+  PRINT INDATASET(HIST(-1)) HEX SKIP(100) COUNT(5)
+/*                ^^^^ string.unquoted.dataset.idcams - variable.parameter.idcams
+/*                     ^^ constant.numeric.generation.idcams
+/*                          ^^^ variable.parameter.idcams
+/*                              ^^^^ variable.parameter.idcams
+  PRINT INDATASET(PROD.SOURCE.LIB(PAYROLL)) DUMP
+/*                ^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                ^^^^^^^ string.unquoted.member.idcams
+/*                                          ^^^^ variable.parameter.idcams
+
+ /* Keywords inside data set names stay data set names */
+  DELETE PROD.DEFINE.DATA
+/*       ^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                   ^^^^ - storage.type.component.idcams
+  DELETE (PROD.INDEX.PURGE -
+/*             ^^^^^ - storage.type.component.idcams
+/*                   ^^^^^ - variable.parameter.idcams
+/*                         ^ punctuation.separator.continuation.line.idcams
+          SYS1.ALL.LISTCAT) NONVSAM NOSCRATCH
+/*        ^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                          ^^^^^^^ storage.type.entry.idcams
+/*                                  ^^^^^^^^^ variable.parameter.idcams
+  DELETE PROD.MY-FILE.G0001V00 PURGE
+/*       ^^^^^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+  LISTCAT LEVEL(PROD.*) ALL
+/*^^^^^^^ keyword.control.command.idcams
+/*        ^^^^^ variable.parameter.idcams
+/*              ^^^^^^ string.unquoted.dataset.idcams
+/*                      ^^^ variable.parameter.idcams
+  LISTC ENT(A.*.C) NAME
+/*^^^^^ keyword.control.command.idcams
+/*      ^^^ variable.parameter.idcams
+/*          ^^^^^ string.unquoted.dataset.idcams
+/*                 ^^^^ variable.parameter.idcams
+  LISTCAT ENTRIES(PAYROLL) CATALOG(USERCAT1) ALLOCATION
+/*        ^^^^^^^ variable.parameter.idcams
+/*                ^^^^^^^ string.unquoted.dataset.idcams
+/*                                 ^^^^^^^^ string.unquoted.dataset.idcams
+/*                                           ^^^^^^^^^^ variable.parameter.idcams
+  DELETE PROD.WORK.** MASK
+/*       ^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                    ^^^^ variable.parameter.idcams
+
+ /* Nested IF from the reference */
+  IF LASTCC > 4 -
+/*          ^ keyword.operator.comparison.idcams
+/*            ^ constant.numeric.integer.idcams
+    THEN IF MAXCC < 12 -
+/*  ^^^^ keyword.control.conditional.idcams
+/*       ^^ keyword.control.conditional.idcams
+/*          ^^^^^ variable.language.condition-code.idcams
+/*                ^ keyword.operator.comparison.idcams
+/*                  ^^ constant.numeric.integer.idcams
+      THEN REPRO IFILE(A) OFILE(B)
+/*         ^^^^^ keyword.control.command.idcams
+/*               ^^^^^ variable.parameter.idcams
+/*                        ^^^^^ variable.parameter.idcams
+      ELSE
+/*    ^^^^ keyword.control.conditional.idcams
+    ELSE IF LASTCC ¬= 4 THEN
+/*                 ^^ keyword.operator.comparison.idcams
+  IF MAXCC NE 0 THEN DO
+/*         ^^ keyword.operator.comparison.idcams
+/*                   ^^ keyword.control.block.idcams
+    LISTCAT ENTRY (AJK006) ALL
+/*  ^^^^^^^ keyword.control.command.idcams
+/*          ^^^^^ variable.parameter.idcams
+/*                 ^^^^^^ string.unquoted.dataset.idcams
+    IF LASTCC GE 4 THEN -
+/*            ^^ keyword.operator.comparison.idcams
+/*                      ^ punctuation.separator.continuation.line.idcams
+      SET MAXCC = 12
+/*    ^^^ keyword.control.command.idcams
+/*                ^^ constant.numeric.integer.idcams
+    VERIFY FILE(AJKJCL6)
+/*  ^^^^^^ keyword.control.command.idcams
+/*         ^^^^ variable.parameter.idcams
+  END
+/*^^^ keyword.control.block.idcams
+  ELSE DO
+/*^^^^ keyword.control.conditional.idcams
+/*     ^^ keyword.control.block.idcams
+    CANCEL
+/*  ^^^^^^ keyword.control.command.idcams
+  END
+
+ /* Continuation edge cases */
+  DELETE -
+/*       ^ punctuation.separator.continuation.line.idcams
+    (ENTRY1 -
+    ENTRY2 -
+    ENTR+
+/*      ^ punctuation.separator.continuation.line.idcams
+      Y3) -
+    NONVSAM
+/*  ^^^^^^^ storage.type.entry.idcams
+  ALTER PROD.OLD.NAME -
+/*^^^^^ keyword.control.command.idcams
+        NEWNAME(PROD.NEW.NAME) + /* a comment may follow a plus */
+/*      ^^^^^^^ variable.parameter.idcams
+/*                             ^ punctuation.separator.continuation.line.idcams
+/*                               ^^ comment.block.idcams punctuation.definition.comment.begin.idcams
+        FREESPACE(5 5)
+/*      ^^^^^^^^^ variable.parameter.idcams
+  VERIFY DATASET(PROD.CUSTOMER.KSDS) /* no hyphen ends the command */
+/*^^^^^^ keyword.control.command.idcams
+/*       ^^^^^^^ variable.parameter.idcams
+        RECOVER INDEXED
+/*      ^^^^^^^ - variable.parameter.idcams
+/*              ^^^^^^^ - variable.parameter.idcams
+  REPRO INFILE(A) -
+/*                ^ punctuation.separator.continuation.line.idcams
+
+        OUTFILE(B) REUSE
+/*      ^^^^^^^ - variable.parameter.idcams
+/*                 ^^^^^ - variable.parameter.idcams
+  PRINT INFILE(A) - /* only blanks may follow a hyphen */
+/*                ^ - punctuation.separator.continuation.line.idcams
+        CHARACTER
+/*      ^^^^^^^^^ - variable.parameter.idcams
+  BIX INFILE(KSDS) OUTFILE(AIX) /* comment, then the mark */ -
+/*^^^ keyword.control.command.idcams
+/*                         ^^^ - storage.type.entry.idcams
+/*                                                           ^ punctuation.separator.continuation.line.idcams
+      EXTERNALSORT WORKFILES(WORK1 WORK2)
+/*    ^^^^^^^^^^^^ variable.parameter.idcams
+/*                 ^^^^^^^^^ variable.parameter.idcams
+  DEFINE ALTERNATEINDEX (NAME(PROD.CUST.AIX) /* a comment
+/*       ^^^^^^^^^^^^^^ storage.type.entry.idcams
+         that ends at a later record */ RELATE(PROD.CUST.KSDS) -
+/*       ^^^^^^^^^ comment.block.idcams
+/*                                      ^^^^^^ variable.parameter.idcams
+/*                                             ^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                                             ^ punctuation.separator.continuation.line.idcams
+         KEYS(20 10) UPGRADE NONUNIQUEKEY)
+/*                   ^^^^^^^ variable.parameter.idcams
+/*                           ^^^^^^^^^^^^ variable.parameter.idcams
+  DEFINE PATH (NAME(PROD.CUST.PATH) PATHENTRY(PROD.CUST.AIX))
+/*       ^^^^ storage.type.entry.idcams
+/*                                  ^^^^^^^^^ variable.parameter.idcams
+
+ /* Sequence numbers in columns 73-80 */
+  DEFINE ALIAS (NAME(PAYROLL) RELATE(UCAT.PAYROLL))                    -PAY00010
+/*       ^^^^^ storage.type.entry.idcams
+/*                   ^^^^^^^ string.unquoted.dataset.idcams
+/*                                   ^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                                                     ^ punctuation.separator.continuation.line.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams
+         CATALOG(CATALOG.MASTER)                                        PAY00020
+/*       ^^^^^^^ variable.parameter.idcams
+/*               ^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams
+  DELETE PROD.SEQ.FILE                                                 -00030000
+/*                                                                     ^ punctuation.separator.continuation.line.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams
+         PURGE                                                          REUSE   
+/*       ^^^^^ variable.parameter.idcams
+/*                                                                      ^^^^^ comment.line.sequence-number.idcams - variable.parameter.idcams
+  LISTCAT ENTRIES(PROD.SEQ.FILE) ALL                                    00040000
+/*                               ^^^ variable.parameter.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams - constant.numeric.integer.idcams
+  LISTCAT ENTRIES(PROD.AAAAAAAA.BBBBBBBB.CCCCCCCC.DDDDDDDD.EEEEEEEE.FFFFGG.HH.II
+/*                ^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams - string.unquoted.dataset.idcams
+   /* a comment whose close falls past column 72 is not closed         */ STILL
+/*                                                                     ^ comment.block.idcams
+/*                                                                      ^^^^^^^ comment.block.idcams comment.line.sequence-number.idcams
+/*                                                                      ^ - punctuation.definition.comment.end.idcams
+      still comment */ DELETE A.B
+/*    ^^^^^^^^^^^^^ comment.block.idcams
+/*                     ^^^^^^ keyword.control.command.idcams
+  PRINT INDATASET('A.B') CHARACTER                                      'X' Y
+/*                                                                      ^^^^^ comment.line.sequence-number.idcams - string.quoted.single.idcams
+
+ /* Strings, hex and character values */
+  REPRO IDS(PROD.TRAN) ODS('PROD.TRAN.COPY') FROMKEY(X'00F1') -
+/*                         ^^^^^^^^^^^^^^^^ string.quoted.single.idcams
+/*                                                   ^^^^^^^ string.quoted.single.hex.idcams
+/*                                                   ^ storage.type.string.idcams
+        TOKEY(C'IT''S') FROMKEY(B'0101')
+/*            ^^^^^^^^ string.quoted.single.character.idcams
+/*                ^^ constant.character.escape.idcams
+/*                              ^^^^^^^ string.quoted.single.binary.idcams
+  ALTER PROD.TRAN OWNER('O''NEIL') TO(2099365)
+/*                      ^^^^^^^^^ string.quoted.single.idcams
+/*                        ^^ string.quoted.single.idcams constant.character.escape.idcams
+/*                                 ^^ variable.parameter.idcams
+/*                                    ^^^^^^^ constant.numeric.integer.idcams
+  ALTER PROD.TRAN OWNER('A; B /* not a comment */')
+/*                        ^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.idcams - punctuation.terminator.command.idcams comment.other.ignored.idcams comment.block.idcams
+  PRINT IDS('UNCLOSED STRING ENDS WITH THE RECORD
+/*           ^^^^^^^^ string.quoted.single.idcams
+  DELETE PROD.AFTER.STRING
+/*^^^^^^ keyword.control.command.idcams - string.quoted.single.idcams
+  ALTER PROD.TRAN OWNER('CONTINUED+
+/*                                ^ string.quoted.single.idcams punctuation.separator.continuation.line.idcams
+      VALUE') UPDATE
+/*    ^^^^^ string.quoted.single.idcams
+/*            ^^^^^^ variable.parameter.idcams
+
+ /* Terminator: everything to the right of the semicolon is ignored */
+  PARM TEST(TRACE); PARM -
+/*^^^^ keyword.control.command.idcams
+/*     ^^^^ variable.parameter.idcams
+/*          ^^^^^ variable.parameter.idcams
+/*                ^ punctuation.terminator.command.idcams
+/*                  ^^^^ comment.other.ignored.idcams - keyword.control.command.idcams
+/*                       ^ comment.other.ignored.idcams punctuation.separator.continuation.line.idcams
+  GRAPHICS(CHAIN(TN))/*COMMENT*/ -
+/*^^^^^^^^ comment.other.ignored.idcams - variable.parameter.idcams
+/*                   ^^ comment.other.ignored.idcams - comment.block.idcams
+  PRINT INFILE(X)
+/*^^^^^ comment.other.ignored.idcams - keyword.control.command.idcams
+  REPRO INFILE(X) OUTFILE(Y)
+/*^^^^^ keyword.control.command.idcams - comment.other.ignored.idcams
+  PARM GRAPHICS(CHAIN(SN)) MARGINS(2 72)
+/*     ^^^^^^^^ variable.parameter.idcams
+/*              ^^^^^ variable.parameter.idcams
+/*                         ^^^^^^^ variable.parameter.idcams
+/*                                   ^^ constant.numeric.integer.idcams
+
+ /* Column 1 is outside the default margins (2 and 72) */
+DELETE PROD.COLUMN.ONE
+/* <- invalid.illegal.margin.idcams
+/* <~----- - keyword.control.command.idcams
+/* not a comment: IDCAMS sees "* not a comment"
+/* <- invalid.illegal.margin.idcams
+/* <~----- - comment.block.idcams
+ /* a comment starting in column 2 */
+/* <~-- comment.block.idcams punctuation.definition.comment.begin.idcams
+
+ /* Mixed case */
+  Define Cluster (Name(test.mixed.ksds) Indexed Keys(4 0) -
+/*^^^^^^ keyword.control.command.idcams
+/*       ^^^^^^^ storage.type.entry.idcams
+/*                ^^^^ variable.parameter.idcams
+/*                     ^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                                      ^^^^^^^ variable.parameter.idcams
+         Tracks(1 1) RecordSize(80 80)) Data (Name(test.mixed.data))
+/*       ^^^^^^ variable.parameter.idcams
+/*                   ^^^^^^^^^^ variable.parameter.idcams
+/*                                      ^^^^ storage.type.component.idcams
+  if maxcc ge 8 then cancel
+/*^^ keyword.control.conditional.idcams
+/*   ^^^^^ variable.language.condition-code.idcams
+/*         ^^ keyword.operator.comparison.idcams
+/*              ^^^^ keyword.control.conditional.idcams
+/*                   ^^^^^^ keyword.control.command.idcams
+
+ /* Other functional commands */
+  EXPORT PROD.CUSTOMER.KSDS OUTFILE(PORT) TEMPORARY INHIBITSOURCE
+/*^^^^^^ keyword.control.command.idcams
+/*                                        ^^^^^^^^^ variable.parameter.idcams
+/*                                                  ^^^^^^^^^^^^^ variable.parameter.idcams
+  IMPORT INFILE(PORT) OUTDATASET(PROD.CUSTOMER.KSDS) INTOEMPTY
+/*^^^^^^ keyword.control.command.idcams
+/*                                                   ^^^^^^^^^ variable.parameter.idcams
+  EXAMINE NAME(PROD.CUSTOMER.KSDS) INDEXTEST DATATEST ERRORLIMIT(10)
+/*^^^^^^^ keyword.control.command.idcams
+/*                                 ^^^^^^^^^ variable.parameter.idcams
+/*                                           ^^^^^^^^ variable.parameter.idcams
+/*                                                    ^^^^^^^^^^ variable.parameter.idcams
+  DEFINE USERCATALOG (NAME(UCAT.PROD) VOLUME(25DATA) ICFCATALOG CYL(1))
+/*       ^^^^^^^^^^^ storage.type.entry.idcams
+/*                                    ^^^^^^ variable.parameter.idcams
+/*                                           ^^^^^^ - constant.numeric.integer.idcams
+/*                                                   ^^^^^^^^^^ variable.parameter.idcams
+  DCOLLECT OUTFILE(DCOUT) VOLUMES(PRD*) NOVOLUMEINFO
+/*^^^^^^^^ keyword.control.command.idcams
+/*                                      ^^^^^^^^^^^^ variable.parameter.idcams
+  DIAGNOSE ICFCATALOG INDATASET(UCAT.PROD) COMPAREDS(SYS1.VVDS.VPRD001)
+/*^^^^^^^^ keyword.control.command.idcams
+/*                                         ^^^^^^^^^ variable.parameter.idcams
+/*                                                   ^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+  DEFINE NONVSAM (NAME(PROD.TAPE.FILE) DEVICETYPES(3590) VOL(T00001))
+/*       ^^^^^^^ storage.type.entry.idcams
+/*                                     ^^^^^^^^^^^ variable.parameter.idcams
+/*                                                 ^^^^ constant.numeric.integer.idcams
+  SHCDS LISTSUBSYS(ALL)
+/*^^^^^ keyword.control.command.idcams
+/*      ^^^^^^^^^^ variable.parameter.idcams
+  ALLOCATE DSNAME(PROD.NEW.FILE) NEW CATALOG SPACE(10,5) TRACKS
+/*^^^^^^^^ keyword.control.command.idcams
+/*         ^^^^^^ variable.parameter.idcams
+/*                                                   ^ punctuation.separator.comma.idcams
+/*                                                       ^^^^^^ variable.parameter.idcams
+  REPRO INFILE(IN) OUTFILE(OUT) MYOPTION(1)
+/*                              ^^^^^^^^ variable.parameter.idcams
+
+ /* A parameter keyword before (0) is a keyword, not a generation */
+  PRINT INDATASET(PROD.KSDS) DUMP SKIP(0) FROMADDRESS(0) TOADDRESS(4095)
+/*                                ^^^^ variable.parameter.idcams - string.unquoted.dataset.idcams
+/*                                     ^ constant.numeric.integer.idcams - constant.numeric.generation.idcams
+/*                                        ^^^^^^^^^^^ variable.parameter.idcams - string.unquoted.dataset.idcams
+/*                                                    ^ constant.numeric.integer.idcams - constant.numeric.generation.idcams
+  DEFINE NONVSAM (NAME(PROD.TAPE) DEVT(3590) VOL(T00001) FOR(0))
+/*                                                       ^^^ variable.parameter.idcams - string.unquoted.dataset.idcams
+/*                                                           ^ constant.numeric.integer.idcams - constant.numeric.generation.idcams
+  ALLOCATE DSNAME(PROD.WORK) NEW CATALOG RETPD(0) SPACE(1 1) TRACKS
+/*                                       ^^^^^ variable.parameter.idcams - string.unquoted.dataset.idcams
+  DELETE WEEKLY(0) PURGE
+/*       ^^^^^^ string.unquoted.dataset.idcams - variable.parameter.idcams
+/*              ^ constant.numeric.generation.idcams
+
+ /* Tokens ending in column 72 stop there */
+  SET MAXCC =                                                         1600010000
+/*                                                                    ^^ constant.numeric.integer.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams - constant.numeric.integer.idcams
+  DELETE                                              PROD.KSDS/MASTERPW00040000
+/*                                                              ^^^^^^^^ variable.other.password.idcams
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams - variable.other.password.idcams
+  PRINT IDS(A.B) CHARACTER                                             /*SEQ0050
+/*                                                                      ^^^^^^^^ comment.line.sequence-number.idcams - comment.block.idcams
+  DELETE PROD.AFTER.SEQ
+/*^^^^^^ keyword.control.command.idcams - comment.block.idcams
+  DELETE PROD.TWO.COMMENTS + /* one */ /* two */
+/*                         ^ punctuation.separator.continuation.line.idcams
+/*                                     ^^ comment.block.idcams punctuation.definition.comment.begin.idcams
+        PURGE
+/*      ^^^^^ variable.parameter.idcams
+
+ /* Page space and disposition keywords */
+  DEFINE PAGESPACE (NAME(SYS1.PAGE.LOCAL1) CYL(500) VOL(PAG001) SWAP)
+/*                                                              ^^^^ variable.parameter.idcams
+  DEFINE PAGESPACE (NAME(SYS1.PAGE.LOCAL2) CYL(500) VOL(PAG002) NOSWAP)
+/*                                                              ^^^^^^ variable.parameter.idcams
+  ALLOCATE DSNAME(PROD.OLD.EXTRACT) OLD DELETE
+/*                                  ^^^ variable.parameter.idcams
+/*                                      ^^^^^^ variable.parameter.idcams - keyword.control.command.idcams
+
+ /* DD names are plain text */
+  REPRO INFILE(INPUT) OUTFILE(OUTPUT)
+/*      ^^^^^^ variable.parameter.idcams
+/*             ^^^^^ - variable.parameter.idcams
+/*                            ^^^^^^ - variable.parameter.idcams
+  REPRO IFILE(SEQIN/PW) OFILE (AIX)
+/*            ^^^^^ - variable.parameter.idcams
+/*                  ^^ variable.other.password.idcams
+/*                             ^^^ - storage.type.entry.idcams
+
+ /* Every name in a list is a data set name */
+  LISTCAT ENTRIES(PAYROLL ACCOUNTS) ALL
+/*                ^^^^^^^ string.unquoted.dataset.idcams
+/*                        ^^^^^^^^ string.unquoted.dataset.idcams
+/*                                  ^^^ variable.parameter.idcams
+  REPRO IDS(PROD.CUSTOMER.MAS+
+/*          ^^^^^^^^^^^^^^^^^ string.unquoted.dataset.idcams
+/*                           ^ punctuation.separator.continuation.line.idcams
+            TER) ODS(PROD.COPY)
+/*          ^^^ string.unquoted.dataset.idcams
+/*                   ^^^^^^^^^ string.unquoted.dataset.idcams
+  DELETE (PAYROLL ACCOUNTS) ALIAS
+/*^^^^^^ keyword.control.command.idcams
+/*        ^^^^^^^ string.unquoted.dataset.idcams
+/*                ^^^^^^^^ string.unquoted.dataset.idcams
+/*                          ^^^^^ storage.type.entry.idcams
+  DELETE (PROD.A INPUT) FILE(DD1) CATALOG(UCAT1)
+/*               ^^^^^ string.unquoted.dataset.idcams - variable.parameter.idcams
+/*                           ^^^ - string.unquoted.dataset.idcams
+/*                                        ^^^^^ string.unquoted.dataset.idcams
+  LISTCAT ENTRIES(UNCLOSED
+/*                ^^^^^^^^ string.unquoted.dataset.idcams
+  DELETE PROD.AFTER.UNCLOSED
+/*^^^^^^ keyword.control.command.idcams
