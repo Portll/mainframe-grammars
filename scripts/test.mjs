@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const tester = require.resolve('vscode-tmgrammar-test/dist/unit.js');
-const suites = ['cics-csd', 'tso-clist', 'easytrieve'];
+const suites = ['cics-csd', 'tso-clist', 'easytrieve', 'idcams', 'dfsort'];
 
 const failed = suites.filter((name) => {
   const run = spawnSync(

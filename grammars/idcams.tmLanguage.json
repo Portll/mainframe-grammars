@@ -1,0 +1,596 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "IDCAMS",
+  "scopeName": "source.idcams",
+  "fileTypes": [
+    "idcams"
+  ],
+  "patterns": [
+    {
+      "include": "#margin"
+    },
+    {
+      "include": "#sequence"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#terminator"
+    },
+    {
+      "include": "#continuation"
+    },
+    {
+      "include": "#if"
+    },
+    {
+      "include": "#set"
+    },
+    {
+      "include": "#delete"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#conditional"
+    },
+    {
+      "include": "#block"
+    }
+  ],
+  "repository": {
+    "margin": {
+      "match": "^[^\\s]",
+      "name": "invalid.illegal.margin.idcams"
+    },
+    "sequence": {
+      "match": "(?<=^.{72})[^\\n]+",
+      "name": "comment.line.sequence-number.idcams"
+    },
+    "comment": {
+      "name": "comment.block.idcams",
+      "begin": "(?<!^.{71})/\\*",
+      "end": "(?!^)(?<!^.{71})(?<!^.{72})\\*/",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.idcams"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.idcams"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "match": "[-+](?=[ \\t]*(?:$|(?<=^.{72})))",
+          "name": "punctuation.separator.continuation.line.idcams"
+        }
+      ]
+    },
+    "continuation": {
+      "begin": "[-+](?=[ \\t]*(?:$|(?<=^.{72})))|\\+(?=[ \\t]{0,72}(?:/\\*(?>(?:[^*]|\\*(?!/)){0,72})\\*/[ \\t]{0,72}){0,18}(?:$|(?<=^.{72})))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.continuation.line.idcams"
+        }
+      },
+      "end": "^",
+      "patterns": [
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#comment"
+        }
+      ]
+    },
+    "continuation-text": {
+      "begin": "[-+](?=[ \\t]*(?:$|(?<=^.{72})))",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.continuation.line.idcams"
+        }
+      },
+      "end": "^",
+      "patterns": [
+        {
+          "include": "#sequence"
+        }
+      ]
+    },
+    "terminator": {
+      "begin": ";",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.terminator.command.idcams"
+        }
+      },
+      "end": "$",
+      "contentName": "comment.other.ignored.idcams",
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#continuation-text"
+        }
+      ]
+    },
+    "if": {
+      "begin": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])IF)(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.conditional.idcams"
+        }
+      },
+      "end": "(?i)(?=(?<![A-Za-z0-9@#$%*.\\-])THEN(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72}))))))|(?=;)|$",
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#condition-code"
+        },
+        {
+          "match": "¬=|>=|<=|=|>|<",
+          "name": "keyword.operator.comparison.idcams"
+        },
+        {
+          "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:EQ|G(?:E|T)|L(?:E|T)|NE))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+          "name": "keyword.operator.comparison.idcams"
+        },
+        {
+          "include": "#number"
+        }
+      ]
+    },
+    "set": {
+      "begin": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])SET)(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.command.idcams"
+        }
+      },
+      "end": "(?=;)|$",
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#condition-code"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.idcams"
+        },
+        {
+          "include": "#number"
+        }
+      ]
+    },
+    "condition-code": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:LASTCC|MAXCC))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "variable.language.condition-code.idcams"
+    },
+    "conditional": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:ELSE|THEN))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "keyword.control.conditional.idcams"
+    },
+    "block": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:DO|END))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "keyword.control.block.idcams"
+    },
+    "command": {
+      "begin": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:AL(?:LOC(?:ATE)?|TER)|B(?:I(?:NDDATA|X)|LDINDEX)|C(?:ANCEL|REATE)|D(?:COL(?:LECT)?|EF(?:INE)?|IAG(?:NOSE)?)|EX(?:AMINE|P(?:ORT)?)|IMP(?:ORT)?|L(?:DATA|IST(?:C(?:AT)?|DATA))|P(?:ARM|RINT)|REPRO|S(?:ETC(?:ACHE)?|HCDS)|V(?:ERIFY|FY)))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.command.idcams"
+        }
+      },
+      "end": "(?=;)|$",
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#typed-string"
+        },
+        {
+          "include": "#named-value"
+        },
+        {
+          "include": "#ddname-value"
+        },
+        {
+          "include": "#entry-type"
+        },
+        {
+          "include": "#component"
+        },
+        {
+          "include": "#parameter"
+        },
+        {
+          "include": "#dataset"
+        },
+        {
+          "include": "#parameter-generic"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#password"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "delete": {
+      "begin": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])DEL(?:ETE)?)(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.command.idcams"
+        }
+      },
+      "end": "(?=;)|$",
+      "patterns": [
+        {
+          "include": "#entry-list"
+        },
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#typed-string"
+        },
+        {
+          "include": "#named-value"
+        },
+        {
+          "include": "#ddname-value"
+        },
+        {
+          "include": "#entry-type"
+        },
+        {
+          "include": "#component"
+        },
+        {
+          "include": "#parameter"
+        },
+        {
+          "include": "#dataset"
+        },
+        {
+          "include": "#parameter-generic"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#password"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "entry-list": {
+      "begin": "(?<![A-Za-z0-9@#$])\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.idcams"
+        }
+      },
+      "end": "\\)|(?=;)|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.idcams"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#name-list"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.single.idcams",
+      "begin": "'",
+      "end": "(?<!^.{72})'(?!')|$",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.idcams"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.idcams"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-content"
+        }
+      ]
+    },
+    "typed-string": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.hex.idcams",
+          "begin": "(?<![A-Za-z0-9@#$%*.\\-])([Xx])(')",
+          "end": "(?<!^.{72})'(?!')|$",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.idcams"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.idcams"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.idcams"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-content"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.character.idcams",
+          "begin": "(?<![A-Za-z0-9@#$%*.\\-])([Cc])(')",
+          "end": "(?<!^.{72})'(?!')|$",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.idcams"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.idcams"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.idcams"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-content"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.binary.idcams",
+          "begin": "(?<![A-Za-z0-9@#$%*.\\-])([Bb])(')",
+          "end": "(?<!^.{72})'(?!')|$",
+          "beginCaptures": {
+            "1": {
+              "name": "storage.type.string.idcams"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.idcams"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.idcams"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#string-content"
+            }
+          ]
+        }
+      ]
+    },
+    "string-content": {
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "match": "''",
+          "name": "constant.character.escape.idcams"
+        },
+        {
+          "include": "#continuation-text"
+        }
+      ]
+    },
+    "named-value": {
+      "begin": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:CAT(?:ALOG)?|D(?:A(?:TASET)?|S(?:N(?:AME)?)?)|ENT(?:R(?:IES|Y))?|I(?:DS|NDATASET)|L(?:EVEL|VL)|MODEL|N(?:AME|EWN(?:AME|M))|O(?:DS|UTDATASET)|P(?:ATHENTRY|ENT)|REL(?:ATE)?|SYM(?:BOLICRELATE)?))([ \\t]*)(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "variable.parameter.idcams"
+        },
+        "3": {
+          "name": "punctuation.section.parens.begin.idcams"
+        }
+      },
+      "end": "\\)|(?=;)|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.idcams"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#name-list"
+        }
+      ]
+    },
+    "name-list": {
+      "patterns": [
+        {
+          "include": "#margin"
+        },
+        {
+          "include": "#sequence"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#continuation"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#dataset"
+        },
+        {
+          "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])(?:[A-Za-z@#$%]|\\*(?!/))(?:(?<!^.{72})[A-Za-z0-9@#$%]|(?<!^.{72})\\*(?!/)|-(?![ \\t]*(?:$|(?<=^.{72}))))*(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))(?![ \\t]*\\()",
+          "name": "string.unquoted.dataset.idcams"
+        },
+        {
+          "include": "#password"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "ddname-value": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:FILE|I(?:FILE|NFILE)|O(?:FILE|UTFILE)))([ \\t]*)(\\()([ \\t]*)((?:[A-Za-z@#$%]|\\*(?!/))(?:(?<!^.{72})[A-Za-z0-9@#$%]|(?<!^.{72})\\*(?!/)|-(?![ \\t]*(?:$|(?<=^.{72}))))*)(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))(?![ \\t]*\\()",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.idcams"
+        },
+        "3": {
+          "name": "punctuation.section.parens.begin.idcams"
+        }
+      }
+    },
+    "dataset": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?:[A-Za-z@#$%]|\\*(?!/))(?:(?<!^.{72})[A-Za-z0-9@#$%]|(?<!^.{72})\\*(?!/)|-(?![ \\t]*(?:$|(?<=^.{72}))))*(?:\\.(?:[A-Za-z@#$%]|\\*(?!/))(?:(?<!^.{72})[A-Za-z0-9@#$%]|(?<!^.{72})\\*(?!/)|-(?![ \\t]*(?:$|(?<=^.{72}))))*)+|(?:[A-Za-z@#$%]|\\*(?!/))(?:(?<!^.{72})[A-Za-z0-9@#$%]|(?<!^.{72})\\*(?!/)|-(?![ \\t]*(?:$|(?<=^.{72}))))*(?=\\((?:[+-]\\d+|0)\\)))(?:(\\()(?:([+-]?\\d+)|([A-Za-z@#$][A-Za-z0-9@#$]{0,7}))(\\)))?",
+      "captures": {
+        "1": {
+          "name": "string.unquoted.dataset.idcams"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.idcams"
+        },
+        "3": {
+          "name": "constant.numeric.generation.idcams"
+        },
+        "4": {
+          "name": "string.unquoted.member.idcams"
+        },
+        "5": {
+          "name": "punctuation.section.parens.end.idcams"
+        }
+      }
+    },
+    "entry-type": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:A(?:IX|L(?:IAS|TERNATEINDEX))|CL(?:USTER)?|G(?:DG|ENERATIONDATAGROUP)|LIB(?:ENT(?:RY)?|RARYENTRY)|M(?:ASTERCATALOG|CAT)|N(?:ONVSAM|V(?:R|SAM))|P(?:A(?:GESPACE|TH)|GSPC)|TRUENAME|U(?:CAT|SERCATALOG)|V(?:OL(?:ENT(?:RY)?|UMEENTRY)|VR)))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "storage.type.entry.idcams"
+    },
+    "component": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:DATA|INDEX))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "storage.type.component.idcams"
+    },
+    "parameter": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])((?=[A-Za-z])(?:A(?:C(?:C(?:ESSCODE|O(?:DE|UNT)|T)|ODE)|DDVOLUME(?:S)?|L(?:L(?:OCATION)?|S(?:IZE)?|TFILE)|PP(?:END)?|REAS|TT(?:ACH|EMPT(?:S)?)|UT(?:H(?:ORIZATION)?|OMATED)|VBLOCK)|B(?:A(?:C(?:D|KUPDATA)|SIC)|F(?:ALN|N(?:D|I)|TEK)|IND|L(?:KSIZE|OCK)|U(?:F(?:FERSPACE|L|N(?:D|I|O)|OFF|SP(?:C)?)|RST)|WO)|C(?:A(?:CHEF(?:ASTWRITE|W)|P(?:D|PLANDATA)|T(?:ALOG)?)|CSID|DILVL|F(?:QDS|R(?:DS|E(?:P(?:AIR)?|S(?:ET)?))|W)|H(?:AR(?:ACTER)?|ECKPOINT|KPT)|I(?:M(?:ODE)?|PHERUNIT|SZ)|MPRD(?:D|S)|N(?:T|VSZ)|O(?:DE|LL(?:ECTION|N)|MP(?:ARED(?:D|S))?|N(?:NECT|SOLE(?:NAME)?|TROL(?:INTERVALSIZE|PW))?|P(?:IES|Y)|UNT(?:S)?)|PHRUN|R(?:EAT(?:ION)?|ITICAL)|TLPW|YL(?:INDER(?:S)?)?)|D(?:A(?:SDF(?:ASTWRITE|W)|TA(?:CLAS(?:S)?|KEY(?:FILE|V(?:ALUE)?)|SET|TEST))?|BCS|CON|E(?:C(?:IPHER|PHR)|LETE|N(?:Y(?:NONRLSUPDATE)?)?|S(?:C(?:RIPTION)?|T(?:AGE(?:WAIT)?|G)?)|V(?:ICE(?:TYPE(?:S)?)?|T)?)|FW|I(?:AGNS|R|SC(?:ARDPINNED|ONNECT))|K(?:FILE|V)|S(?:N(?:AME|TYPE)?|ORG|T(?:AT(?:US)?|GW))?|TEST|U(?:M(?:MY|P)|NBL))|E(?:ATTR|CSH(?:ARING|R)|E(?:DATE|XT)|KN|LIMIT|MP(?:TY)?|N(?:C(?:IPHER|PHR)|T(?:EREJECTDATE|R(?:IES|Y))?)|PCONFIG(?:URATION)?|R(?:AS(?:E)?|OPT|R(?:ORLIMIT|STAT))|SORT|X(?:C(?:EPTIONEXIT|L(?:UDE(?:VOLUME(?:S)?)?)?)|DATE|IT(?:NAME)?|P(?:DT|IR(?:ATION(?:DATE)?)?)|T(?:ADDR|E(?:N(?:DED(?:ADDRESSABLE)?|TPOOL(?:CONFIG|ID))|RNAL(?:KEYNAME|SORT))|REQ)|V))|F(?:ADDR|BDEV|CB|I(?:FO|LE(?:DATA|SEQUENCENUMBER(?:S)?)?)|KEY|LASH|NUM|OR(?:CE|MS)?|R(?:BIND|C|DELETEUNBOUNDLOCKS|EESPACE|LOG|OM(?:ADDRESS|KEY|NUMBER)|RESETRR|SETRR|UNBIND)|S(?:EQN|PC)|ULL)|G(?:LOBALAUDIT|RAPHICS)|H(?:EX|FS|IST(?:ORY)?|OLD)|I(?:CFCAT(?:ALOG)?|D(?:RC|S)|EMPTY|FILE|KN|MB(?:D|ED)|N(?:CL|D(?:ATASET|EX(?:ED|TEST))|FILE|H(?:IBIT(?:SOURCE|TARGET)?|S|T)?|PUT|SERT(?:ALL|SHIFT)|T(?:ERNAL(?:KEYNAME|SORT)|OEMPTY))|S(?:ALL|HFT|ORT)|TEST|XD)|JOBS|K(?:B|E(?:EP|Y(?:LEN|OFF|RANGES|S)?)|ILOBYTE(?:S)?|RNG)|L(?:A(?:BEL|LL|RGE)|D(?:EVT|S)|E(?:A|GEND|VEL)|I(?:B(?:DEVTYPE|ENTRIES|ID|NAME|RARY(?:ENTRIES|ID|NAME)?)?|FO|KE|M(?:CT|IT)?|N(?:EAR)?|ST(?:ALL|DS|RECOVERY|SUBSYS(?:DS)?)?)|O(?:C(?:K)?|G(?:ICALTYPE|R(?:EPLICATE)?|STREAMID|TYP)?)|R(?:CVY|ECL)|S(?:H|ID|S(?:DSL)?)|VL)|M(?:A(?:N(?:AGEMENTCLASS|UAL)|PVOLUME|RGINS|S(?:K|TERPW)|XVOL)|B|D(?:ATE|LE)|E(?:GABYTE(?:S)?|RGECAT)|GMTCLAS|IG(?:D|R(?:ATEDATA|SNAP(?:ALL|ERR)))|O(?:D(?:EL|IFY)?|UNTDATE)|R(?:GC|PW)|S(?:ALL|ERR)|TYPE)|N(?:A(?:LS|ME)|CP|DSTGW|E(?:MP|RAS|W(?:N(?:AME|M))?)|FRC|I(?:MBD|NH(?:S|T)|XD)|LST|O(?:ALIAS|BURST|C(?:DILVL|H(?:ECKPOINT|KPT)|OPY)|D(?:ATA(?:INFO|TEST)|BCSCHECK|CK|ESTAGEWAIT|TEST|UMP)?|E(?:CSH(?:ARING|R)|MPTY|RASE)|FORCE|HOLD|I(?:MBED|N(?:DEXTEST|HIBIT(?:SOURCE|TARGET))|TEST)|L(?:EGEND|IST|OGR(?:EPLICATE)?)|M(?:ASK|ERGECAT|RGC)|N(?:INDEXED|SPANNED|UNIQUEKEY)|PURGE|RE(?:C(?:ATALOG|LAIMCA|OVERY)|PL(?:ACE|ICATE)|USE)|S(?:A(?:VRAC)?|CRATCH|ORTCALL|TOREDATAKEY|WAP)|TUSABLE|UP(?:DATE|GRADE)|V(?:OLUMEINFO)?|WRITE(?:CHECK|PROTECT))|PRG|R(?:C(?:TLG|VRY)|EP|US)|S(?:CR|PND|TRDK)|U(?:LL(?:IFY)?|M(?:BER(?:E(?:D|MPTYSLOTS)|S(?:CRATCHVOLUMES|LOTS))|D|ESLT|S(?:CRV|LT))|NQK|P(?:D|G))|VS|W(?:CK|PRT))|O(?:BJ(?:ECT(?:S)?)?|DS|FILE|LD|RD(?:ERED)?|UT(?:D(?:ATASET|D|ES|S)|FILE|PUT)|WN(?:ER(?:INFORMATION)?|INFO))|P(?:A(?:CE|RALLEL|THENTRY)|DS|E(?:N(?:DINGOFF|T)|RM(?:ANENT|ITNONRLSUPDATE|T)?)|I(?:N(?:NED)?|PE)|OSITION|R(?:G|I(?:KEY|V(?:ATE(?:KEY)?)?)|OTECT)|URGE)|R(?:C(?:TLG|V(?:RY|Y))|D(?:COMPAT|PW)|E(?:AD(?:COMPATIBLE|PW)|C(?:ATALOG|FM|LAIMCA|M|O(?:NNECT|R(?:D(?:MODE|S(?:IZE)?)?|G)|VER(?:Y)?)|SZ)?|D(?:O|UP)|EST(?:ABLISHDUPLEX)?|FDD|INIT(?:IALIZE)?|L(?:ATE|EASE)?|MOVE(?:SUBSYS|VOLUME(?:S)?)|P(?:L(?:ACE|ICATE)?)?|READ|S(?:ET(?:DUP|SIM|TO(?:DUPLEX|SIMPLEX))?|IM|UM(?:E)?)|T(?:ENTION|N|PD)|USE)|INIT|LS(?:E(?:NABLE)?|Q(?:UIESCE)?|S(?:OURCE)?|T(?:ARGET)?)|O(?:L(?:LIN)?|UND)|SS|US|VOL)|S(?:A(?:TTR|VRAC)|C(?:DS(?:NAME)?|R(?:ATCH(?:THRESHOLD)?|THR)?)|DVT|E(?:CMODEL|T(?:RR|SECONDARY)|VOL(?:UME)?)|FN|H(?:AREOPTIONS|ELF(?:LOC(?:ATION)?)?|IPK(?:EYNAMES|N)|R)|K(?:DCK|IP(?:DBCSCHECK)?)|M(?:DD|L|S(?:DATA)?)|ORT(?:CALL|D(?:EVICETYPE|VT)|F(?:ILENUMBER|N)|M(?:DD|ESSAGE(?:DD|LEVEL)|L))|P(?:A(?:CE(?:EFFICIENTVOL)?|NNED)|EED|HERE|ND|PRI|SEC)|S(?:EC|YS)|T(?:AT(?:US)?|O(?:G|R(?:AGE(?:CLASS|GROUP)|CLAS|E(?:DATAKEY|KEYNAME)|GRP))|R(?:DK|G|KN|NO))|U(?:B(?:AL(?:LOCATION)?|CHSET|SYS(?:TEM)?)|MMARY|S(?:P(?:D|END(?:PRIMARY|SECONDARY)?|RI)|SEC))|WAP|Y(?:M(?:BOLICRELATE)?|S(?:DK|K(?:EY|N)|OUT|TEM(?:DATAKEY|KEY(?:NAME)?))))|T(?:A(?:BLE|DDR)|E(?:MP(?:ORARY)?|ST)|N(?:AME|UM)|O(?:ADDRESS|KEY|NUMBER)?|R(?:AC(?:E|K(?:S)?)|K|TCH)|YPE(?:C|I(?:MS)?)?)|U(?:ATTR|C(?:OUNT|S)|DATA|N(?:B|CATALOG|DO|I(?:NH(?:IBIT)?|QUE(?:KEY)?|T(?:NUMBER)?)|LOCK|ORD(?:ERED)?|Q(?:K)?|UM)|P(?:D(?:ATE(?:PW)?|PW)?|G(?:RADE)?)|RID|S(?:ERDATA|ING))|V(?:BLOCK|OL(?:CAT(?:ALOG)?|ENTRIES|UME(?:ENTRIES|S)?)?|SEQ|VDS)|W(?:CK|DATE|FILE|ORKFILE(?:S)?|PRT|RITE(?:CHECK|DATE|PROTECT|R)|TO)))(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "variable.parameter.idcams"
+    },
+    "parameter-generic": {
+      "match": "(?i)(?<![A-Za-z0-9@#$%*.\\-])([A-Za-z@#$][A-Za-z0-9@#$]*)(?=[ \\t]*\\()",
+      "name": "variable.parameter.idcams"
+    },
+    "number": {
+      "match": "(?<![A-Za-z0-9@#$%*.\\-])(?:[+-](?<!^.{72}))?\\d(?:(?<!^.{72})\\d)*(?:(?<=^.{72})|(?![A-Za-z0-9@#$%*.]|-(?![ \\t]*(?:$|(?<=^.{72})))))",
+      "name": "constant.numeric.integer.idcams"
+    },
+    "password": {
+      "match": "(?<=[A-Za-z0-9@#$*])(/)(?!\\*)((?:(?<!^.{72})[A-Za-z0-9@#$])+)",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.password.idcams"
+        },
+        "2": {
+          "name": "variable.other.password.idcams"
+        }
+      }
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.idcams"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.idcams"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.idcams"
+        }
+      ]
+    }
+  }
+}

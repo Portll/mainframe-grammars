@@ -1,0 +1,673 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "DFSORT",
+  "scopeName": "source.dfsort",
+  "fileTypes": [
+    "dfsort"
+  ],
+  "patterns": [
+    {
+      "include": "#comment-line"
+    },
+    {
+      "include": "#statement-altseq"
+    },
+    {
+      "include": "#statement-outfil"
+    },
+    {
+      "include": "#statement"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#sequence-number"
+    }
+  ],
+  "repository": {
+    "comment-line": {
+      "match": "^(\\*)[^\\n]*",
+      "name": "comment.line.asterisk.dfsort",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.dfsort"
+        }
+      }
+    },
+    "sequence-number": {
+      "match": "(?<=^.{72})[^\\n]+",
+      "name": "comment.line.sequence-number.dfsort"
+    },
+    "continuation-mark": {
+      "match": "(?<=^.{71})[^ \\t\\n]",
+      "name": "punctuation.separator.continuation.dfsort"
+    },
+    "remark-text": {
+      "match": "(?:[^ \\t\\n](?<!^.{72}))+",
+      "name": "comment.line.remark.dfsort"
+    },
+    "statement-altseq": {
+      "name": "meta.statement.dfsort",
+      "begin": "(?i)^(?:([^ \\t\\n*][^ \\t\\n]{0,69})|(?=[ \\t]))[ \\t]+([Aa][Ll][Tt][Ss][Ee][Qq])(?=[ \\t]|$)(?:[ \\t]+(?=[^ \\t\\n])(?<!^.{71}))?",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.label.dfsort"
+        },
+        "2": {
+          "name": "keyword.control.statement.dfsort"
+        }
+      },
+      "end": "$|^(?=[^ \\t\\n*])",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#hex-pair"
+        },
+        {
+          "include": "#operand-field"
+        }
+      ]
+    },
+    "statement-outfil": {
+      "name": "meta.statement.dfsort",
+      "begin": "(?i)^(?:([^ \\t\\n*][^ \\t\\n]{0,69})|(?=[ \\t]))[ \\t]+([Oo][Uu][Tt][Ff][Ii][Ll])(?=[ \\t]|$)(?:[ \\t]+(?=[^ \\t\\n])(?<!^.{71}))?",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.label.dfsort"
+        },
+        "2": {
+          "name": "keyword.control.statement.dfsort"
+        }
+      },
+      "end": "$|^(?=[^ \\t\\n*])",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#file-list"
+        },
+        {
+          "include": "#operand-field"
+        }
+      ]
+    },
+    "statement": {
+      "name": "meta.statement.dfsort",
+      "begin": "(?i)^(?:([^ \\t\\n*][^ \\t\\n]{0,69})|(?=[ \\t]))[ \\t]+((?:[Dd][Ee][Bb][Uu][Gg]|[Ee][Nn][Dd]|[Ii][Nn](?:[Cc][Ll][Uu][Dd][Ee]|[Rr][Ee][Cc])|[Jj][Oo][Ii][Nn](?:[Kk][Ee][Yy][Ss])?|[Mm](?:[Ee][Rr][Gg][Ee]|[Oo][Dd][Ss])|[Oo](?:[Mm][Ii][Tt]|[Pp][Tt][Ii][Oo][Nn]|[Uu][Tt][Rr][Ee][Cc])|[Rr][Ee](?:[Cc][Oo][Rr][Dd]|[Ff][Oo][Rr][Mm][Aa][Tt])|[Ss](?:[Oo][Rr][Tt]|[Uu][Mm])))(?=[ \\t]|$)(?:[ \\t]+(?=[^ \\t\\n])(?<!^.{71}))?",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.name.label.dfsort"
+        },
+        "2": {
+          "name": "keyword.control.statement.dfsort"
+        }
+      },
+      "end": "$|^(?=[^ \\t\\n*])",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#operand-field"
+        }
+      ]
+    },
+    "label": {
+      "match": "(?i)^([^ \\t\\n*][^ \\t\\n]{0,69})(?=[ \\t]|$)",
+      "captures": {
+        "1": {
+          "name": "entity.name.label.dfsort"
+        }
+      }
+    },
+    "operand-field": {
+      "patterns": [
+        {
+          "include": "#sequence-number"
+        },
+        {
+          "include": "#continuation-column"
+        },
+        {
+          "include": "#continuation-comma"
+        },
+        {
+          "include": "#remark"
+        },
+        {
+          "include": "#operand"
+        }
+      ]
+    },
+    "continuation-column": {
+      "begin": "(?<=^.{71})[^ \\t\\n]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.continuation.dfsort"
+        }
+      },
+      "end": "^[ \\t]{15}|^[ \\t]{1,14}(?=[^ \\t\\n])|^(?=[^ \\t\\n])",
+      "patterns": [
+        {
+          "include": "#sequence-number"
+        }
+      ]
+    },
+    "continuation-comma": {
+      "begin": "(?:(,)|(:)|(;))(?=[ \\t]|$)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.separator.comma.dfsort"
+        },
+        "2": {
+          "name": "punctuation.separator.colon.dfsort"
+        },
+        "3": {
+          "name": "punctuation.separator.semicolon.dfsort"
+        }
+      },
+      "end": "^[ \\t]+(?=[^ \\t\\n])|^(?=[^ \\t\\n*])",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#sequence-number"
+        },
+        {
+          "include": "#continuation-mark"
+        },
+        {
+          "include": "#remark-text"
+        }
+      ]
+    },
+    "remark": {
+      "begin": "[ \\t]+",
+      "end": "$|^(?=[^ \\t\\n*])",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#sequence-number"
+        },
+        {
+          "include": "#remark-continuation"
+        },
+        {
+          "include": "#remark-text"
+        }
+      ]
+    },
+    "remark-continuation": {
+      "begin": "(?<=^.{71})[^ \\t\\n]",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.separator.continuation.dfsort"
+        }
+      },
+      "end": "^(?=[ \\t]|$)|^(?=[^ \\t\\n*])",
+      "patterns": [
+        {
+          "include": "#comment-line"
+        },
+        {
+          "include": "#sequence-number"
+        }
+      ]
+    },
+    "operand": {
+      "patterns": [
+        {
+          "include": "#string-hex"
+        },
+        {
+          "include": "#string-binary"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#edit-pattern"
+        },
+        {
+          "include": "#date-pattern"
+        },
+        {
+          "include": "#with-separator"
+        },
+        {
+          "include": "#assigned-option"
+        },
+        {
+          "include": "#function"
+        },
+        {
+          "include": "#parsed-field"
+        },
+        {
+          "include": "#parameter"
+        },
+        {
+          "include": "#file-id"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#symbol"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "string-hex": {
+      "name": "string.quoted.single.hex.dfsort",
+      "begin": "(?i)(\\d+)?(X)(')(?<!^.{72})",
+      "beginCaptures": {
+        "1": {
+          "name": "constant.numeric.integer.dfsort"
+        },
+        "2": {
+          "name": "storage.type.string.dfsort"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.dfsort"
+        }
+      },
+      "end": "(')(?<!^.{72})(?!'(?<!^.{72}))|$(?<!.{72})|(?<=^.{71})(?=[ \\t])|^(?=[^ \\t\\n])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.dfsort"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-content"
+        }
+      ]
+    },
+    "string-binary": {
+      "name": "string.quoted.single.binary.dfsort",
+      "begin": "(?i)(B)(')(?<!^.{72})",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.dfsort"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.dfsort"
+        }
+      },
+      "end": "(')(?<!^.{72})(?!'(?<!^.{72}))|$(?<!.{72})|(?<=^.{71})(?=[ \\t])|^(?=[^ \\t\\n])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.dfsort"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-content"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.single.dfsort",
+      "begin": "(?i)(?:(\\d+)?([CYZ]))?(')(?<!^.{72})",
+      "beginCaptures": {
+        "1": {
+          "name": "constant.numeric.integer.dfsort"
+        },
+        "2": {
+          "name": "storage.type.string.dfsort"
+        },
+        "3": {
+          "name": "punctuation.definition.string.begin.dfsort"
+        }
+      },
+      "end": "(')(?<!^.{72})(?!'(?<!^.{72}))|$(?<!.{72})|(?<=^.{71})(?=[ \\t])|^(?=[^ \\t\\n])",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.string.end.dfsort"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#string-content"
+        }
+      ]
+    },
+    "string-content": {
+      "patterns": [
+        {
+          "match": "''(?<!^.{72})",
+          "name": "constant.character.escape.dfsort"
+        },
+        {
+          "include": "#continuation-column"
+        }
+      ]
+    },
+    "edit-pattern": {
+      "match": "(?i)(EDIT)(=)?(\\()(?<!^.{72})((?:[^(),\\s'](?<!^.{72})|,(?<!^.{72})(?=[^ \\t\\n]))*)(?:(\\))(?<!^.{72}))?",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.dfsort"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.dfsort"
+        },
+        "3": {
+          "name": "punctuation.section.parens.begin.dfsort"
+        },
+        "4": {
+          "name": "string.unquoted.edit-pattern.dfsort"
+        },
+        "5": {
+          "name": "punctuation.section.parens.end.dfsort"
+        }
+      }
+    },
+    "date-pattern": {
+      "match": "(?i)((?:\\&(?:[Dd][Aa][Tt][Ee](?:[Nn][Ss])?|[Tt][Ii][Mm][Ee](?:[Nn][Ss])?)|[Dd](?:[Aa][Tt][Ee](?:[Nn][Ss])?|[Tt](?:[Nn][Ss])?)|[Tt][Ii][Mm][Ee](?:[Nn][Ss])?|[Yy][Dd][Dd][Dd](?:[Nn][Ss])?))(=)?(\\()(?<!^.{72})((?:[^()\\s',](?<!^.{72}))*)(?:(\\))(?<!^.{72}))?",
+      "captures": {
+        "1": {
+          "name": "support.function.dfsort"
+        },
+        "2": {
+          "name": "keyword.operator.assignment.dfsort"
+        },
+        "3": {
+          "name": "punctuation.section.parens.begin.dfsort"
+        },
+        "4": {
+          "name": "constant.other.date-format.dfsort"
+        },
+        "5": {
+          "name": "punctuation.section.parens.end.dfsort"
+        }
+      }
+    },
+    "file-list": {
+      "patterns": [
+        {
+          "match": "(?i)(FNAMES|FILES)(=)([A-Z0-9#$@](?:[\\w#$@](?<!^.{72}))*)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.dfsort"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.dfsort"
+            },
+            "3": {
+              "name": "entity.name.type.file.dfsort"
+            }
+          }
+        },
+        {
+          "begin": "(?i)(FNAMES|FILES)(=)?(\\()(?<!^.{72})",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.parameter.dfsort"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.dfsort"
+            },
+            "3": {
+              "name": "punctuation.section.parens.begin.dfsort"
+            }
+          },
+          "end": "(\\))(?<!^.{72})|(?=[ \\t('])|$|^(?=[^ \\t\\n*])",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.section.parens.end.dfsort"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#comment-line"
+            },
+            {
+              "include": "#sequence-number"
+            },
+            {
+              "include": "#continuation-column"
+            },
+            {
+              "include": "#continuation-comma"
+            },
+            {
+              "match": "(?:[^(),\\s'](?<!^.{72}))+",
+              "name": "entity.name.type.file.dfsort"
+            },
+            {
+              "match": ",(?<!^.{72})",
+              "name": "punctuation.separator.comma.dfsort"
+            }
+          ]
+        }
+      ]
+    },
+    "with-separator": {
+      "patterns": [
+        {
+          "match": "((?:(?:[Aa](?:[Dd][Dd](?:[Dd][Aa][Yy][Ss]|[Mm][Oo][Nn][Ss]|[Yy][Ee][Aa][Rr][Ss])|[Vv][Gg])|[Cc](?:[Hh][Aa][Nn][Gg][Ee]|[Oo][Uu][Nn][Tt])|[Dd](?:[Aa][Tt][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|4(?:[Pp])?|5(?:[Pp])?|[Dd][Ii][Ff][Ff]|[Nn][Ss])?|[Tt](?:[Nn][Ss])?)|[Jj][Ff][Yy]|[Ll][Aa][Ss][Tt][Dd][Aa][Yy](?:[Mm]|[Qq]|[Ww]|[Yy])|[Mm](?:[Aa][Xx]|[Ii][Nn])|[Nn](?:[Ee][Xx][Tt][Dd](?:[Ff][Rr][Ii]|[Mm][Oo][Nn]|[Ss](?:[Aa][Tt]|[Uu][Nn])|[Tt](?:[Hh][Uu]|[Uu][Ee])|[Ww][Ee][Dd])|[Oo][Mm][Aa][Tt][Cc][Hh])|[Pp](?:[Aa][Gg][Ee]|[Rr][Ee][Vv][Dd](?:[Ff][Rr][Ii]|[Mm][Oo][Nn]|[Ss](?:[Aa][Tt]|[Uu][Nn])|[Tt](?:[Hh][Uu]|[Uu][Ee])|[Ww][Ee][Dd]))|[Ss](?:[Ee][Qq][Nn][Uu][Mm]|[Qq][Zz]|[Uu][Bb](?:[Aa][Vv][Gg]|[Cc][Oo][Uu][Nn][Tt]|[Dd][Aa][Yy][Ss]|[Mm](?:[Aa][Xx]|[Ii][Nn]|[Oo][Nn][Ss])|[Tt][Oo][Tt](?:[Aa][Ll])?|[Yy][Ee][Aa][Rr][Ss]))|[Tt](?:[Ii][Mm][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|[Nn][Ss])?|[Oo](?:[Gg][Rr][Ee][Gg]|[Jj][Uu][Ll]|[Tt](?:[Aa][Ll])?)|[Rr][Aa][Nn])|[Ww][Ee][Ee][Kk][Dd][Aa][Yy])))(\\()(?<!^.{72})([^\\w\\s(),'#$@%&=])(?<!^.{72})(\\))(?<!^.{72})",
+          "captures": {
+            "1": {
+              "name": "support.function.dfsort"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.dfsort"
+            },
+            "3": {
+              "name": "constant.character.separator.dfsort"
+            },
+            "4": {
+              "name": "punctuation.section.parens.end.dfsort"
+            }
+          }
+        },
+        {
+          "match": "(&(?:(?:[Dd][Aa][Tt][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|4(?:[Pp])?|5(?:[Pp])?|[Nn][Ss])?|[Tt][Ii][Mm][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|[Nn][Ss])?)))(\\()(?<!^.{72})([^\\w\\s(),'#$@%&=])(?<!^.{72})(\\))(?<!^.{72})",
+          "captures": {
+            "1": {
+              "name": "support.function.dfsort"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.dfsort"
+            },
+            "3": {
+              "name": "constant.character.separator.dfsort"
+            },
+            "4": {
+              "name": "punctuation.section.parens.end.dfsort"
+            }
+          }
+        },
+        {
+          "match": "((?:(?:[Aa](?:[Cc]|[Qq]|[Ss](?:[Ll]|[Tt]))|[Bb][Ii]|[Cc](?:[Hh]|[Ll][Oo]|[Ss](?:[Ff]|[Ll]|[Tt])|[Tt][Oo])|[Dd](?:[Cc](?:1|2|3)|[Ee](?:1|2|3)|[Tt](?:1|2|3))|[Ff](?:[Ii]|[Ll]|[Ss])|[Ll][Ss]|[Oo](?:[Ll]|[Tt])|[Pp][Dd](?:0|[Cc]|[Ff])?|[Ss](?:[Ff][Ff]|[Ss])|[Tt](?:[Cc](?:1|2|3|4)|[Ee](?:1|2|3|4)|[Ll]|[Mm](?:1|2|3|4)|[Ss])|[Uu][Ff][Ff]|[Zz][Dd](?:[Cc]|[Ff])?)|[Yy][24][A-Za-z]{1,2}))(\\()(?<!^.{72})([^\\w\\s(),'#$@%&=])(?<!^.{72})(\\))(?<!^.{72})",
+          "captures": {
+            "1": {
+              "name": "support.type.format.dfsort"
+            },
+            "2": {
+              "name": "punctuation.section.parens.begin.dfsort"
+            },
+            "3": {
+              "name": "constant.character.separator.dfsort"
+            },
+            "4": {
+              "name": "punctuation.section.parens.end.dfsort"
+            }
+          }
+        }
+      ]
+    },
+    "assigned-option": {
+      "match": "(?:(?:[Aa][Ll][Ll]|[Dd]|[Ff](?:[Bb])?|[Mm](?:[Aa][Xx]|[Ii][Nn])|[Nn][Oo][Nn][Ee]|[Pp]|[Uu]|[Vv](?:[Bb])?))(?<==[Aa][Ll][Ll]|=[Dd]|=[Ff]|=[Ff][Bb]|=[Mm][Aa][Xx]|=[Mm][Ii][Nn]|=[Nn][Oo][Nn][Ee]|=[Pp]|=[Uu]|=[Vv]|=[Vv][Bb])(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+      "name": "keyword.other.option.dfsort"
+    },
+    "function": {
+      "patterns": [
+        {
+          "match": "(?:(?:[Cc][Oo][Uu][Nn][Tt]|[Dd][Aa][Tt][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?))[+-]\\d+|(?:[Aa](?:[Dd][Dd](?:[Dd][Aa][Yy][Ss]|[Mm][Oo][Nn][Ss]|[Yy][Ee][Aa][Rr][Ss])|[Vv][Gg])|[Cc](?:[Hh][Aa][Nn][Gg][Ee]|[Oo][Uu][Nn][Tt])|[Dd](?:[Aa][Tt][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|4(?:[Pp])?|5(?:[Pp])?|[Dd][Ii][Ff][Ff]|[Nn][Ss])?|[Tt](?:[Nn][Ss])?)|[Jj][Ff][Yy]|[Ll][Aa][Ss][Tt][Dd][Aa][Yy](?:[Mm]|[Qq]|[Ww]|[Yy])|[Mm](?:[Aa][Xx]|[Ii][Nn])|[Nn](?:[Ee][Xx][Tt][Dd](?:[Ff][Rr][Ii]|[Mm][Oo][Nn]|[Ss](?:[Aa][Tt]|[Uu][Nn])|[Tt](?:[Hh][Uu]|[Uu][Ee])|[Ww][Ee][Dd])|[Oo][Mm][Aa][Tt][Cc][Hh])|[Pp](?:[Aa][Gg][Ee]|[Rr][Ee][Vv][Dd](?:[Ff][Rr][Ii]|[Mm][Oo][Nn]|[Ss](?:[Aa][Tt]|[Uu][Nn])|[Tt](?:[Hh][Uu]|[Uu][Ee])|[Ww][Ee][Dd]))|[Ss](?:[Ee][Qq][Nn][Uu][Mm]|[Qq][Zz]|[Uu][Bb](?:[Aa][Vv][Gg]|[Cc][Oo][Uu][Nn][Tt]|[Dd][Aa][Yy][Ss]|[Mm](?:[Aa][Xx]|[Ii][Nn]|[Oo][Nn][Ss])|[Tt][Oo][Tt](?:[Aa][Ll])?|[Yy][Ee][Aa][Rr][Ss]))|[Tt](?:[Ii][Mm][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|[Nn][Ss])?|[Oo](?:[Gg][Rr][Ee][Gg]|[Jj][Uu][Ll]|[Tt](?:[Aa][Ll])?)|[Rr][Aa][Nn])|[Ww][Ee][Ee][Kk][Dd][Aa][Yy]))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "support.function.dfsort"
+        },
+        {
+          "match": "&(?:(?:[Dd][Aa][Tt][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|4(?:[Pp])?|5(?:[Pp])?|[Nn][Ss])?|[Tt][Ii][Mm][Ee](?:1(?:[Pp])?|2(?:[Pp])?|3(?:[Pp])?|[Nn][Ss])?))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "support.function.dfsort"
+        }
+      ]
+    },
+    "parsed-field": {
+      "match": "%\\d*(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+      "name": "variable.other.parsed-field.dfsort"
+    },
+    "parameter": {
+      "patterns": [
+        {
+          "match": "(?i)([A-Za-z#$@][\\w#$@-]*)(=)(?<!^.{72})",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.dfsort"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.dfsort"
+            }
+          }
+        },
+        {
+          "match": "(?i)(?:(?:[Aa](?:[Bb][Ss][Pp][Oo][Ss]|[Cc][Cc][Ee][Pp][Tt]|[Dd][Dd][Pp][Oo][Ss]|[Rr][Ee][Ss](?:[Aa][Ll][Ll]|[Ii][Nn][Vv])|[Vv][Gg][Rr][Ll][Ee][Nn])|[Bb](?:[Ee][Gg][Ii][Nn]|[Uu][Ii][Ll][Dd])|[Cc](?:[Ee][Nn][Tt][Ww][Ii][Nn]|[Oo](?:[Dd][Ee]|[Nn][Dd]))|[Dd](?:[Oo]|[Ss][Pp][Ss][Ii][Zz][Ee]|[Yy][Nn][Aa][Ll][Ll][Oo][Cc])|[Ee](?:1(?:1|2|3|4|5|6|7|8|9)|2(?:1|2|3|4|5|6|7|8|9)|3(?:1|2|3|4|5|6|7|8|9)|4(?:1|2|3|4|5|6|7|8|9)|5(?:1|2|3|4|5|6|7|8|9)|6(?:1|2|3|4|5|6|7|8|9)|[Nn][Dd](?:[Aa][Tt]|[Bb][Ee][Ff][Rr]|[Pp][Oo][Ss]|[Rr][Ee][Cc])?|[Xx][Ii][Tt][Cc][Kk])|[Ff](?:[Ii](?:[Ee][Ll][Dd][Ss]|[Ll](?:[Ee](?:[Ss])?|[Ll]|[Ss][Zz])|[Nn][Dd][Rr][Ee][Pp]|[Xx][Ll][Ee][Nn])|[Nn][Aa][Mm][Ee][Ss]|[Oo][Rr][Mm][Aa][Tt]|[Ss][Zz][Ee][Ss][Tt]|[Tt][Oo][Vv])|[Hh](?:[Dd]|[Ee][Aa][Dd][Ee][Rr](?:1|2|3)|[Ii](?:[Pp][Rr][Mm][Aa][Xx]|[Tt]))|[Ii](?:[Dd]|[Ff](?:[Oo][Uu][Tt][Ll][Ee][Nn]|[Tt](?:[Hh][Ee][Nn]|[Rr][Aa][Ii][Ll]))|[Nn](?:[Cc][Ll][Uu][Dd][Ee]|[Oo][Uu][Tt]|[Rr][Ee][Cc])?)|[Kk][Ee][Yy][Bb][Ee][Gg][Ii][Nn]|[Ll](?:[Ee](?:[Aa][Dd]|[Nn][Gg][Tt][Hh])|[Ii][Nn][Ee][Ss]|[Oo][Cc][Aa][Ll][Ee])|[Mm](?:[Aa](?:[Ii][Nn][Ss][Ii][Zz][Ee]|[Xx][Ll][Ee][Nn])|[Ii][Dd]|[Oo][Ss][Ii][Zz][Ee]|[Ss][Gg](?:[Dd][Dd][Nn]|[Pp][Rr][Tt]))|[Oo](?:[Dd][Mm][Aa][Xx][Bb][Ff]|[Mm][Ii][Tt]|[Uu][Tt](?:[Rr][Ee][Cc])?|[Vv](?:[Ee][Rr](?:[Ll][Aa][Yy]|[Rr][Uu][Nn])|[Ff][Ll][Oo]))|[Pp](?:[Aa](?:[Dd]|[Gg][Ee](?:[Hh][Ee][Aa][Dd]|[Tt][Rr][Ll])|[Ii][Rr]|[Rr][Ss][Ee])|[Rr][Ee][Bb][Ll][Aa][Nn][Kk]|[Uu][Ss][Hh])|[Rr][Ee](?:[Cc][Oo][Rr][Dd][Ss]|[Pp][Ee][Aa][Tt]|[Ss](?:[Aa][Ll][Ll]|[Ii][Nn][Vv]))|[Ss](?:[Aa][Mm][Pp][Ll][Ee]|[Dd][Bb]|[Ee](?:[Cc][Tt][Ii][Oo][Nn][Ss]|[Qq])|[Hh][Ii][Ff][Tt]|[Ii](?:[Gg][Nn][Ss]|[Zz][Ee])|[Kk][Ii][Pp](?:[Rr][Ee][Cc])?|[Mm][Ff]|[Oo][Rr][Tt](?:[Dd][Dd]|[Ii][Nn]|[Oo][Uu][Tt])|[Pp](?:[Aa][Nn][Ii][Nn][Cc]|[Ll][Ii][Tt](?:1[Rr]|[Bb][Yy]))|[Tt](?:[Aa][Rr][Tt](?:[Aa](?:[Ff][Tt]|[Tt])|[Pp][Oo][Ss]|[Rr][Ee][Cc])|[Oo][Pp][Aa][Ff][Tt])|[Uu][Bb][Pp][Oo][Ss])|[Tt](?:[Aa][Ss][Kk][Ii][Dd]|[Oo]|[Rr](?:[Aa][Ii][Ll](?:[Ee][Rr](?:1|2|3))?|[Ll](?:[Ii][Dd]|[Uu][Pp][Dd]))|[Yy][Pp][Ee])|[Vv][Ll](?:[Ff][Ii][Ll][Ll]|[Tt][Rr][Ii][Mm])|[Ww][Hh][Ee][Nn]|[Yy]2[Pp][Aa][Ss][Tt]))(?<!^.{72})(?<!^.{71})(?=\\()",
+          "name": "variable.parameter.dfsort"
+        }
+      ]
+    },
+    "file-id": {
+      "match": "(?i)F[12](?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+      "name": "entity.name.type.file.dfsort"
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?:(?:[Aa][Ll][Ll]|[Bb](?:[Mm]|[Nn](?:[Mm]|[Oo]|[Zz])|[Oo]|[Zz])|[Ee][Qq]|[Gg](?:[Ee]|[Tt])|[Ll](?:[Ee]|[Tt])|[Nn](?:[Ee]|[Oo](?:[Nn][Ee]|[Tt](?:[Aa][Ll][Ll]|[Nn][Oo][Nn][Ee]|[Ss][Oo][Mm][Ee])))|[Ss][Oo][Mm][Ee]))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "keyword.operator.comparison.dfsort"
+        },
+        {
+          "match": "(?:(?:[Aa][Nn][Dd]|[Oo][Rr]))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "keyword.operator.logical.dfsort"
+        },
+        {
+          "match": "(?:(?:[Aa][Dd][Dd]|[Dd][Ii][Vv]|[Mm](?:[Oo][Dd]|[Uu][Ll])|[Ss][Uu][Bb]))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "keyword.operator.arithmetic.dfsort"
+        },
+        {
+          "match": "(?:(?:[Aa](?:[Cc]|[Qq]|[Ss](?:[Ll]|[Tt]))|[Bb][Ii]|[Cc](?:[Hh]|[Ll][Oo]|[Ss](?:[Ff]|[Ll]|[Tt])|[Tt][Oo])|[Dd](?:[Cc](?:1|2|3)|[Ee](?:1|2|3)|[Tt](?:1|2|3))|[Ff](?:[Ii]|[Ll]|[Ss])|[Ll][Ss]|[Oo](?:[Ll]|[Tt])|[Pp][Dd](?:0|[Cc]|[Ff])?|[Ss](?:[Ff][Ff]|[Ss])|[Tt](?:[Cc](?:1|2|3|4)|[Ee](?:1|2|3|4)|[Ll]|[Mm](?:1|2|3|4)|[Ss])|[Uu][Ff][Ff]|[Zz][Dd](?:[Cc]|[Ff])?)|[Yy][24][A-Za-z]{1,2})(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "support.type.format.dfsort"
+        },
+        {
+          "match": "(?i)M(?:2[0-6]|1\\d|\\d)(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "support.constant.edit-mask.dfsort"
+        },
+        {
+          "match": "(?:[Nn][Uu][Mm])(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "constant.language.dfsort"
+        },
+        {
+          "match": "(?:(?:[Aa](?:[Bb][Ee][Nn][Dd]|[Ll][Tt][Ss][Ee][Qq]|[Pp][Oo][Ss][Tt])|[Bb](?:[Ii][Tt]|[Ll][Kk](?:[Cc][Cc](?:[Hh](?:1|2)|[Tt]1)|[Ss][Ee][Tt])|[Ss][Aa][Mm])|[Cc](?:[Ee][Nn][Tt][Uu][Rr][Yy]|[Ff][Ww]|[Hh](?:[Aa](?:[Ll][Tt]|[Rr](?:3|8))|[Ee][Cc][Kk])|[Ii][Nn][Vv]|[Kk][Pp][Tt]|[Oo](?:[Bb](?:1|2)|[Nn][Vv][Ee][Rr][Tt]|[Pp][Yy]))|[Dd](?:[Ii][Gg][Ii][Tt]1|[Ss][Pp][Ss][Ii][Zz][Ee]|[Yy][Nn][Aa][Ll][Ll][Oo][Cc])|[Ee](?:[Qq][Uu](?:[Aa][Ll][Ss]|[Cc][Oo][Uu][Nn][Tt])|[Rr][Rr][Oo][Rr]|[Ss][Tt][Aa][Ee])|[Ff](?:[Tt][Oo][Vv]|[Uu][Ll][Ll])|[Gg][Rr][Oo][Uu][Pp]|[Hh][Ee][Xx]|[Ii][Nn](?:[Ii][Tt]|[Pp][Uu][Tt])|[Ll](?:[Aa][Rr][Gg][Ee]|[Ee][Ff][Tt]|[Ii][Ss][Tt](?:[Xx])?|[Oo][Cc][Aa][Ll][Ee]|[Tt][Oo][Uu])|[Mm][Aa][Xx]|[Nn](?:[Ee][Xx][Tt]|[Oo](?:[Aa](?:[Bb][Ee][Nn][Dd]|[Ss][Ss][Ii][Gg][Nn])|[Bb][Ll][Kk][Ss][Ee][Tt]|[Cc](?:[Ff][Ww]|[Hh](?:[Aa][Ll][Tt]|[Ee][Cc][Kk])|[Ii][Nn][Vv])|[Dd](?:[Ee][Tt][Aa][Ii][Ll]|[Yy][Nn][Aa][Ll][Ll][Oo][Cc])|[Ee](?:[Qq][Uu][Aa][Ll][Ss]|[Ss][Tt][Aa][Ee])|[Ll](?:[Ii][Ss][Tt](?:[Xx])?|[Oo][Cc][Aa][Ll][Ee])|[Nn][Ee]|[Oo][Uu][Tt](?:[Rr][Ee][Ll]|[Ss][Ee][Cc])|[Rr][Ee][Ss][Ee][Tt]|[Ss](?:[Dd][Bb]|[Ee][Qq][Cc][Kk]|[Mm][Ff]|[Oo][Ll][Rr][Ff]|[Zz][Ee][Rr][Oo])|[Vv](?:[Ee][Rr][Ii][Ff][Yy]|[Ll](?:[Ll][Oo][Nn][Gg]|[Ss](?:[Cc][Mm][Pp]|[Hh][Rr][Tt]))|[Ss][Aa][Mm](?:[Ee][Mm][Tt]|[Ii][Oo]))|[Ww][Rr][Kk](?:[Rr][Ee][Ll]|[Ss][Ee][Cc]))?|[Uu][Ll][Ll][Oo](?:[Ff][Ll]|[Uu][Tt])|[Zz][Dd][Pp][Rr][Ii][Nn][Tt])|[Oo](?:[Nn][Ll][Yy]|[Uu][Tt](?:[Rr][Ee][Ll]|[Ss][Ee][Cc]))|[Qq][Uu][Oo][Tt][Ee]|[Rr](?:[Cc](?:0|16|4|8)|[Ee](?:[Mm][Oo][Vv][Ee][Cc][Cc]|[Ss](?:[Aa][Ll][Ll]|[Ee][Tt]|[Ii][Nn][Vv]))|[Ii][Gg][Hh][Tt])|[Ss](?:[Aa][Vv][Ee]|[Dd][Bb]|[Hh][Oo][Rr][Tt]|[Mm][Ff]|[Oo](?:[Ll][Rr][Ff]|[Rr][Tt](?:[Dd][Dd]|[Ee][Dd]|[Ii][Nn]|[Oo][Uu][Tt]))|[Pp][Ll][Ii][Tt](?:1[Rr]|[Bb][Yy])?|[Tt][Rr][Oo][Nn][Gg]|[Zz][Ee][Rr][Oo])|[Tt][Rr][Uu][Nn][Cc]|[Uu](?:[Nn](?:[Bb][Ii][Tt]|[Hh][Ee][Xx]|[Pp][Aa][Ii][Rr][Ee][Dd])|[Tt][Oo][Ll])|[Vv](?:[Ee][Rr][Ii][Ff][Yy]|[Ll](?:[Ff][Ii][Ll][Ll]|[Ll][Oo][Nn][Gg]|[Ss](?:[Cc][Mm][Pp]|[Hh][Rr][Tt])|[Tt][Rr][Ii][Mm])|[Ss][Aa][Mm](?:[Ee][Mm][Tt]|[Ii][Oo])|[Tt][Oo][Ff])|[Ww](?:[Ee][Aa][Kk]|[Rr][Kk](?:[Rr][Ee][Ll]|[Ss][Ee][Cc]))|[Yy][Ee][Ss]|[Zz][Dd][Pp][Rr][Ii][Nn][Tt]))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "keyword.other.option.dfsort"
+        },
+        {
+          "match": "(?:(?:[Aa]|[Dd]|[Ee]))(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "keyword.other.order.dfsort"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "(?i)(\\d+)?([XZ])(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "constant.other.fill.dfsort"
+        },
+        {
+          "match": "(\\d+)(?=:)",
+          "name": "constant.numeric.column.dfsort"
+        },
+        {
+          "match": "\\d*/+(?<!^.{72})",
+          "name": "constant.other.newline.dfsort"
+        },
+        {
+          "match": "[+-]?\\d+(?:L(?![\\w#$@-]))?(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+          "name": "constant.numeric.integer.dfsort"
+        },
+        {
+          "match": "\\d(?:[\\w#$@-](?<!^.{72}))*"
+        }
+      ]
+    },
+    "symbol": {
+      "patterns": [
+        {
+          "match": "&(?:[A-Za-z](?<!^.{72}))(?:[\\w#$@](?<!^.{72}))*",
+          "name": "variable.language.dfsort"
+        },
+        {
+          "match": "(?:[A-Za-z#$@](?<!^.{72}))(?:[\\w#$@-](?<!^.{72}))*",
+          "name": "variable.other.symbol.dfsort"
+        }
+      ]
+    },
+    "hex-pair": {
+      "match": "[0-9A-Fa-f]{4}(?:(?![\\w#$@-])|(?<=^.{71}))(?<!^.{72})",
+      "name": "constant.numeric.hex.dfsort"
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "\\(",
+          "name": "punctuation.section.parens.begin.dfsort"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.parens.end.dfsort"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.dfsort"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.dfsort"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.separator.semicolon.dfsort"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.dfsort"
+        },
+        {
+          "match": "&|\\|",
+          "name": "keyword.operator.logical.dfsort"
+        },
+        {
+          "match": "\\?",
+          "name": "constant.language.match-indicator.dfsort"
+        },
+        {
+          "match": "[+-]",
+          "name": "constant.character.sign.dfsort"
+        }
+      ]
+    }
+  }
+}
